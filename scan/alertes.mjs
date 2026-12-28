@@ -4,21 +4,22 @@ import { lisible } from './dates.mjs';
 const REPOS = 7 * 86400000; // pas deux fois la même alerte en une semaine...
 const BAISSE = 10; // ...sauf si le prix a encore perdu 10 €
 
-export function choisirAlertes({ miami, ailleurs }, deja, config, now) {
-  const nouveau = (id, prix) => {
+export function choisirAlertes({ suivies, ailleurs }, deja, config, now) {
+  const nouveau = ({ id, prix }) => {
     const a = deja[id];
     return !a || now - Date.parse(a.quand) > REPOS || prix <= a.prix - BAISSE;
   };
-  const m = miami
-    .filter((v) => v.prix != null && v.prix < config.seuilMiami)
-    .map((v) => ({ ...v, id: `miami_${v.cle}`, ville: 'Miami' }));
-  const a = ailleurs
-    .filter((v) => v.remise != null && v.remise >= config.remiseMin)
-    .map((v) => ({ ...v, id: `${v.vers}_${v.depart}_${v.retour}` }))
-    .sort((x, y) => y.remise - x.remise);
+  // Discord accepte 10 cartes par message : 6 pour les villes suivies, 4 pour les autres.
   return {
-    miami: m.filter((v) => nouveau(v.id, v.prix)).sort((x, y) => x.prix - y.prix).slice(0, 4),
-    ailleurs: a.filter((v) => nouveau(v.id, v.prix)).slice(0, 6),
+    suivies: suivies
+      .filter((v) => v.prix != null && v.prix < v.seuil && nouveau(v))
+      .sort((x, y) => x.prix / x.seuil - y.prix / y.seuil)
+      .slice(0, 6),
+    ailleurs: ailleurs
+      .map((v) => ({ ...v, id: `${v.vers}_${v.depart}_${v.retour}` }))
+      .filter((v) => v.remise != null && v.remise >= config.remiseMin && nouveau(v))
+      .sort((x, y) => y.remise - x.remise)
+      .slice(0, 4),
   };
 }
 
@@ -29,8 +30,8 @@ const detail = (v) => [`${v.de} → ${v.vers}`, v.compagnie, escales(v.escales),
   + (v.escales && v.direct ? `. En direct : ${v.direct.prix} €, ${v.direct.compagnie}` : '');
 const dates = (v) => `${lisible(v.depart)} → ${lisible(v.retour)}`;
 
-export function titre({ miami, ailleurs }) {
-  if (miami.length) return `Miami à ${miami[0].prix} € aller-retour`;
+export function titre({ suivies, ailleurs }) {
+  if (suivies.length) return `${suivies[0].ville} à ${suivies[0].prix} € aller-retour`;
   const v = ailleurs[0];
   return `${v.ville} à ${v.prix} € aller-retour (−${v.remise} %)`;
 }
@@ -46,7 +47,7 @@ export function messageDiscord(choix) {
     username: 'Filou',
     content: `**${titre(choix)}** · vérifie vite, les prix bougent.`,
     embeds: [
-      ...choix.miami.map((v) => carte(v, 0xff4f8b)),
+      ...choix.suivies.map((v) => carte(v, 0xff4f8b)),
       ...choix.ailleurs.map((v) => carte(v, 0x007f86)),
     ],
     allowed_mentions: { parse: [] },

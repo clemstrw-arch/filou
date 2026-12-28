@@ -26,18 +26,29 @@ const commun = (c) => ({ currency: 'EUR', hl: 'fr', gl: 'fr', type: 1, adults: c
 
 export const compte = (apiKey) => lire('/account.json', {}, apiKey);
 
-export async function chercherMiami(config, paire, apiKey) {
+// Cherche une ou plusieurs villes d'un coup et renvoie { idVille: prix }.
+// Attention : groupée avec des villes moins chères, une ville lointaine perd ses vols les moins chers.
+export async function chercherVilles(config, villes, paire, apiKey) {
   const json = await lire('/search.json', {
     engine: 'google_flights',
     departure_id: config.departs.join(','),
-    arrival_id: config.arrivees.join(','),
+    arrival_id: villes.flatMap((v) => v.arrivees).join(','),
     outbound_date: paire.depart,
     return_date: paire.retour,
     sort_by: 2,
     ...commun(config),
   }, apiKey);
-  return lireVols(json);
+  return Object.fromEntries(villes.map((v) => {
+    const r = lireVols(json, v.arrivees);
+    // Le lien d'une recherche groupée mélangerait les villes.
+    if (villes.length > 1 && r.prix != null) r.lien = lienVille(v.nom, paire);
+    return [v.id, r];
+  }));
 }
+
+const lienVille = (nom, p) => 'https://www.google.com/travel/flights?' + new URLSearchParams({
+  q: `Flights from Paris to ${nom} on ${p.depart} through ${p.retour}`, curr: 'EUR', hl: 'fr', gl: 'fr',
+});
 
 export async function chercherDeals(config, f, apiKey) {
   const json = await lire('/search.json', {
@@ -66,10 +77,11 @@ function offre(v) {
   };
 }
 
-export function lireVols(json) {
+export function lireVols(json, arrivees) {
   const vols = [...(json.best_flights ?? []), ...(json.other_flights ?? [])]
     .filter((v) => Number.isFinite(v.price) && v.price > 0 && v.flights?.length)
     .map(offre)
+    .filter((v) => arrivees.includes(v.vers))
     .sort((a, b) => a.prix - b.prix);
   if (!vols.length) return { prix: null };
   const habituel = json.price_insights?.typical_price_range;

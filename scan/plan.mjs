@@ -44,20 +44,21 @@ export function budget(compte, config, jour, demande = 0) {
   return Math.min(config.rechercheMaxParScan, reste, Math.max(1, parScan));
 }
 
-// Ordre : les dates idéales, le meilleur prix connu (pour confirmer qu'il tient), puis les plus anciennes.
-export function choisirPaires(toutes, connues, n, config, jour, vuAujourdhui) {
+// Ordre : les dates idéales et le meilleur prix connu de chaque ville s'ils datent de plus de deux jours,
+// puis les dates vérifiées il y a le plus longtemps. "villes" contient les prix connus de chaque ville cherchée.
+const VIEUX = 36 * 3600000; // deux scans du matin à la suite n'ont pas à revérifier les mêmes dates
+
+export function choisirPaire(toutes, villes, config, jour, now) {
   const futures = toutes.filter((p) => p.depart > jour);
-  const ideale = cle(config.ideal.depart, config.ideal.retour);
-  const meilleure = Object.entries(connues)
-    .filter(([, v]) => v.prix != null)
-    .sort((a, b) => a[1].prix - b[1].prix)[0]?.[0];
+  const vu = (c) => villes.map((v) => v[c]?.vu ?? '').sort()[0];
+  const prioritaires = [cle(config.ideal.depart, config.ideal.retour)];
+  for (const v of villes) {
+    const prix = Object.entries(v).filter(([, x]) => x.prix != null).sort((a, b) => a[1].prix - b[1].prix);
+    if (prix.length) prioritaires.push(prix[0][0]);
+  }
+  const urgente = prioritaires.find((c) => futures.some((p) => p.cle === c) && !(now - Date.parse(vu(c)) < VIEUX));
+  if (urgente) return futures.find((p) => p.cle === urgente);
   const loin = (p) =>
     Math.abs(ecart(p.depart, config.ideal.depart)) + Math.abs(ecart(p.retour, config.ideal.retour));
-  const parAnciennete = [...futures].sort(
-    (a, b) => (connues[a.cle]?.vu ?? '').localeCompare(connues[b.cle]?.vu ?? '') || loin(a) - loin(b),
-  );
-  const prioritaires = [ideale, meilleure]
-    .map((c) => futures.find((p) => p.cle === c))
-    .filter((p) => p && !vuAujourdhui(connues[p.cle]?.vu));
-  return [...new Set([...prioritaires, ...parAnciennete])].slice(0, Math.max(0, n));
+  return futures.sort((a, b) => vu(a.cle).localeCompare(vu(b.cle)) || loin(a) - loin(b))[0];
 }

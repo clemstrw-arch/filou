@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { budget, choisirPaires, fenetresDeals, paires } from '../scan/plan.mjs';
+import { budget, choisirPaire, fenetresDeals, paires } from '../scan/plan.mjs';
 import { ErreurBloquante, lireDeals, lireVols } from '../scan/serpapi.mjs';
 import { choisirAlertes, envoyer, messageDiscord } from '../scan/alertes.mjs';
 import { scanner } from '../scan/scan.mjs';
@@ -45,37 +45,39 @@ test('le budget tient tout le mois, même sans date de renouvellement', () => {
   assert.equal(budget({ ...c, this_hour_searches: 50 }, config, jour), 0);
 });
 
-test('les dates idéales puis le meilleur prix passent en premier', () => {
-  const connues = {
-    '2027-07-17_2027-07-27': { prix: 700, vu: '2027-01-08T05:00:00Z' },
-    '2027-07-20_2027-07-28': { prix: 500, vu: '2027-01-09T05:00:00Z' },
-  };
-  const memeJour = (v) => Boolean(v) && v.startsWith(jour);
-  const c = choisirPaires(paires(config), connues, 4, config, jour, memeJour).map((p) => p.cle);
-  assert.deepEqual(c.slice(0, 2), ['2027-07-17_2027-07-27', '2027-07-20_2027-07-28']);
-  assert.equal(new Set(c).size, 4);
-  connues['2027-07-17_2027-07-27'].vu = '2027-01-10T05:00:00Z';
-  assert.notEqual(choisirPaires(paires(config), connues, 1, config, jour, memeJour)[0].cle, '2027-07-17_2027-07-27');
+test('ordre des recherches : dates idéales, meilleur prix, puis les plus anciennes', () => {
+  const toutes = paires(config);
+  const choisir = (...villes) => choisirPaire(toutes, villes, config, jour, now.getTime()).cle;
+  const ideale = '2027-07-17_2027-07-27'; const bon = '2027-07-20_2027-07-28';
+  const frais = '2027-01-09T17:00:00Z'; const vieux = '2027-01-08T05:00:00Z';
+  assert.equal(choisir({}), ideale);
+  assert.equal(choisir({ [ideale]: { prix: 700, vu: vieux }, [bon]: { prix: 500, vu: vieux } }), ideale);
+  assert.equal(choisir({ [ideale]: { prix: 700, vu: frais }, [bon]: { prix: 500, vu: vieux } }), bon);
+  const reste = choisir({ [ideale]: { prix: 700, vu: frais }, [bon]: { prix: 500, vu: frais } });
+  assert.ok(reste !== ideale && reste !== bon);
+  assert.equal(choisir({ [ideale]: { prix: 700, vu: frais } }, {}), ideale, 'une ville jamais vue suffit à relancer la recherche');
 });
 
-test('toutes les dates sont vérifiées en dix jours au plus', () => {
-  const connues = {}; const toutes = paires(config);
-  let t = now.getTime();
-  for (let d = 0; d < 10; d++) for (let s = 0; s < 2; s++) {
-    const iso = new Date(t).toISOString();
-    for (const p of choisirPaires(toutes, connues, s ? 4 : 3, config, iso.slice(0, 10), (v) => v?.slice(0, 10) === iso.slice(0, 10))) connues[p.cle] = { prix: 600, vu: iso };
-    t += 43200000;
+test('les trois villes sont couvertes sans oublier de dates', () => {
+  const villes = Object.fromEntries(config.destinations.map((v) => [v.id, {}])); const toutes = paires(config);
+  let t = now.getTime(); let tour = 0; let jours = 0;
+  const manque = () => Object.values(villes).some((v) => Object.keys(v).length < 52);
+  for (; manque() && jours < 120; jours++, t += 86400000) for (let k = 0; k < 6; k++, tour++) {
+    const groupe = config.tour[tour % config.tour.length].map((id) => villes[id]);
+    const p = choisirPaire(toutes, groupe, config, '2027-01-10', t + k);
+    for (const v of groupe) v[p.cle] = { prix: 600, vu: new Date(t + k).toISOString() };
   }
-  assert.equal(Object.keys(connues).length, 52);
+  assert.ok(!manque() && jours < 60, `${jours} jours`);
 });
 
 test("lit la réponse d'exemple officielle de Google Flights", () => {
-  const r = lireVols(lire('fixtures/vols.json'));
+  const r = lireVols(lire('fixtures/vols.json'), ['AUS']);
   assert.ok(r.prix > 0 && r.compagnie && r.de.length === 3 && r.vers.length === 3);
   assert.match(r.heure, /^\d\d:\d\d$/);
   assert.ok(r.lien.startsWith('https://www.google.com/'));
   assert.equal(r.habituel.length, 2);
-  assert.deepEqual(lireVols({ vide: true }), { prix: null });
+  assert.deepEqual(lireVols({ vide: true }, ['AUS']), { prix: null });
+  assert.deepEqual(lireVols(lire('fixtures/vols.json'), ['MIA']), { prix: null }, "une autre ville n'est pas confondue");
 });
 
 test("lit la réponse d'exemple officielle des deals", () => {
@@ -90,8 +92,8 @@ test("lit la réponse d'exemple officielle des deals", () => {
 const vol = (prix, plus = {}) => ({ prix, compagnie: 'Test Air', escales: 0, duree: 600, de: 'CDG', vers: 'MIA', heure: '10:00', direct: null, habituel: null, lien: 'https://www.google.com/x', ...plus });
 
 test('alerte sous le seuil, sans répéter, sauf nouvelle baisse', () => {
-  const v = { ...vol(549), cle: 'a', depart: '2027-07-17', retour: '2027-07-27' };
-  const choix = (prix, deja) => choisirAlertes({ miami: [{ ...v, prix }], ailleurs: [] }, deja, config, now.getTime()).miami.length;
+  const v = { ...vol(549), id: 'miami_a', ville: 'Miami', seuil: 650, depart: '2027-07-17', retour: '2027-07-27' };
+  const choix = (prix, deja) => choisirAlertes({ suivies: [{ ...v, prix }], ailleurs: [] }, deja, config, now.getTime()).suivies.length;
   assert.equal(choix(650, {}), 0);
   assert.equal(choix(649, {}), 1);
   const hier = { miami_a: { prix: 549, quand: '2027-01-09T05:00:00Z' } };
@@ -102,7 +104,7 @@ test('alerte sous le seuil, sans répéter, sauf nouvelle baisse', () => {
 
 const faux = (prix, deals = []) => ({
   compte: async () => ({ total_searches_left: 250, plan_renewal_date: '2027-02-01' }),
-  chercherMiami: async () => vol(prix),
+  chercherVilles: async (c, villes) => Object.fromEntries(villes.map((v) => [v.id, vol(prix, { vers: v.arrivees[0] })])),
   chercherDeals: async () => deals,
 });
 const deal = { ville: 'Lisbonne', pays: 'Portugal', prix: 60, prixMoyen: 200, remise: 70, depart: '2027-07-15', retour: '2027-07-24', de: 'ORY', vers: 'LIS', escales: 0, duree: 150, compagnie: 'Test Air', lien: null, image: null };
@@ -111,15 +113,18 @@ test('un scan complet garde les prix connus et prévient une seule fois', async 
   const envois = [];
   const envoi = async (c) => { envois.push(c); return true; };
   const a = await scanner({ config, donnees: null, etat: {}, env: {}, now, api: faux(500, [deal, { ...deal, vers: 'MIA' }]), envoi, log() {} });
-  assert.equal(Object.keys(a.donnees.miami.paires).length, 4);
+  assert.equal(Object.keys(a.donnees.destinations.miami.paires).length, 3);
+  assert.equal(Object.keys(a.donnees.destinations['los-angeles'].paires).length, 3);
+  assert.equal(Object.keys(a.donnees.destinations.tokyo.paires).length, 1);
   assert.equal(a.donnees.ailleurs.length, 1);
-  assert.deepEqual(a.donnees.miami.historique, [{ jour, prix: 500 }]);
+  assert.deepEqual(a.donnees.destinations.tokyo.historique, [{ jour, prix: 500 }]);
   assert.equal(envois.length, 1);
   assert.equal(envois[0].ailleurs.length, 1);
   assert.doesNotMatch(JSON.stringify(a), /api_key/);
   const b = await scanner({ config, donnees: a.donnees, etat: a.etat, env: {}, now: new Date('2027-01-10T17:00:00Z'), api: faux(500), envoi, log() {} });
   assert.equal(b.donnees.ailleurs.length, 1, 'les deals du matin restent');
-  assert.ok(Object.keys(b.donnees.miami.paires).length > 4);
+  assert.ok(Object.keys(b.donnees.destinations.miami.paires).length > 3);
+  assert.deepEqual(Object.keys(b.donnees.destinations), ['miami', 'los-angeles', 'tokyo']);
 });
 
 test("une alerte qui n'est pas partie sera retentée", async () => {
@@ -130,10 +135,17 @@ test("une alerte qui n'est pas partie sera retentée", async () => {
   assert.ok(r.donnees, 'les prix sont gardés quand même');
 });
 
+test('le prix habituel et les prix déjà connus sont conservés', async () => {
+  const donnees = { destinations: { miami: { paires: { '2027-07-17_2027-07-27': { ...vol(700), habituel: [710, 870], vu: '2027-01-01T05:00:00Z' } }, historique: [{ jour: '2027-01-01', prix: 700 }] } }, ailleurs: [] };
+  const r = await scanner({ config, donnees, etat: {}, env: {}, now, api: faux(690), envoi: async () => true, log() {} });
+  assert.deepEqual(r.donnees.destinations.miami.paires['2027-07-17_2027-07-27'].habituel, [710, 870]);
+  assert.equal(r.donnees.destinations.miami.historique.length, 2);
+});
+
 test('une clé refusée arrête le scan et garde les anciennes données', async () => {
   let appels = 0;
-  const api = { ...faux(500), chercherDeals: async () => { appels++; throw new ErreurBloquante('Clé SerpApi refusée'); }, chercherMiami: async () => { appels++; return vol(1); } };
-  const avant = { miami: { paires: {}, historique: [] }, ailleurs: [] };
+  const api = { ...faux(500), chercherDeals: async () => { appels++; throw new ErreurBloquante('Clé SerpApi refusée'); }, chercherVilles: async () => { appels++; return {}; } };
+  const avant = { destinations: {}, ailleurs: [] };
   const r = await scanner({ config, donnees: avant, etat: {}, env: {}, now, api, log() {} });
   assert.equal(appels, 1);
   assert.equal(r.donnees, avant);
@@ -147,13 +159,13 @@ test('après les vacances, le scan ne dépense plus rien', async () => {
 });
 
 test('le message Discord est lisible et respecte ses limites', async () => {
-  const choix = { miami: [{ ...vol(500), ville: 'Miami', depart: '2027-07-17', retour: '2027-07-27' }], ailleurs: [deal] };
+  const choix = { suivies: [{ ...vol(500), ville: 'Miami', depart: '2027-07-17', retour: '2027-07-27' }], ailleurs: [deal] };
   const d = messageDiscord(choix);
   assert.ok(d.embeds.length <= 10);
   assert.match(d.content, /Miami à 500 €/);
   assert.match(d.embeds[0].description, /sam\. 17 juil\. → mar\. 27 juil\./);
-  const long = { ...choix.miami[0], escales: 1, duree: 1400, direct: vol(787, { compagnie: 'Direct Air' }) };
-  assert.match(messageDiscord({ miami: [long], ailleurs: [] }).embeds[0].description, /1 escale · 23 h 20\. En direct : 787 €, Direct Air/);
+  const long = { ...choix.suivies[0], escales: 1, duree: 1400, direct: vol(787, { compagnie: 'Direct Air' }) };
+  assert.match(messageDiscord({ suivies: [long], ailleurs: [] }).embeds[0].description, /1 escale · 23 h 20\. En direct : 787 €, Direct Air/);
   assert.equal(await envoyer(choix, undefined), false);
   await assert.rejects(envoyer(choix, 'http://127.0.0.1:1/secret'), (e) => !e.message.includes('secret'));
 });

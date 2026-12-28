@@ -1,10 +1,14 @@
 {
   "departs": ["CDG", "ORY"],
-  "arrivees": ["MIA", "FLL"],
+  "destinations": [
+    { "id": "miami", "nom": "Miami", "arrivees": ["MIA", "FLL"], "seuil": 650 },
+    { "id": "los-angeles", "nom": "Los Angeles", "arrivees": ["LAX"], "seuil": 680 },
+    { "id": "tokyo", "nom": "Tokyo", "arrivees": ["HND", "NRT"], "seuil": 950 }
+  ],
+  "tour": [["miami", "los-angeles"], ["tokyo"], ["miami", "los-angeles"]],
   "fenetre": { "debut": "2027-07-15", "fin": "2027-07-31" },
   "nuits": { "min": 7, "max": 14 },
   "ideal": { "depart": "2027-07-17", "retour": "2027-07-27" },
-  "seuilMiami": 650,
   "remiseMin": 40,
   "adultes": 1,
   "scansParJour": 2,

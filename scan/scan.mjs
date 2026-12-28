@@ -1,7 +1,7 @@
 // Un scan : lire le quota, chercher, mettre à jour les données du site, prévenir.
 import { readFile, writeFile } from 'node:fs/promises';
 import { aujourdhui } from './dates.mjs';
-import { budget, choisirPaires, cle, fenetresDeals, paires } from './plan.mjs';
+import { budget, choisirPaire, fenetresDeals, paires } from './plan.mjs';
 import * as serpapi from './serpapi.mjs';
 import { choisirAlertes, envoyer } from './alertes.mjs';
 
@@ -16,16 +16,19 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
     return { donnees, etat, erreurs };
   }
 
-  const base = donnees ?? { miami: { paires: {}, historique: [] }, ailleurs: [] };
-  const connues = { ...base.miami.paires };
-  let ailleurs = [...base.ailleurs];
-  const memeJour = (iso) => Boolean(iso) && aujourdhui(new Date(iso)) === jour;
+  const villes = config.destinations.map((v) => ({
+    ...v,
+    paires: { ...donnees?.destinations?.[v.id]?.paires },
+    historique: donnees?.destinations?.[v.id]?.historique ?? [],
+  }));
+  const arrivees = villes.flatMap((v) => v.arrivees);
+  let ailleurs = [...(donnees?.ailleurs ?? [])];
 
   const compte = await api.compte(env.SERPAPI_KEY);
   let n = budget(compte, config, jour, Math.floor(Number(env.RECHERCHES)) || 0);
   log(`Quota restant : ${compte.total_searches_left}. Recherches pour ce scan : ${n}.`);
   const vu = now.toISOString();
-  const vusMiami = [];
+  const vusSuivies = [];
   const vusAilleurs = [];
   let reussies = 0;
   let arret = false;
@@ -48,7 +51,7 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
     if (deals) {
       etat = { ...etat, dernierDeals: jour, tourDeals: i + 1 };
       for (const d of deals) {
-        if (config.arrivees.includes(d.vers)) continue; // Miami a sa propre recherche, plus précise
+        if (arrivees.includes(d.vers)) continue; // les villes suivies ont leur propre recherche, plus précise
         if (d.depart < config.fenetre.debut || d.retour > config.fenetre.fin) continue;
         vusAilleurs.push({ ...d, vu });
       }
@@ -57,39 +60,44 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
     }
   }
 
-  for (const p of choisirPaires(toutes, connues, n, config, jour, memeJour)) {
-    if (arret) break;
-    const r = await essayer(`Miami ${p.cle}`, () => api.chercherMiami(config, p, env.SERPAPI_KEY));
+  let tour = etat.tour ?? 0;
+  for (; n > 0 && !arret; n--, tour++) {
+    const groupe = config.tour[tour % config.tour.length].map((id) => villes.find((v) => v.id === id));
+    const p = choisirPaire(toutes, groupe.map((v) => v.paires), config, jour, now.getTime());
+    const noms = groupe.map((v) => v.nom).join(' et ');
+    const r = await essayer(`${noms} ${p.cle}`, () => api.chercherVilles(config, groupe, p, env.SERPAPI_KEY));
     if (!r) continue;
-    connues[p.cle] = { ...r, vu };
-    if (r.prix != null) vusMiami.push({ ...r, ...p, vu });
-    log(`${p.depart} → ${p.retour} : ${r.prix == null ? 'aucun vol' : r.prix + ' €'}`);
+    for (const v of groupe) {
+      const avant = v.paires[p.cle];
+      const prix = r[v.id];
+      // Google ne donne le prix habituel que pour une ville seule : on garde le dernier connu.
+      v.paires[p.cle] = prix.prix == null ? { prix: null, vu } : { ...prix, habituel: prix.habituel ?? avant?.habituel ?? null, vu };
+      if (prix.prix != null) vusSuivies.push({ ...v.paires[p.cle], ...p, id: `${v.id}_${p.cle}`, ville: v.nom, seuil: v.seuil });
+      log(`${v.nom}, ${p.depart} → ${p.retour} : ${prix.prix == null ? 'aucun vol' : prix.prix + ' €'}${avant?.prix ? ` (avant : ${avant.prix} €)` : ''}`);
+    }
   }
+  etat = { ...etat, tour: tour % config.tour.length };
 
   if (!reussies) return { donnees, etat, erreurs };
 
   ailleurs = ailleurs
     .filter((d) => now - Date.parse(d.vu) < FRAICHEUR_AILLEURS * 86400000 && d.depart > jour)
     .sort((a, b) => (b.remise ?? 0) - (a.remise ?? 0) || a.prix - b.prix);
-  for (const k of Object.keys(connues)) if (k.slice(0, 10) <= jour) delete connues[k];
+  const destinations = {};
+  for (const v of villes) {
+    const futures = Object.fromEntries(Object.entries(v.paires).filter(([k]) => k.slice(0, 10) > jour));
+    const prix = Object.values(futures).map((x) => x.prix).filter((x) => x != null);
+    const historique = v.historique.filter((h) => h.jour !== jour);
+    if (prix.length) historique.push({ jour, prix: Math.min(...prix) });
+    destinations[v.id] = { nom: v.nom, seuil: v.seuil, paires: futures, historique };
+  }
 
-  const prix = Object.values(connues).map((v) => v.prix).filter((x) => x != null);
-  const historique = base.miami.historique.filter((h) => h.jour !== jour);
-  if (prix.length) historique.push({ jour, prix: Math.min(...prix) });
-
-  const suite = {
-    maj: vu,
-    reglages: {
-      fenetre: config.fenetre, nuits: config.nuits, ideal: config.ideal,
-      seuilMiami: config.seuilMiami, remiseMin: config.remiseMin, adultes: config.adultes,
-    },
-    miami: { paires: connues, historique },
-    ailleurs,
-  };
+  const { fenetre, nuits, ideal, remiseMin, adultes } = config;
+  const suite = { maj: vu, reglages: { fenetre, nuits, ideal, remiseMin, adultes }, destinations, ailleurs };
 
   const alertes = { ...(etat.alertes ?? {}) };
-  const choix = choisirAlertes({ miami: vusMiami, ailleurs: vusAilleurs }, alertes, config, now.getTime());
-  const tout = [...choix.miami, ...choix.ailleurs];
+  const choix = choisirAlertes({ suivies: vusSuivies, ailleurs: vusAilleurs }, alertes, config, now.getTime());
+  const tout = [...choix.suivies, ...choix.ailleurs];
   if (tout.length) {
     // Une alerte qui n'est pas partie n'est pas notée : elle sera retentée.
     try {

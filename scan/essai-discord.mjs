@@ -2,13 +2,13 @@
 import { envoyer } from './alertes.mjs';
 
 const essai = {
-  ville: 'Ceci est un test, Miami', prix: 499, depart: '2027-07-17', retour: '2027-07-27',
+  ville: 'Test, Miami', prix: 499, depart: '2027-07-17', retour: '2027-07-27',
   de: 'CDG', vers: 'MIA', compagnie: 'Compagnie exemple', escales: 0,
   lien: 'https://www.google.com/travel/flights',
 };
 
 try {
-  const envoye = await envoyer({ miami: [essai], ailleurs: [] }, process.env.DISCORD_WEBHOOK);
+  const envoye = await envoyer({ suivies: [essai], ailleurs: [] }, process.env.DISCORD_WEBHOOK);
   console.log(envoye ? 'Alerte de test envoyée sur Discord.' : '::warning::DISCORD_WEBHOOK manque. Voir le README.');
 } catch (e) {
   console.log(`::error::${e.message}`);

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Surveille les vols Paris-Miami de fin juillet et prévient sur Discord quand un prix chute.",
+  "description": "Surveille les vols de fin juillet vers Miami, Los Angeles et Tokyo, et prévient sur Discord quand un prix chute.",
   "engines": {
     "node": ">=22"
   },

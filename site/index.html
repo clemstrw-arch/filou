@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Filou, vols Paris Miami</title>
+<title>Filou, vols de fin juillet</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Filou surveille les vols Paris Miami de fin juillet et prévient quand un prix chute.">
+<meta name="description" content="Filou surveille les vols de Paris vers Miami, Los Angeles et Tokyo fin juillet, et prévient quand un prix chute.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ff86ac">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="saut" href="#miami">Aller aux prix</a>
+<a class="saut" href="#prix">Aller aux prix</a>
 
 <header class="barre">
   <a class="marque" href="#haut" aria-label="Filou, retour en haut"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#flamant"/></svg>Filou</a>
   <nav aria-label="Principal">
     <a href="#ailleurs">Ailleurs</a>
-    <a class="bouton" href="#miami">Voir les prix</a>
+    <a class="bouton" href="#prix">Voir les prix</a>
   </nav>
 </header>
 
@@ -70,15 +70,17 @@
     </g></g>
   </svg>
   <div class="cadre">
-    <h1>Paris-Miami fin juillet, au prix le plus bas</h1>
+    <h1>Miami, LA ou Tokyo fin juillet</h1>
+    <div class="choix villes" role="group" aria-label="Choisir la destination"></div>
     <div id="meilleur" class="billet" aria-live="polite"><p class="attente">Chargement des prix</p></div>
   </div>
 </section>
 
-<section id="miami" class="bande blanc">
+<section id="prix" class="bande blanc">
   <div class="cadre">
     <div class="titre">
-      <h2>Quel jour partir</h2>
+      <h2>Quel jour partir à <span class="ville"></span></h2>
+      <div class="choix villes" role="group" aria-label="Choisir la destination"></div>
       <label class="bascule"><input type="checkbox" id="direct"><span></span>Vols directs seulement</label>
     </div>
     <div class="deux">
@@ -93,7 +95,7 @@
 
 <section class="bande pale">
   <div class="cadre">
-    <h2 id="titre-courbe">Le meilleur prix, jour après jour</h2>
+    <h2 id="titre-courbe">Le meilleur prix pour <span class="ville"></span>, jour après jour</h2>
     <div id="courbe" class="courbe" tabindex="0" role="group" aria-labelledby="titre-courbe"></div>
     <details id="chiffres" class="chiffres"><summary>Voir les chiffres</summary><div></div></details>
   </div>
@@ -103,7 +105,7 @@
   <div class="cadre">
     <div class="titre">
       <h2>Ailleurs, aux mêmes dates</h2>
-      <div class="choix" role="group" aria-label="Trier les destinations">
+      <div class="choix tri" role="group" aria-label="Trier les destinations">
         <button type="button" data-tri="remise" aria-pressed="true">Plus grosse remise</button>
         <button type="button" data-tri="prix" aria-pressed="false">Moins cher</button>
       </div>

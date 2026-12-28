@@ -22,17 +22,20 @@ const lien = (url, texte) => (/^https:\/\/www\.google\.com\//.test(url ?? '')
   ? `<a class="bouton" href="${ech(url)}" target="_blank" rel="noopener noreferrer">${texte}</a>` : '');
 
 let donnees;
+let ville; // identifiant de la destination affichée
 let choisie = null;
 let tri = 'remise';
 
+const dest = () => donnees.destinations[ville];
+
 // Le vol à montrer pour une paire de dates, selon le filtre « directs seulement ».
 const vol = (cle) => {
-  const v = donnees.miami.paires[cle];
+  const v = dest().paires[cle];
   if (!v) return undefined;
   if (!$('#direct').checked) return v.prix == null ? null : v;
   return v.direct ? { ...v, ...v.direct } : null;
 };
-const meilleure = () => Object.keys(donnees.miami.paires)
+const meilleure = () => Object.keys(dest().paires)
   .map((cle) => ({ cle, v: vol(cle) })).filter((x) => x.v)
   .sort((a, b) => a.v.prix - b.v.prix)[0];
 
@@ -43,10 +46,13 @@ function billet() {
     return;
   }
   const [d, r] = m.cle.split('_');
+  // Le direct le moins cher, même s'il est à d'autres dates.
+  const direct = Object.entries(dest().paires).filter(([, v]) => v.direct)
+    .map(([cle, v]) => ({ cle, ...v.direct })).sort((a, b) => a.prix - b.prix)[0];
   $('#meilleur').innerHTML = `
     <div class="ligne"><p class="prix">${euros(m.v.prix)}</p><span>aller-retour par personne</span></div>
     <strong>${ech(court(d))} au ${ech(court(r))}</strong>
-    ${m.v.escales !== 0 && m.v.direct ? `<p class="option"><b>${euros(m.v.direct.prix)} en direct</b> ${ech([m.v.direct.compagnie, duree(m.v.direct.duree)].filter(Boolean).join(', '))}</p>` : ''}
+    ${m.v.escales !== 0 && direct ? `<p class="option"><b>${euros(direct.prix)} en direct</b> ${ech(direct.compagnie)}, du ${ech(jourMois(direct.cle.slice(0, 10)))} au ${ech(jourMois(direct.cle.slice(11)))}</p>` : ''}
     <div class="bas"><p>${ech([escales(m.v.escales), duree(m.v.duree), m.v.compagnie].filter(Boolean).join(', '))}<br>Vu ${depuis(m.v.vu)}</p>${lien(m.v.lien, 'Voir les vols')}</div>`;
 }
 
@@ -57,14 +63,15 @@ function encoches() {
 }
 
 function calendrier() {
-  const { fenetre, nuits, ideal, seuilMiami } = donnees.reglages;
+  const { fenetre, nuits, ideal } = donnees.reglages;
+  const { seuil } = dest();
   const departs = [];
   for (let d = fenetre.debut; plus(d, nuits.min) <= fenetre.fin; d = plus(d, 1)) departs.push(d);
   const colonnes = Array.from({ length: nuits.max - nuits.min + 1 }, (_, i) => nuits.min + i);
-  const prix = Object.keys(donnees.miami.paires).map(vol).filter(Boolean).map((v) => v.prix).filter((p) => p >= seuilMiami);
+  const prix = Object.keys(dest().paires).map(vol).filter(Boolean).map((v) => v.prix).filter((p) => p >= seuil);
   const bas = Math.min(...prix);
   const haut = Math.max(...prix);
-  const classe = (p) => (p < seuilMiami ? 'alerte' : `c${haut === bas ? 3 : 5 - Math.min(4, Math.floor(((p - bas) / (haut - bas)) * 5))}`);
+  const classe = (p) => (p < seuil ? 'alerte' : `c${haut === bas ? 3 : 5 - Math.min(4, Math.floor(((p - bas) / (haut - bas)) * 5))}`);
   const cellule = (d, n) => {
     const r = plus(d, n);
     if (r > fenetre.fin) return '<td></td>';
@@ -78,7 +85,7 @@ function calendrier() {
     <thead><tr><th scope="col">Départ</th>${colonnes.map((n) => `<th scope="col">${n}<br>nuits</th>`).join('')}</tr></thead>
     <tbody>${departs.map((d) => `<tr><th scope="row">${ech(mini(d))}</th>${colonnes.map((n) => cellule(d, n)).join('')}</tr>`).join('')}</tbody>`;
   $('#legende').innerHTML = `
-    <div><i class="alerte"></i>Sous ${euros(seuilMiami)}, tu reçois une alerte</div>
+    <div><i class="alerte"></i>Sous ${euros(seuil)}, tu reçois une alerte</div>
     ${prix.length ? `<div class="rampe">${euros(bas)}<i class="c5"></i><i class="c4"></i><i class="c3"></i><i class="c2"></i><i class="c1"></i>${euros(haut)}</div>` : ''}
     <div><i class="point"></i>Tes dates</div>
     <div>? Pas encore vérifié</div>${$('#calendrier').textContent.includes('–') ? '<div>– Aucun vol trouvé</div>' : ''}`;
@@ -107,7 +114,10 @@ function detail() {
 
 function courbe() {
   const boite = $('#courbe');
-  const pts = donnees.miami.historique;
+  boite.style.height = '';
+  boite.tabIndex = 0;
+  $('#chiffres').hidden = false;
+  const pts = dest().historique;
   if (pts.length < 2) {
     boite.style.height = 'auto';
     boite.removeAttribute('tabindex');
@@ -115,7 +125,7 @@ function courbe() {
     $('#chiffres').hidden = true;
     return;
   }
-  const seuil = donnees.reglages.seuilMiami;
+  const { seuil } = dest();
   const L = boite.clientWidth; const H = boite.clientHeight;
   const m = { h: 26, b: 32, g: 8, d: 58 };
   const vals = [...pts.map((p) => p.prix), seuil];
@@ -194,29 +204,50 @@ const fleches = () => {
 };
 
 function etapes() {
-  const { fenetre, nuits, seuilMiami, remiseMin } = donnees.reglages;
+  const { fenetre, nuits, remiseMin } = donnees.reglages;
+  const suivies = Object.values(donnees.destinations);
+  const liste = (x) => x.length > 1 ? `${x.slice(0, -1).join(', ')} et ${x.at(-1)}` : x[0];
   const icones = [
     '<circle cx="21" cy="21" r="14"/><path d="M32 32l12 12M21 13v16M13 21h16"/>',
     '<path d="M6 40V26M18 40V14M30 40V22M42 40V8"/>',
     '<path d="M10 34c4-4 3-8 3-14a11 11 0 0122 0c0 6-1 10 3 14zM20 41c2 3 6 3 8 0"/>',
   ];
   const textes = [
-    ['Je scanne deux fois par jour', `Google Flights, de Paris vers Miami, du ${jourMois(fenetre.debut)} au ${jourMois(fenetre.fin)}, pour ${nuits.min} à ${nuits.max} nuits.`],
-    ['Je compare les dates', 'Tes dates sont vérifiées chaque jour, toutes les autres en une dizaine de jours.'],
-    ['Je te préviens', `Un message Discord, dès que Miami passe sous ${euros(seuilMiami)} ou qu'une autre ville perd ${remiseMin} %.`],
+    ['Je scanne deux fois par jour', `Google Flights, de Paris vers ${liste(suivies.map((v) => v.nom))}, du ${jourMois(fenetre.debut)} au ${jourMois(fenetre.fin)}, pour ${nuits.min} à ${nuits.max} nuits.`],
+    ['Je compare les dates', 'Tes dates et les meilleurs prix sont revérifiés tous les deux jours. Les autres dates passent à tour de rôle.'],
+    ['Je te préviens', `Un message Discord quand un prix passe sous le seuil : ${liste(suivies.map((v) => `${euros(v.seuil)} pour ${v.nom}`))}. Aussi quand une autre ville perd ${remiseMin} %.`],
   ];
   $('#etapes').innerHTML = textes.map(([t, p], i) => `<li><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icones[i]}</svg><div><h3>${t}</h3><p>${ech(p)}</p></div></li>`).join('');
 }
 
 function tout() { billet(); encoches(); calendrier(); detail(); }
 
+function choisirVille(id) {
+  ville = id;
+  const { depart, retour } = donnees.reglages.ideal;
+  choisie = vol(`${depart}_${retour}`) ? `${depart}_${retour}` : meilleure()?.cle ?? null;
+  for (const x of document.querySelectorAll('.ville')) x.textContent = dest().nom;
+  for (const b of document.querySelectorAll('.villes button')) b.setAttribute('aria-pressed', b.dataset.ville === id);
+  tout(); courbe();
+}
+
 try {
   const r = await fetch('data/deals.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
   donnees = await r.json();
-  const { depart, retour } = donnees.reglages.ideal;
-  choisie = vol(`${depart}_${retour}`) ? `${depart}_${retour}` : meilleure()?.cle ?? null;
-  tout(); cartes(); etapes();
+  for (const groupe of document.querySelectorAll('.villes')) {
+    groupe.innerHTML = Object.entries(donnees.destinations).map(([id, v]) => `<button type="button" data-ville="${ech(id)}">${ech(v.nom)}</button>`).join('');
+    groupe.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      choisirVille(b.dataset.ville);
+      try { localStorage.setItem('ville', ville); } catch { /* navigation privée */ }
+    });
+  }
+  let memoire = null;
+  try { memoire = localStorage.getItem('ville'); } catch { /* navigation privée */ }
+  choisirVille(memoire in donnees.destinations ? memoire : Object.keys(donnees.destinations)[0]);
+  cartes(); etapes();
   new ResizeObserver(() => { courbe(); encoches(); }).observe($('#courbe').parentElement);
   new ResizeObserver(encoches).observe($('#meilleur'));
   $('#etat').textContent = `Dernier scan ${depuis(donnees.maj)}.`;
@@ -230,11 +261,11 @@ try {
     detail();
     if (innerWidth < 900) $('#detail').scrollIntoView({ block: 'nearest' });
   });
-  $('.choix').addEventListener('click', (e) => {
+  $('.tri').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     tri = b.dataset.tri;
-    for (const x of document.querySelectorAll('.choix button')) x.setAttribute('aria-pressed', x === b);
+    for (const x of document.querySelectorAll('.tri button')) x.setAttribute('aria-pressed', x === b);
     cartes();
   });
   const glisser = (s) => $('#cartes').scrollBy({ left: s * Math.max(316, $('#cartes').clientWidth - 316), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
