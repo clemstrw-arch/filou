@@ -152,5 +152,7 @@ test('les messages échappent le HTML et respectent Discord', async () => {
   assert.ok(d.embeds.length <= 10);
   assert.match(d.content, /Miami à 500 €/);
   assert.match(d.embeds[0].description, /sam\. 17 juil\. → mar\. 27 juil\./);
+  const long = { ...choix.miami[0], escales: 1, duree: 1400, direct: vol(787, { compagnie: 'Direct Air' }) };
+  assert.match(messageDiscord({ miami: [long], ailleurs: [] }).embeds[0].description, /1 escale · 23 h 20\. En direct : 787 €, Direct Air/);
   assert.equal((await envoyer(choix, {})).aucun, true);
 });

@@ -49,7 +49,14 @@ function billet() {
   $('#meilleur').innerHTML = `
     <div class="ligne"><p class="prix">${euros(m.v.prix)}</p><span>aller-retour par personne</span></div>
     <strong>${ech(court(d))} au ${ech(court(r))}</strong>
-    <div class="bas"><p>${ech([escales(m.v.escales), m.v.compagnie].filter(Boolean).join(', '))}<br>Vu ${depuis(m.v.vu)}</p>${lien(m.v.lien, 'Ouvrir ce vol')}</div>`;
+    ${m.v.escales !== 0 && m.v.direct ? `<p class="option"><b>${euros(m.v.direct.prix)} en direct</b> ${ech([m.v.direct.compagnie, duree(m.v.direct.duree)].filter(Boolean).join(', '))}</p>` : ''}
+    <div class="bas"><p>${ech([escales(m.v.escales), duree(m.v.duree), m.v.compagnie].filter(Boolean).join(', '))}<br>Vu ${depuis(m.v.vu)}</p>${lien(m.v.lien, 'Voir les vols')}</div>`;
+}
+
+// Place les encoches du billet sur la ligne pointillée, dont la hauteur dépend du texte.
+function encoches() {
+  const bas = $('#meilleur .bas');
+  if (bas) $('#meilleur').style.setProperty('--trou', `${$('#meilleur').clientHeight - bas.offsetTop - 1}px`);
 }
 
 function calendrier() {
@@ -91,7 +98,7 @@ function detail() {
     ['Durée aller', duree(v.duree)],
     ['Décollage', v.heure],
     ['Prix habituel', v.habituel ? `${v.habituel[0]} à ${v.habituel[1]} €` : null],
-    ['Vol direct', v.escales !== 0 && v.direct ? `dès ${euros(v.direct.prix)}` : null],
+    ['En direct', v.escales !== 0 && v.direct ? `${euros(v.direct.prix)}, ${v.direct.compagnie}` : null],
     ['Vérifié', depuis(v.vu)],
   ].filter(([, x]) => x);
   $('#detail').innerHTML = `<p class="prix">${euros(v.prix)}</p>
@@ -204,7 +211,7 @@ function etapes() {
   $('#etapes').innerHTML = textes.map(([t, p], i) => `<li><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icones[i]}</svg><div><h3>${t}</h3><p>${ech(p)}</p></div></li>`).join('');
 }
 
-function tout() { billet(); calendrier(); detail(); }
+function tout() { billet(); encoches(); calendrier(); detail(); }
 
 try {
   const r = await fetch('data/deals.json', { cache: 'no-cache' });
@@ -214,7 +221,8 @@ try {
   const { depart, retour } = donnees.reglages.ideal;
   choisie = vol(`${depart}_${retour}`) ? `${depart}_${retour}` : meilleure()?.cle ?? null;
   tout(); cartes(); etapes();
-  new ResizeObserver(courbe).observe($('#courbe').parentElement);
+  new ResizeObserver(() => { courbe(); encoches(); }).observe($('#courbe').parentElement);
+  new ResizeObserver(encoches).observe($('#meilleur'));
   $('#etat').textContent = donnees.exemple ? 'En attente du premier scan.' : `Dernier scan ${depuis(donnees.maj)}.`;
 
   $('#direct').addEventListener('change', () => { if (choisie && !vol(choisie)) choisie = meilleure()?.cle ?? null; tout(); });

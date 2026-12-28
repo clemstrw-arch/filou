@@ -40,12 +40,13 @@ nav a:hover{text-decoration:underline}
 .decor{position:absolute;right:0;bottom:0;width:100%;height:min(66%,560px)}
 .avion{display:none}
 .billet{position:relative;margin-top:26px;background:#fff;border-radius:22px;padding:20px 22px;width:min(100%,460px);box-shadow:0 10px 0 rgb(58 13 43/.14);
--webkit-mask:radial-gradient(circle 11px at 0 var(--trou,58%),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% var(--trou,58%),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 var(--trou,58%),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% var(--trou,58%),#0000 98%,#000) right/51% 100% no-repeat}
+-webkit-mask:radial-gradient(circle 11px at 0 calc(100% - var(--trou,96px)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - var(--trou,96px)),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 calc(100% - var(--trou,96px)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - var(--trou,96px)),#0000 98%,#000) right/51% 100% no-repeat}
 .attente{padding:44px 0;text-align:center;color:var(--doux)}
 .prix{font-size:clamp(56px,9vw,76px);font-weight:800;line-height:.95}
 .ligne{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .ligne span{color:var(--doux)}
 .billet strong,.detail strong{display:block;font-size:19px;line-height:1.35}
+.option{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--t1);font-size:16px;line-height:1.35}
 .bas{border-top:3px dotted #e6bccb;margin-top:16px;padding-top:16px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
 .bas p{color:var(--doux);font-size:15px;line-height:1.35;flex:1 1 150px}
 

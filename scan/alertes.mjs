@@ -24,7 +24,10 @@ export function choisirAlertes({ miami, ailleurs }, deja, config, now) {
 }
 
 const escales = (n) => (n == null ? '' : n === 0 ? 'direct' : n === 1 ? '1 escale' : `${n} escales`);
-const detail = (v) => [`${v.de} → ${v.vers}`, v.compagnie, escales(v.escales)].filter(Boolean).join(' · ');
+const duree = (m) => (m ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : '');
+// Le moins cher a parfois une très longue escale : on rappelle toujours le prix du direct.
+const detail = (v) => [`${v.de} → ${v.vers}`, v.compagnie, escales(v.escales), duree(v.duree)].filter(Boolean).join(' · ')
+  + (v.escales && v.direct ? `. En direct : ${v.direct.prix} €, ${v.direct.compagnie}` : '');
 const dates = (v) => `${lisible(v.depart)} → ${lisible(v.retour)}`;
 
 export function titre({ miami, ailleurs }) {
