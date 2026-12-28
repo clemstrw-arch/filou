@@ -4,7 +4,7 @@
   "fenetre": { "debut": "2027-07-15", "fin": "2027-07-31" },
   "nuits": { "min": 7, "max": 14 },
   "ideal": { "depart": "2027-07-17", "retour": "2027-07-27" },
-  "seuilMiami": 550,
+  "seuilMiami": 650,
   "remiseMin": 40,
   "adultes": 1,
   "scansParJour": 2,

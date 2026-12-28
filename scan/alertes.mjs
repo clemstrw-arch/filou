@@ -17,7 +17,7 @@ export function choisirAlertes({ miami, ailleurs }, deja, config, now) {
     .map((v) => ({ ...v, id: `${v.vers}_${v.depart}_${v.retour}` }))
     .sort((x, y) => y.remise - x.remise);
   return {
-    miami: m.filter((v) => nouveau(v.id, v.prix)).sort((x, y) => x.prix - y.prix),
+    miami: m.filter((v) => nouveau(v.id, v.prix)).sort((x, y) => x.prix - y.prix).slice(0, 4),
     ailleurs: a.filter((v) => nouveau(v.id, v.prix)).slice(0, 6),
   };
 }
@@ -46,7 +46,7 @@ export function messageDiscord(choix) {
     username: 'Filou',
     content: `**${titre(choix)}** · vérifie vite, les prix bougent.`,
     embeds: [
-      ...choix.miami.slice(0, 4).map((v) => carte(v, 0xff4f8b)),
+      ...choix.miami.map((v) => carte(v, 0xff4f8b)),
       ...choix.ailleurs.map((v) => carte(v, 0x007f86)),
     ],
     allowed_mentions: { parse: [] },

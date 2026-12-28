@@ -30,12 +30,16 @@ export function fenetresDeals({ fenetre, nuits }, jour) {
 }
 
 // Combien de recherches ce scan peut dépenser sans vider le quota avant son renouvellement.
-export function budget(compte, config, jour) {
-  const reste = compte.total_searches_left ?? compte.plan_searches_left ?? 0;
+// "demande" permet de lancer à la main un scan plus gros, par exemple pour remplir le calendrier.
+export function budget(compte, config, jour, demande = 0) {
+  const parHeure = (compte.account_rate_limit_per_hour ?? Infinity) - (compte.this_hour_searches ?? 0);
+  const reste = Math.max(0, Math.min(compte.total_searches_left ?? compte.plan_searches_left ?? 0, parHeure));
+  if (demande > 0) return Math.min(demande, reste);
   const finDeMois = ajouter(jour.slice(0, 8) + '01', 32).slice(0, 8) + '01';
   const renouvellement = compte.plan_renewal_date || finDeMois;
   const jours = Math.max(1, ecart(jour, renouvellement));
-  const parScan = Math.floor(reste / (jours * config.scansParJour));
+  const quota = compte.total_searches_left ?? compte.plan_searches_left ?? 0;
+  const parScan = Math.floor(quota / (jours * config.scansParJour));
   // S'il reste peu de quota, on fait quand même une recherche tant qu'il y en a.
   return Math.min(config.rechercheMaxParScan, reste, Math.max(1, parScan));
 }

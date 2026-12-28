@@ -39,6 +39,10 @@ test('le budget tient tout le mois, même sans date de renouvellement', () => {
   assert.ok(reste >= 0 && reste < 20, `reste ${reste}`);
   assert.equal(budget({ total_searches_left: 0, plan_renewal_date: null }, config, jour), 0);
   assert.ok(budget({ total_searches_left: 250, plan_renewal_date: null }, config, jour) >= 1);
+  const c = { total_searches_left: 242, account_rate_limit_per_hour: 50, this_hour_searches: 8, plan_renewal_date: null };
+  assert.equal(budget(c, config, jour, 45), 42, 'la limite horaire passe avant la demande');
+  assert.equal(budget({ ...c, this_hour_searches: 0 }, config, jour, 45), 45);
+  assert.equal(budget({ ...c, this_hour_searches: 50 }, config, jour), 0);
 });
 
 test('les dates idéales puis le meilleur prix passent en premier', () => {
@@ -88,8 +92,8 @@ const vol = (prix, plus = {}) => ({ prix, compagnie: 'Test Air', escales: 0, dur
 test('alerte sous le seuil, sans répéter, sauf nouvelle baisse', () => {
   const v = { ...vol(549), cle: 'a', depart: '2027-07-17', retour: '2027-07-27' };
   const choix = (prix, deja) => choisirAlertes({ miami: [{ ...v, prix }], ailleurs: [] }, deja, config, now.getTime()).miami.length;
-  assert.equal(choix(550, {}), 0);
-  assert.equal(choix(549, {}), 1);
+  assert.equal(choix(650, {}), 0);
+  assert.equal(choix(649, {}), 1);
   const hier = { miami_a: { prix: 549, quand: '2027-01-09T05:00:00Z' } };
   assert.equal(choix(545, hier), 0);
   assert.equal(choix(539, hier), 1);

@@ -12,6 +12,10 @@ on:
         description: "Envoyer seulement une alerte de test sur Discord"
         type: boolean
         default: false
+      recherches:
+        description: "Nombre de recherches (vide = automatique)"
+        type: string
+        default: ""
 
 concurrency:
   group: filou
@@ -41,6 +45,7 @@ jobs:
         if: ${{ !inputs.essai_discord }}
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          RECHERCHES: ${{ inputs.recherches }}
         run: npm run scan
       - name: Enregistrer les prix
         if: ${{ !cancelled() && !inputs.essai_discord }}
@@ -80,7 +85,14 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.encore.outputs.page_url }}
     steps:
       - id: pages
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub Pages répond parfois par une erreur passagère : on réessaie une fois.
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 30
+      - id: encore
+        if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v5

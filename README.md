@@ -39,7 +39,7 @@ Tout se change dans [`config.json`](config.json) :
 1. Copier ce dépôt avec **Fork**, puis activer les actions dans l'onglet **Actions**.
 2. Dans **Settings → Secrets and variables → Actions**, ajouter `SERPAPI_KEY` (clé d'un compte SerpApi gratuit) et `DISCORD_WEBHOOK` (adresse d'un webhook Discord).
 3. Dans **Settings → Pages**, choisir la source **GitHub Actions**.
-4. Dans **Actions → Filou → Run workflow**, cocher l'alerte de test pour vérifier Discord, puis relancer sans la case pour un vrai scan.
+4. Dans **Actions → Filou → Run workflow**, cocher l'alerte de test pour vérifier Discord, puis relancer sans la case pour un vrai scan. Le champ « Nombre de recherches » permet d'en faire plus d'un coup, par exemple 52 pour remplir tout le calendrier.
 
 Les clés restent dans les secrets GitHub, jamais dans un fichier.
 
