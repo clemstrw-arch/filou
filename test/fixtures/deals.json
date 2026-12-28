@@ -1,0 +1,95 @@
+{
+ "search_metadata": {
+  "id": "69df341afe1c6b0c8741b97a",
+  "status": "Success",
+  "json_endpoint": "https://serpapi.com/searches/NsiaMlh76FXwRFtJwEqzxQ/69df341afe1c6b0c8741b97a.json",
+  "created_at": "2026-04-15 06:45:46 UTC",
+  "processed_at": "2026-04-15 06:45:46 UTC",
+  "google_flights_deals_url": "https://www.google.com/travel/flights/deals?hl=en&gl=us&curr=USD&tfs=CBwQBhoJagcIARIDQ0RHGglyBwgBEgNDREdAAUgBcAGCAQsI____________AZgBAdoBCAoEMAFIARAD",
+  "raw_html_file": "https://serpapi.com/searches/NsiaMlh76FXwRFtJwEqzxQ/69df341afe1c6b0c8741b97a.html",
+  "prettify_html_file": "https://serpapi.com/searches/NsiaMlh76FXwRFtJwEqzxQ/69df341afe1c6b0c8741b97a.prettify",
+  "total_time_taken": 1.05
+ },
+ "search_parameters": {
+  "engine": "google_flights_deals",
+  "hl": "en",
+  "gl": "us",
+  "departure_id": "CDG",
+  "currency": "USD"
+ },
+ "departure_informations": {
+  "airport_name": "Paris Charles de Gaulle Airport",
+  "airport_code": "CDG",
+  "city": "Paris",
+  "city_id": "/m/05qtj",
+  "country": "France",
+  "gps_coordinates": {
+   "latitude": 49.0097222,
+   "longitude": 2.54777778
+  }
+ },
+ "deals": [
+  {
+   "destination_id": "/m/0k02q",
+   "name": "São Vicente",
+   "country": "Cape Verde",
+   "price": 468,
+   "average_price": 2023,
+   "discount_percentage": 77,
+   "flight_link": "https://www.google.com/travel/flights?tfs=CCoQAhojEgoyMDI2LTA5LTIxagcIARIDQ0RHcgwIAhIIL20vMGswMnEaIxIKMjAyNi0wOS0yN2oMCAISCC9tLzBrMDJxcgcIARIDQ0RHQAFIAVIDVVNEenxDalJJUzB4RVdWQTBjVzFEV0d0QlFrTk5jbWRDUnkwdExTMHRMUzB0ZG5kaVpYSXhNVUZCUVVGQlIyNW1Ua0p6UW10dlVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVEFhQ3dpYTdRSVFBaG9EVlZORU9EaHdtdTBD&curr=USD&hl=en-US&gl=US&gsas=1",
+   "serpapi_flight_link": "https://serpapi.com/search.json?arrival_id=%2Fm%2F0k02q&currency=USD&deep_search=true&departure_id=CDG&engine=google_flights&gl=us&hl=en&outbound_date=2026-09-21&return_date=2026-09-27",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSckNH_rI-kBJM6PJ-RAKRePrYid1GUv0qhBH4U4D5UJLafW0hdULdYan8zocbhufPAg32weA",
+   "outbound_date": "2026-09-21",
+   "return_date": "2026-09-27",
+   "departure_airport_code": "CDG",
+   "arrival_airport_code": "VXE",
+   "flight_duration": 350,
+   "stops": 0,
+   "airline": "Cabo Verde Airlines",
+   "airline_code": "VR",
+   "description": "Cape Verde island with beaches, colonial buildings in Mindelo city & Parque Natural Monte Verde.",
+   "highlights": "Port city of Mindelo & Monte Verde park"
+  },
+  {
+   "destination_id": "/m/04yqyw",
+   "name": "Calvi",
+   "country": "France",
+   "price": 118,
+   "average_price": 476,
+   "discount_percentage": 75,
+   "flight_link": "https://www.google.com/travel/flights?tfs=CCoQAhokEgoyMDI2LTA2LTI4agcIARIDQ0RHcg0IAhIJL20vMDR5cXl3GiQSCjIwMjYtMDctMDRqDQgCEgkvbS8wNHlxeXdyBwgBEgNDREdAAUgBUgNVU0R6fENqUklTMHhFV1ZBMGNXMURXR3RCUWtOTmNtZENSeTB0TFMwdExTMHRkbmRpWlhJeE1VRkJRVUZCUjI1bVRrSnpRbXR2VUhsQkVoSkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xURWFDZ2pnV3hBQ0dnTlZVMFE0T0hEZ1d3PT0&curr=USD&hl=en-US&gl=US&gsas=1",
+   "serpapi_flight_link": "https://serpapi.com/search.json?arrival_id=%2Fm%2F04yqyw&currency=USD&deep_search=true&departure_id=CDG&engine=google_flights&gl=us&hl=en&outbound_date=2026-06-28&return_date=2026-07-04",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSHFraY_5UQPbLXwkvhOjRs5cYy3rjbOE25c-yKiGf7NEVzPm7fG4u6usoov8ogtjAXtxGKqQ",
+   "outbound_date": "2026-06-28",
+   "return_date": "2026-07-04",
+   "departure_airport_code": "CDG",
+   "arrival_airport_code": "CLY",
+   "flight_duration": 110,
+   "stops": 0,
+   "airline": "easyJet",
+   "airline_code": "U2",
+   "description": "Corsican town with a medieval citadel, the cathedral of St-Jean-Baptiste, & Quai Landry esplanade.",
+   "highlights": "St-Jean-Baptiste Cathedral & Quai Landry"
+  },
+  {
+   "destination_id": "/m/01_8b9",
+   "name": "Tetouan",
+   "country": "Morocco",
+   "price": 175,
+   "average_price": 560,
+   "discount_percentage": 69,
+   "flight_link": "https://www.google.com/travel/flights?tfs=CCoQAhokEgoyMDI2LTA2LTA0agcIARIDQ0RHcg0IAhIJL20vMDFfOGI5GiQSCjIwMjYtMDYtMTFqDQgCEgkvbS8wMV84YjlyBwgBEgNDREdAAUgBUgNVU0R6fENqUklTMHhFV1ZBMGNXMURXR3RCUWtOTmNtZENSeTB0TFMwdExTMHRkbmRpWlhJeE1VRkJRVUZCUjI1bVRrSnpRbXR2VUhsQkVoSkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xUSWFDd2pWaUFFUUFob0RWVk5FT0RodzFZZ0I&curr=USD&hl=en-US&gl=US&gsas=1",
+   "serpapi_flight_link": "https://serpapi.com/search.json?arrival_id=%2Fm%2F01_8b9&currency=USD&deep_search=true&departure_id=CDG&engine=google_flights&gl=us&hl=en&outbound_date=2026-06-04&return_date=2026-06-11",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSPD7dWLi5abOyX7IkmzQxNTywOBGfRCPbBnAiuAtFcc2uijKcbi_JKpWwbYcqx4H0HmjtyCg",
+   "outbound_date": "2026-06-04",
+   "return_date": "2026-06-11",
+   "departure_airport_code": "CDG",
+   "arrival_airport_code": "TTU",
+   "flight_duration": 175,
+   "stops": 0,
+   "airline": "Royal Air Maroc",
+   "airline_code": "AT",
+   "highlights": "Beach and palace"
+  }
+ ]
+}

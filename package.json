@@ -1,0 +1,19 @@
+{
+  "name": "filou",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Surveille les vols Paris - Miami de fin juillet et previent quand un prix chute.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "scan": "node scan/scan.mjs",
+    "test": "node --test",
+    "exemple": "node scan/exemple.mjs",
+    "essai-alerte": "node scan/essai-alerte.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
+}

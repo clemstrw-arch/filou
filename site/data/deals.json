@@ -1,0 +1,1489 @@
+{
+ "exemple": true,
+ "maj": "2026-12-28T23:04:15.707Z",
+ "reglages": {
+  "fenetre": {
+   "debut": "2027-07-15",
+   "fin": "2027-07-31"
+  },
+  "nuits": {
+   "min": 7,
+   "max": 14
+  },
+  "ideal": {
+   "depart": "2027-07-17",
+   "retour": "2027-07-27"
+  },
+  "seuilMiami": 550,
+  "remiseMin": 40,
+  "adultes": 1
+ },
+ "miami": {
+  "paires": {
+   "2027-07-15_2027-07-22": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 647,
+    "escales": 1,
+    "duree": 780,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 810,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-22T21:51:45.559Z"
+   },
+   "2027-07-15_2027-07-23": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "FLL",
+    "heure": "10:35",
+    "prix": 739,
+    "escales": 1,
+    "duree": 858,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 894,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T15:55:18.518Z"
+   },
+   "2027-07-15_2027-07-24": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 723,
+    "escales": 1,
+    "duree": 974,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 854,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T08:24:35.695Z"
+   },
+   "2027-07-15_2027-07-25": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 755,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 755,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T09:39:23.612Z"
+   },
+   "2027-07-15_2027-07-26": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 684,
+    "escales": 1,
+    "duree": 995,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 769,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-21T10:21:23.277Z"
+   },
+   "2027-07-15_2027-07-27": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 594,
+    "escales": 1,
+    "duree": 904,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 760,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T14:06:17.392Z"
+   },
+   "2027-07-15_2027-07-28": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 657,
+    "escales": 1,
+    "duree": 911,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 836,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-24T03:04:30.806Z"
+   },
+   "2027-07-15_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 624,
+    "escales": 1,
+    "duree": 871,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 731,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-27T20:48:00.976Z"
+   },
+   "2027-07-16_2027-07-23": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 699,
+    "escales": 1,
+    "duree": 829,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 825,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T13:23:32.448Z"
+   },
+   "2027-07-16_2027-07-24": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 660,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 660,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T05:18:51.440Z"
+   },
+   "2027-07-16_2027-07-25": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 795,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 795,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-22T15:21:48.354Z"
+   },
+   "2027-07-16_2027-07-26": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 720,
+    "escales": 1,
+    "duree": 957,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 862,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T11:42:57.301Z"
+   },
+   "2027-07-16_2027-07-27": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "FLL",
+    "heure": "10:35",
+    "prix": 736,
+    "escales": 1,
+    "duree": 862,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 807,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T14:26:39.438Z"
+   },
+   "2027-07-16_2027-07-28": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 797,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 797,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-23T02:24:32.467Z"
+   },
+   "2027-07-16_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 833,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 833,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T02:54:05.830Z"
+   },
+   "2027-07-16_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 741,
+    "escales": 1,
+    "duree": 1005,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 893,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-27T18:12:18.328Z"
+   },
+   "2027-07-17_2027-07-24": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 751,
+    "escales": 1,
+    "duree": 889,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 857,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T21:53:35.364Z"
+   },
+   "2027-07-17_2027-07-25": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 796,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 796,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T07:14:17.494Z"
+   },
+   "2027-07-17_2027-07-26": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 796,
+    "escales": 1,
+    "duree": 959,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 922,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-23T13:22:41.290Z"
+   },
+   "2027-07-17_2027-07-27": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 799,
+    "escales": 1,
+    "duree": 958,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 959,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T21:04:15.707Z"
+   },
+   "2027-07-17_2027-07-28": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 710,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 710,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T15:51:48.226Z"
+   },
+   "2027-07-17_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "FLL",
+    "heure": "10:35",
+    "prix": 717,
+    "escales": 1,
+    "duree": 849,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 822,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-22T08:01:04.507Z"
+   },
+   "2027-07-17_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 573,
+    "escales": 1,
+    "duree": 858,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 656,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-22T16:59:47.766Z"
+   },
+   "2027-07-17_2027-07-31": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 834,
+    "escales": 1,
+    "duree": 797,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 949,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T11:13:56.854Z"
+   },
+   "2027-07-18_2027-07-25": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 735,
+    "escales": 1,
+    "duree": 1006,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 908,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-23T06:06:38.107Z"
+   },
+   "2027-07-18_2027-07-26": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 770,
+    "escales": 1,
+    "duree": 881,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 832,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T00:54:28.612Z"
+   },
+   "2027-07-18_2027-07-27": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 681,
+    "escales": 1,
+    "duree": 925,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 785,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-24T21:38:32.327Z"
+   },
+   "2027-07-18_2027-07-28": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 736,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 736,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-22T20:13:46.030Z"
+   },
+   "2027-07-18_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 744,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 744,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T03:16:10.055Z"
+   },
+   "2027-07-18_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 805,
+    "escales": 1,
+    "duree": 892,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 938,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-22T08:43:45.257Z"
+   },
+   "2027-07-19_2027-07-26": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 641,
+    "escales": 1,
+    "duree": 854,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 729,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T01:19:42.119Z"
+   },
+   "2027-07-19_2027-07-27": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 724,
+    "escales": 1,
+    "duree": 851,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 817,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T15:03:24.597Z"
+   },
+   "2027-07-19_2027-07-28": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 652,
+    "escales": 1,
+    "duree": 956,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 817,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T08:14:54.735Z"
+   },
+   "2027-07-19_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 614,
+    "escales": 1,
+    "duree": 865,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 679,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T05:29:23.011Z"
+   },
+   "2027-07-19_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 586,
+    "escales": 1,
+    "duree": 816,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 679,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-21T20:28:35.967Z"
+   },
+   "2027-07-19_2027-07-31": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 601,
+    "escales": 1,
+    "duree": 781,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 700,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T16:51:13.297Z"
+   },
+   "2027-07-20_2027-07-27": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 713,
+    "escales": 1,
+    "duree": 800,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 791,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-21T19:29:02.688Z"
+   },
+   "2027-07-20_2027-07-28": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 702,
+    "escales": 1,
+    "duree": 942,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 795,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T03:52:45.127Z"
+   },
+   "2027-07-20_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 497,
+    "escales": 1,
+    "duree": 928,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 640,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T21:04:15.707Z"
+   },
+   "2027-07-20_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 742,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 742,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-22T03:02:45.273Z"
+   },
+   "2027-07-21_2027-07-28": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 668,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 668,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-24T05:59:32.034Z"
+   },
+   "2027-07-21_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 721,
+    "escales": 1,
+    "duree": 885,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 858,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-23T19:50:10.834Z"
+   },
+   "2027-07-21_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 678,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 678,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-27T06:20:30.446Z"
+   },
+   "2027-07-21_2027-07-31": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 681,
+    "escales": 1,
+    "duree": 898,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 793,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-21T21:06:43.847Z"
+   },
+   "2027-07-22_2027-07-29": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 730,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 730,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-21T00:40:12.028Z"
+   },
+   "2027-07-22_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 652,
+    "escales": 0,
+    "duree": 615,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 652,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-25T20:14:17.875Z"
+   },
+   "2027-07-22_2027-07-31": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 742,
+    "escales": 1,
+    "duree": 865,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 846,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-24T14:00:51.871Z"
+   },
+   "2027-07-23_2027-07-30": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 691,
+    "escales": 1,
+    "duree": 978,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 822,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-28T16:18:55.788Z"
+   },
+   "2027-07-23_2027-07-31": {
+    "compagnie": "Compagnie exemple",
+    "de": "CDG",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 748,
+    "escales": 1,
+    "duree": 826,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 891,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-26T14:16:11.149Z"
+   },
+   "2027-07-24_2027-07-31": {
+    "compagnie": "Compagnie exemple",
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "10:35",
+    "prix": 734,
+    "escales": 1,
+    "duree": 897,
+    "direct": {
+     "compagnie": "Compagnie exemple",
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "10:35",
+     "prix": 821,
+     "escales": 0,
+     "duree": 615
+    },
+    "habituel": [
+     620,
+     880
+    ],
+    "lien": null,
+    "vu": "2026-12-23T11:22:53.686Z"
+   }
+  },
+  "historique": [
+   {
+    "jour": "2026-11-29",
+    "prix": 639
+   },
+   {
+    "jour": "2026-11-30",
+    "prix": 636
+   },
+   {
+    "jour": "2026-12-01",
+    "prix": 633
+   },
+   {
+    "jour": "2026-12-02",
+    "prix": 632
+   },
+   {
+    "jour": "2026-12-03",
+    "prix": 628
+   },
+   {
+    "jour": "2026-12-04",
+    "prix": 625
+   },
+   {
+    "jour": "2026-12-05",
+    "prix": 610
+   },
+   {
+    "jour": "2026-12-06",
+    "prix": 607
+   },
+   {
+    "jour": "2026-12-07",
+    "prix": 604
+   },
+   {
+    "jour": "2026-12-08",
+    "prix": 589
+   },
+   {
+    "jour": "2026-12-09",
+    "prix": 585
+   },
+   {
+    "jour": "2026-12-10",
+    "prix": 582
+   },
+   {
+    "jour": "2026-12-11",
+    "prix": 581
+   },
+   {
+    "jour": "2026-12-12",
+    "prix": 578
+   },
+   {
+    "jour": "2026-12-13",
+    "prix": 574
+   },
+   {
+    "jour": "2026-12-14",
+    "prix": 557
+   },
+   {
+    "jour": "2026-12-15",
+    "prix": 554
+   },
+   {
+    "jour": "2026-12-16",
+    "prix": 550
+   },
+   {
+    "jour": "2026-12-17",
+    "prix": 597
+   },
+   {
+    "jour": "2026-12-18",
+    "prix": 594
+   },
+   {
+    "jour": "2026-12-19",
+    "prix": 591
+   },
+   {
+    "jour": "2026-12-20",
+    "prix": 560
+   },
+   {
+    "jour": "2026-12-21",
+    "prix": 557
+   },
+   {
+    "jour": "2026-12-22",
+    "prix": 553
+   },
+   {
+    "jour": "2026-12-23",
+    "prix": 556
+   },
+   {
+    "jour": "2026-12-24",
+    "prix": 553
+   },
+   {
+    "jour": "2026-12-25",
+    "prix": 549
+   },
+   {
+    "jour": "2026-12-26",
+    "prix": 569
+   },
+   {
+    "jour": "2026-12-27",
+    "prix": 566
+   },
+   {
+    "jour": "2026-12-28",
+    "prix": 563
+   },
+   {
+    "jour": "2026-12-29",
+    "prix": 497
+   }
+  ]
+ },
+ "ailleurs": [
+  {
+   "ville": "Lisbonne",
+   "pays": "Portugal",
+   "prix": 89,
+   "prixMoyen": 212,
+   "remise": 58,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "CDG",
+   "vers": "LIS",
+   "escales": 0,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  },
+  {
+   "ville": "Athènes",
+   "pays": "Grèce",
+   "prix": 131,
+   "prixMoyen": 298,
+   "remise": 56,
+   "depart": "2027-07-16",
+   "retour": "2027-07-24",
+   "de": "ORY",
+   "vers": "ATH",
+   "escales": 0,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  },
+  {
+   "ville": "New York",
+   "pays": "États-Unis",
+   "prix": 392,
+   "prixMoyen": 780,
+   "remise": 50,
+   "depart": "2027-07-17",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "JFK",
+   "escales": 0,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  },
+  {
+   "ville": "Marrakech",
+   "pays": "Maroc",
+   "prix": 96,
+   "prixMoyen": 241,
+   "remise": 60,
+   "depart": "2027-07-18",
+   "retour": "2027-07-28",
+   "de": "ORY",
+   "vers": "RAK",
+   "escales": 0,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  },
+  {
+   "ville": "Montréal",
+   "pays": "Canada",
+   "prix": 405,
+   "prixMoyen": 742,
+   "remise": 45,
+   "depart": "2027-07-19",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "YUL",
+   "escales": 0,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  },
+  {
+   "ville": "Palerme",
+   "pays": "Italie",
+   "prix": 84,
+   "prixMoyen": 196,
+   "remise": 57,
+   "depart": "2027-07-20",
+   "retour": "2027-07-28",
+   "de": "ORY",
+   "vers": "PMO",
+   "escales": 0,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  },
+  {
+   "ville": "Cancún",
+   "pays": "Mexique",
+   "prix": 561,
+   "prixMoyen": 1010,
+   "remise": 44,
+   "depart": "2027-07-15",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "CUN",
+   "escales": 1,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  },
+  {
+   "ville": "Reykjavik",
+   "pays": "Islande",
+   "prix": 158,
+   "prixMoyen": 327,
+   "remise": 52,
+   "depart": "2027-07-16",
+   "retour": "2027-07-26",
+   "de": "ORY",
+   "vers": "KEF",
+   "escales": 0,
+   "duree": 200,
+   "compagnie": "Compagnie exemple",
+   "lien": null,
+   "image": null,
+   "vu": "2026-12-28T23:04:15.707Z"
+  }
+ ]
+}
