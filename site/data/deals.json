@@ -1,6 +1,5 @@
 {
- "exemple": false,
- "maj": "2026-12-28T23:21:49.368Z",
+ "maj": "2026-12-28T23:37:05.150Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -91,6 +90,102 @@
     ],
     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjZqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
     "vu": "2026-12-28T23:21:49.368Z"
+   },
+   "2027-07-17_2027-07-28": {
+    "prix": 708,
+    "compagnie": "Tap Air Portugal",
+    "escales": 1,
+    "duree": 1400,
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "21:15",
+    "direct": {
+     "prix": 1112,
+     "compagnie": "Air France",
+     "escales": 0,
+     "duree": 595,
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "13:20"
+    },
+    "habituel": [
+     710,
+     870
+    ],
+    "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjhqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+    "vu": "2026-12-28T23:37:05.150Z"
+   },
+   "2027-07-18_2027-07-27": {
+    "prix": 785,
+    "compagnie": "Tap Air Portugal",
+    "escales": 1,
+    "duree": 1240,
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "07:40",
+    "direct": {
+     "prix": 1209,
+     "compagnie": "Air France",
+     "escales": 0,
+     "duree": 595,
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "13:20"
+    },
+    "habituel": [
+     700,
+     830
+    ],
+    "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjdqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+    "vu": "2026-12-28T23:37:05.150Z"
+   },
+   "2027-07-15_2027-07-27": {
+    "prix": 752,
+    "compagnie": "French bee",
+    "escales": 0,
+    "duree": 590,
+    "de": "ORY",
+    "vers": "MIA",
+    "heure": "17:00",
+    "direct": {
+     "prix": 752,
+     "compagnie": "French bee",
+     "escales": 0,
+     "duree": 590,
+     "de": "ORY",
+     "vers": "MIA",
+     "heure": "17:00"
+    },
+    "habituel": [
+     710,
+     870
+    ],
+    "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjdqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+    "vu": "2026-12-28T23:37:05.150Z"
+   },
+   "2027-07-16_2027-07-26": {
+    "prix": 746,
+    "compagnie": "Air Transat + Porter Airlines",
+    "escales": 1,
+    "duree": 821,
+    "de": "CDG",
+    "vers": "FLL",
+    "heure": "12:00",
+    "direct": {
+     "prix": 1112,
+     "compagnie": "Air France",
+     "escales": 0,
+     "duree": 595,
+     "de": "CDG",
+     "vers": "MIA",
+     "heure": "13:20"
+    },
+    "habituel": [
+     710,
+     870
+    ],
+    "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjZqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+    "vu": "2026-12-28T23:37:05.150Z"
    }
   },
   "historique": [
