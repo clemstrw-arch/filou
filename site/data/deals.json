@@ -1,6 +1,6 @@
 {
- "exemple": true,
- "maj": "2026-12-28T23:04:15.707Z",
+ "exemple": false,
+ "maj": "2026-12-28T23:21:49.368Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -20,1470 +20,596 @@
  },
  "miami": {
   "paires": {
-   "2027-07-15_2027-07-22": {
-    "compagnie": "Compagnie exemple",
+   "2027-07-17_2027-07-27": {
+    "prix": 708,
+    "compagnie": "Tap Air Portugal",
+    "escales": 1,
+    "duree": 1400,
     "de": "ORY",
     "vers": "MIA",
-    "heure": "10:35",
-    "prix": 647,
-    "escales": 1,
-    "duree": 780,
+    "heure": "21:15",
     "direct": {
-     "compagnie": "Compagnie exemple",
+     "prix": 787,
+     "compagnie": "French bee",
+     "escales": 0,
+     "duree": 590,
      "de": "ORY",
      "vers": "MIA",
-     "heure": "10:35",
-     "prix": 810,
-     "escales": 0,
-     "duree": 615
+     "heure": "17:00"
     },
     "habituel": [
-     620,
-     880
+     710,
+     870
     ],
-    "lien": null,
-    "vu": "2026-12-22T21:51:45.559Z"
-   },
-   "2027-07-15_2027-07-23": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "FLL",
-    "heure": "10:35",
-    "prix": 739,
-    "escales": 1,
-    "duree": 858,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 894,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T15:55:18.518Z"
-   },
-   "2027-07-15_2027-07-24": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 723,
-    "escales": 1,
-    "duree": 974,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 854,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T08:24:35.695Z"
-   },
-   "2027-07-15_2027-07-25": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 755,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 755,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-28T09:39:23.612Z"
-   },
-   "2027-07-15_2027-07-26": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 684,
-    "escales": 1,
-    "duree": 995,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 769,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-21T10:21:23.277Z"
-   },
-   "2027-07-15_2027-07-27": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 594,
-    "escales": 1,
-    "duree": 904,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 760,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T14:06:17.392Z"
-   },
-   "2027-07-15_2027-07-28": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 657,
-    "escales": 1,
-    "duree": 911,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 836,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-24T03:04:30.806Z"
-   },
-   "2027-07-15_2027-07-29": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 624,
-    "escales": 1,
-    "duree": 871,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 731,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-27T20:48:00.976Z"
-   },
-   "2027-07-16_2027-07-23": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 699,
-    "escales": 1,
-    "duree": 829,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 825,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T13:23:32.448Z"
-   },
-   "2027-07-16_2027-07-24": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 660,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 660,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T05:18:51.440Z"
-   },
-   "2027-07-16_2027-07-25": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 795,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 795,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-22T15:21:48.354Z"
-   },
-   "2027-07-16_2027-07-26": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 720,
-    "escales": 1,
-    "duree": 957,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 862,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T11:42:57.301Z"
+    "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjdqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+    "vu": "2026-12-28T23:21:49.368Z"
    },
    "2027-07-16_2027-07-27": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "FLL",
-    "heure": "10:35",
-    "prix": 736,
+    "prix": 831,
+    "compagnie": "Tap Air Portugal",
     "escales": 1,
-    "duree": 862,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 807,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T14:26:39.438Z"
-   },
-   "2027-07-16_2027-07-28": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 797,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 797,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-23T02:24:32.467Z"
-   },
-   "2027-07-16_2027-07-29": {
-    "compagnie": "Compagnie exemple",
+    "duree": 875,
     "de": "ORY",
     "vers": "MIA",
-    "heure": "10:35",
-    "prix": 833,
-    "escales": 0,
-    "duree": 615,
+    "heure": "06:00",
     "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 833,
+     "prix": 1112,
+     "compagnie": "Air France",
      "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T02:54:05.830Z"
-   },
-   "2027-07-16_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 741,
-    "escales": 1,
-    "duree": 1005,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 893,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-27T18:12:18.328Z"
-   },
-   "2027-07-17_2027-07-24": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 751,
-    "escales": 1,
-    "duree": 889,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 857,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-28T21:53:35.364Z"
-   },
-   "2027-07-17_2027-07-25": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 796,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
+     "duree": 595,
      "de": "CDG",
      "vers": "MIA",
-     "heure": "10:35",
-     "prix": 796,
-     "escales": 0,
-     "duree": 615
+     "heure": "13:20"
     },
     "habituel": [
-     620,
-     880
+     710,
+     870
     ],
-    "lien": null,
-    "vu": "2026-12-28T07:14:17.494Z"
+    "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjdqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+    "vu": "2026-12-28T23:21:49.368Z"
    },
    "2027-07-17_2027-07-26": {
-    "compagnie": "Compagnie exemple",
+    "prix": 708,
+    "compagnie": "Tap Air Portugal",
+    "escales": 1,
+    "duree": 1400,
     "de": "ORY",
     "vers": "MIA",
-    "heure": "10:35",
-    "prix": 796,
-    "escales": 1,
-    "duree": 959,
+    "heure": "21:15",
     "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 922,
+     "prix": 1112,
+     "compagnie": "Air France",
      "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-23T13:22:41.290Z"
-   },
-   "2027-07-17_2027-07-27": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 799,
-    "escales": 1,
-    "duree": 958,
-    "direct": {
-     "compagnie": "Compagnie exemple",
+     "duree": 595,
      "de": "CDG",
      "vers": "MIA",
-     "heure": "10:35",
-     "prix": 959,
-     "escales": 0,
-     "duree": 615
+     "heure": "13:20"
     },
     "habituel": [
-     620,
-     880
+     700,
+     830
     ],
-    "lien": null,
-    "vu": "2026-12-28T21:04:15.707Z"
-   },
-   "2027-07-17_2027-07-28": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 710,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 710,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-28T15:51:48.226Z"
-   },
-   "2027-07-17_2027-07-29": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "FLL",
-    "heure": "10:35",
-    "prix": 717,
-    "escales": 1,
-    "duree": 849,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 822,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-22T08:01:04.507Z"
-   },
-   "2027-07-17_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 573,
-    "escales": 1,
-    "duree": 858,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 656,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-22T16:59:47.766Z"
-   },
-   "2027-07-17_2027-07-31": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 834,
-    "escales": 1,
-    "duree": 797,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 949,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T11:13:56.854Z"
-   },
-   "2027-07-18_2027-07-25": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 735,
-    "escales": 1,
-    "duree": 1006,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 908,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-23T06:06:38.107Z"
-   },
-   "2027-07-18_2027-07-26": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 770,
-    "escales": 1,
-    "duree": 881,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 832,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T00:54:28.612Z"
-   },
-   "2027-07-18_2027-07-27": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 681,
-    "escales": 1,
-    "duree": 925,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 785,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-24T21:38:32.327Z"
-   },
-   "2027-07-18_2027-07-28": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 736,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 736,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-22T20:13:46.030Z"
-   },
-   "2027-07-18_2027-07-29": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 744,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 744,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T03:16:10.055Z"
-   },
-   "2027-07-18_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 805,
-    "escales": 1,
-    "duree": 892,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 938,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-22T08:43:45.257Z"
-   },
-   "2027-07-19_2027-07-26": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 641,
-    "escales": 1,
-    "duree": 854,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 729,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T01:19:42.119Z"
-   },
-   "2027-07-19_2027-07-27": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 724,
-    "escales": 1,
-    "duree": 851,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 817,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T15:03:24.597Z"
-   },
-   "2027-07-19_2027-07-28": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 652,
-    "escales": 1,
-    "duree": 956,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 817,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T08:14:54.735Z"
-   },
-   "2027-07-19_2027-07-29": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 614,
-    "escales": 1,
-    "duree": 865,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 679,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-28T05:29:23.011Z"
-   },
-   "2027-07-19_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 586,
-    "escales": 1,
-    "duree": 816,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 679,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-21T20:28:35.967Z"
-   },
-   "2027-07-19_2027-07-31": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 601,
-    "escales": 1,
-    "duree": 781,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 700,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T16:51:13.297Z"
-   },
-   "2027-07-20_2027-07-27": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 713,
-    "escales": 1,
-    "duree": 800,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 791,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-21T19:29:02.688Z"
-   },
-   "2027-07-20_2027-07-28": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 702,
-    "escales": 1,
-    "duree": 942,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 795,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T03:52:45.127Z"
-   },
-   "2027-07-20_2027-07-29": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 497,
-    "escales": 1,
-    "duree": 928,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 640,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-28T21:04:15.707Z"
-   },
-   "2027-07-20_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 742,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 742,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-22T03:02:45.273Z"
-   },
-   "2027-07-21_2027-07-28": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 668,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 668,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-24T05:59:32.034Z"
-   },
-   "2027-07-21_2027-07-29": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 721,
-    "escales": 1,
-    "duree": 885,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 858,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-23T19:50:10.834Z"
-   },
-   "2027-07-21_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 678,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 678,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-27T06:20:30.446Z"
-   },
-   "2027-07-21_2027-07-31": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 681,
-    "escales": 1,
-    "duree": 898,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 793,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-21T21:06:43.847Z"
-   },
-   "2027-07-22_2027-07-29": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 730,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 730,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-21T00:40:12.028Z"
-   },
-   "2027-07-22_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 652,
-    "escales": 0,
-    "duree": 615,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 652,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-25T20:14:17.875Z"
-   },
-   "2027-07-22_2027-07-31": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 742,
-    "escales": 1,
-    "duree": 865,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 846,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-24T14:00:51.871Z"
-   },
-   "2027-07-23_2027-07-30": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 691,
-    "escales": 1,
-    "duree": 978,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 822,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-28T16:18:55.788Z"
-   },
-   "2027-07-23_2027-07-31": {
-    "compagnie": "Compagnie exemple",
-    "de": "CDG",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 748,
-    "escales": 1,
-    "duree": 826,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "CDG",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 891,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-26T14:16:11.149Z"
-   },
-   "2027-07-24_2027-07-31": {
-    "compagnie": "Compagnie exemple",
-    "de": "ORY",
-    "vers": "MIA",
-    "heure": "10:35",
-    "prix": 734,
-    "escales": 1,
-    "duree": 897,
-    "direct": {
-     "compagnie": "Compagnie exemple",
-     "de": "ORY",
-     "vers": "MIA",
-     "heure": "10:35",
-     "prix": 821,
-     "escales": 0,
-     "duree": 615
-    },
-    "habituel": [
-     620,
-     880
-    ],
-    "lien": null,
-    "vu": "2026-12-23T11:22:53.686Z"
+    "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjZqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+    "vu": "2026-12-28T23:21:49.368Z"
    }
   },
   "historique": [
    {
-    "jour": "2026-11-29",
-    "prix": 639
-   },
-   {
-    "jour": "2026-11-30",
-    "prix": 636
-   },
-   {
-    "jour": "2026-12-01",
-    "prix": 633
-   },
-   {
-    "jour": "2026-12-02",
-    "prix": 632
-   },
-   {
-    "jour": "2026-12-03",
-    "prix": 628
-   },
-   {
-    "jour": "2026-12-04",
-    "prix": 625
-   },
-   {
-    "jour": "2026-12-05",
-    "prix": 610
-   },
-   {
-    "jour": "2026-12-06",
-    "prix": 607
-   },
-   {
-    "jour": "2026-12-07",
-    "prix": 604
-   },
-   {
-    "jour": "2026-12-08",
-    "prix": 589
-   },
-   {
-    "jour": "2026-12-09",
-    "prix": 585
-   },
-   {
-    "jour": "2026-12-10",
-    "prix": 582
-   },
-   {
-    "jour": "2026-12-11",
-    "prix": 581
-   },
-   {
-    "jour": "2026-12-12",
-    "prix": 578
-   },
-   {
-    "jour": "2026-12-13",
-    "prix": 574
-   },
-   {
-    "jour": "2026-12-14",
-    "prix": 557
-   },
-   {
-    "jour": "2026-12-15",
-    "prix": 554
-   },
-   {
-    "jour": "2026-12-16",
-    "prix": 550
-   },
-   {
-    "jour": "2026-12-17",
-    "prix": 597
-   },
-   {
-    "jour": "2026-12-18",
-    "prix": 594
-   },
-   {
-    "jour": "2026-12-19",
-    "prix": 591
-   },
-   {
-    "jour": "2026-12-20",
-    "prix": 560
-   },
-   {
-    "jour": "2026-12-21",
-    "prix": 557
-   },
-   {
-    "jour": "2026-12-22",
-    "prix": 553
-   },
-   {
-    "jour": "2026-12-23",
-    "prix": 556
-   },
-   {
-    "jour": "2026-12-24",
-    "prix": 553
-   },
-   {
-    "jour": "2026-12-25",
-    "prix": 549
-   },
-   {
-    "jour": "2026-12-26",
-    "prix": 569
-   },
-   {
-    "jour": "2026-12-27",
-    "prix": 566
-   },
-   {
-    "jour": "2026-12-28",
-    "prix": 563
-   },
-   {
     "jour": "2026-12-29",
-    "prix": 497
+    "prix": 708
    }
   ]
  },
  "ailleurs": [
   {
-   "ville": "Lisbonne",
-   "pays": "Portugal",
-   "prix": 89,
-   "prixMoyen": 212,
-   "remise": 58,
+   "ville": "Amman",
+   "pays": "Jordanie",
+   "prix": 247,
+   "prixMoyen": 612,
+   "remise": 60,
+   "depart": "2027-07-15",
+   "retour": "2027-07-28",
+   "de": "CDG",
+   "vers": "AMM",
+   "escales": 1,
+   "duree": 865,
+   "compagnie": "TAROM",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM3emYaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzBjN3pmcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVEFhQ3dqbndBRVFBaG9EUlZWU09EaHczYzBC&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSn7xaj4LU-wv31lI8xCCylFBi-GmbiaN1a7rymq-6IPwoOf4rWyD3SvhHhnoYkXA9YsvS8dQ",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Alghero",
+   "pays": "Italie",
+   "prix": 81,
+   "prixMoyen": 195,
+   "remise": 59,
+   "depart": "2027-07-16",
+   "retour": "2027-07-23",
+   "de": "ORY",
+   "vers": "AHO",
+   "escales": 0,
+   "duree": 110,
+   "compagnie": "Volotea",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNjbjUaLBIKMjAyNy0wNy0yM2oMCAISCC9tLzBjY241cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVEVhQ2dqUlBoQUNHZ05GVlZJNE9IRHFRZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcThxdmup56LyPpv-p7fU9leo8yIkOkWoXHtfOo3a8x7jhy-NBm2FrxaMQBNC4iQPP3oFD2fFQ",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Ajaccio",
+   "pays": "France",
+   "prix": 143,
+   "prixMoyen": 287,
+   "remise": 50,
    "depart": "2027-07-15",
    "retour": "2027-07-22",
    "de": "CDG",
-   "vers": "LIS",
+   "vers": "AJA",
    "escales": 0,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
+   "duree": 105,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhorEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgsIAhIHL20vMF95YxorEgoyMDI3LTA3LTIyagsIAhIHL20vMF95Y3IHCAESA0NER3IHCAESA09SWUABSAFSA0VVUnp8Q2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhKRVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJYUNnaUpieEFDR2dORlZWSTRPSERDZGc9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG75rS7j2eGa6ODSfG7wXqY25gtXZylp8p9EuTGNba1rrd8H6NY0I8xn_jV_hBOPnVvufLRw",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Saint-Jacques-de-Compostelle",
+   "pays": "Espagne",
+   "prix": 120,
+   "prixMoyen": 236,
+   "remise": 49,
+   "depart": "2027-07-17",
+   "retour": "2027-07-28",
+   "de": "ORY",
+   "vers": "SCQ",
+   "escales": 0,
+   "duree": 120,
+   "compagnie": "Vueling",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZ3cjkaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzA2d3I5cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVE1hQ2dqV1hSQUNHZ05GVlZJNE9IRDZZdz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRFUeL9UTvUHJjCS4c4ukq8WCMPh0QlcujJvFUpp6AZPD7DgNxT9vSZuKppKIAYbOLOiTbnXg",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Catane",
+   "pays": "Italie",
+   "prix": 110,
+   "prixMoyen": 199,
+   "remise": 45,
+   "depart": "2027-07-16",
+   "retour": "2027-07-23",
+   "de": "ORY",
+   "vers": "CTA",
+   "escales": 0,
+   "duree": 155,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM2MzAaLBIKMjAyNy0wNy0yM2oMCAISCC9tLzBjNjMwcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVFFhQ2dqNFZSQUNHZ05GVlZJNE9IRFpXdz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRBPN1rRlNJhR3QXTErxWlTsSM8ChIjnk-y7NiM19sd9cxPa14KHIo9yy6s-IgSEoL1DzWySA",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Beyrouth",
+   "pays": "Liban",
+   "prix": 305,
+   "prixMoyen": 558,
+   "remise": 45,
+   "depart": "2027-07-17",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "BEY",
+   "escales": 1,
+   "duree": 845,
+   "compagnie": "TAROM",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDlianYaLBIKMjAyNy0wNy0yNGoMCAISCC9tLzA5Ymp2cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVFVhQ3dpazdnRVFBaG9EUlZWU09EaHdvUDRC&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTfm3higqk_zJ8ktj_lrkr9yqxJI3sRos2F0AQTvcVj8eRw9P36CCDOjxWKS5iSWUBm7v5hwLfFs8MVxIvof95o1-weWJjMmsY",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Bamako",
+   "pays": "Mali",
+   "prix": 678,
+   "prixMoyen": 1201,
+   "remise": 44,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "ORY",
+   "vers": "BKO",
+   "escales": 1,
+   "duree": 755,
+   "compagnie": "Air Algerie",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGZuMTMaLBIKMjAyNy0wNy0yMmoMCAISCC9tLzBmbjEzcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVFlhQ3dpemtRUVFBaG9EUlZWU09EaHc4YlFF&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSRGJI1HFzyJwo9nGcB_4FmsGaNFLO6PcVb7wlk6afesX2SNiecNwOGDw_OhyTYa16t4IjQJw",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Istanbul",
+   "pays": "Turquie",
+   "prix": 163,
+   "prixMoyen": 286,
+   "remise": 43,
+   "depart": "2027-07-16",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "IST",
+   "escales": 1,
+   "duree": 720,
+   "compagnie": "TAROM",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDk5NDltGi0SCjIwMjctMDctMjRqDQgCEgkvbS8wOTk0OW1yBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6fENqUklNSFJTUzNKU1JIZzRla2xCUVRWR2NGRkNSeTB0TFMwdExXTm5ZMjUzTWkxdU1VRkJRVUZCUjNONU4zYzRSRGd0VUhsQkVoSkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xUY2FDZ2lkZnhBQ0dnTkZWVkk0T0hEaGh3RT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRDhRyDsjd3l0GmSDVb45k1B0KHAfcD7d5NwWaxt2DaTt73poVGGEnjrE6dkZTBcoeuojwUOA",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Rome",
+   "pays": "Italie",
+   "prix": 104,
+   "prixMoyen": 178,
+   "remise": 42,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "ORY",
+   "vers": "FCO",
+   "escales": 0,
+   "duree": 120,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZjNjIaLBIKMjAyNy0wNy0yMmoMCAISCC9tLzA2YzYycgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVGdhQ2dpZ1VSQUNHZ05GVlZJNE9IRFpWZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcScASOozxOx1euXyACDScMAXZ4fIambssvcgHY3bV5W44xdiisNjChYUuxPbMz7mpHYad-b9Q",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Barcelone",
+   "pays": "Espagne",
+   "prix": 95,
+   "prixMoyen": 153,
+   "remise": 38,
+   "depart": "2027-07-17",
+   "retour": "2027-07-28",
+   "de": "ORY",
+   "vers": "BCN",
+   "escales": 0,
+   "duree": 100,
+   "compagnie": "Transavia",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDFmNjIaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzAxZjYycgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVGthQ2dpY1NoQUNHZ05GVlZJNE9IQ1pUdz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGFmsjlp8_OfI0J2Jzq5joEFpHHwkcMfTE9UJxaX9S_VgLg-2cpMdtzPXyUyc96jfOiZN9wA",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Belfast",
+   "pays": "Royaume-Uni",
+   "prix": 142,
+   "prixMoyen": 226,
+   "remise": 37,
+   "depart": "2027-07-15",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "BFS",
+   "escales": 0,
+   "duree": 110,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDFsNjMaLBIKMjAyNy0wNy0yNmoMCAISCC9tLzAxbDYzcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEV3R2dvSTFXNFFBaG9EUlZWU09EaHdpblk9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5VvkZPuuy6syWrkkfjDOVQSBZxbFOaHNV4hl0tqkq-V_lbbuTO77kZHcQ-_t0pEFSPIc0nQ",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Béjaïa",
+   "pays": "Algérie",
+   "prix": 262,
+   "prixMoyen": 414,
+   "remise": 37,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "ORY",
+   "vers": "BJA",
+   "escales": 0,
+   "duree": 140,
+   "compagnie": "Transavia",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDVzN255Gi0SCjIwMjctMDctMjJqDQgCEgkvbS8wNXM3bnlyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEV4R2dzSTJNd0JFQUlhQTBWVlVqZzRjTFRhQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTdU32ZAXJ0ZSoiC1vzxUYnCG-tj0sCzL-8Y-gjFOmqQTT84GWlIn9vK_DlTfVIt7ronlxjyg",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Brindisi",
+   "pays": "Italie",
+   "prix": 127,
+   "prixMoyen": 199,
+   "remise": 36,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "ORY",
+   "vers": "BDS",
+   "escales": 0,
+   "duree": 150,
+   "compagnie": "Transavia",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDIydmwzGi0SCjIwMjctMDctMjJqDQgCEgkvbS8wMjJ2bDNyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6fENqUklNSFJTUzNKU1JIZzRla2xCUVRWR2NGRkNSeTB0TFMwdExXTm5ZMjUzTWkxdU1VRkJRVUZCUjNONU4zYzRSRGd0VUhsQkVoTkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xURXlHZ29JbkdNUUFob0RSVlZTT0Rodzcyaz0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRdVwTq4VT84bMLNQVXkGFX5XNWaUURgJzEDaAE5pZBU0ZO8FOVupwlVFWNVzqcW_dMg_LOgA",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Reykjavík",
+   "pays": "Islande",
+   "prix": 258,
+   "prixMoyen": 403,
+   "remise": 36,
+   "depart": "2027-07-17",
+   "retour": "2027-07-30",
+   "de": "ORY",
+   "vers": "KEF",
+   "escales": 0,
+   "duree": 215,
+   "compagnie": "Transavia",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZmbGcaLBIKMjAyNy0wNy0zMGoMCAISCC9tLzA2ZmxncgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFekdnc0l5TWtCRUFJYUEwVlZVamc0Y0luWEFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTqnB6AXO1zobRMmgYUXvPJxrghHf8MW-U10tbG-KxTnZ2CaZcjGRMREC0A2n4VPEOrBW2HIg",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Annaba",
+   "pays": "Algérie",
+   "prix": 343,
+   "prixMoyen": 539,
+   "remise": 36,
+   "depart": "2027-07-16",
+   "retour": "2027-07-23",
+   "de": "ORY",
+   "vers": "AAE",
+   "escales": 0,
+   "duree": 135,
+   "compagnie": "Air Algerie",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDRtN2ZoGi0SCjIwMjctMDctMjNqDQgCEgkvbS8wNG03ZmhyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUwR2dzSXFZc0NFQUlhQTBWVlVqZzRjSitkQWc9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhC5DWHoEAKRiDwkBI0FE_qlxjXCscZ7W4_hEoe9KLRQGjn-TotomGhmpgLGC0MZ3nlqYZXg",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Varsovie",
+   "pays": "Pologne",
+   "prix": 150,
+   "prixMoyen": 229,
+   "remise": 34,
+   "depart": "2027-07-15",
+   "retour": "2027-07-26",
+   "de": "ORY",
+   "vers": "WAW",
+   "escales": 0,
+   "duree": 135,
+   "compagnie": "Wizz Air",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDgxbV8aLBIKMjAyNy0wNy0yNmoMCAISCC9tLzA4MW1fcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUxR2dvSWxuVVFBaG9EUlZWU09EaHdnMzA9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxBk40_LFLF9rF0OD-AHerjv0OFS8RF7l1ciBWPxQNMNDpSLEAQVuUIO5tF3w6jlv2ina3_A",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Izmir",
+   "pays": "Turquie",
+   "prix": 256,
+   "prixMoyen": 385,
+   "remise": 34,
+   "depart": "2027-07-17",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "ADB",
+   "escales": 1,
+   "duree": 1205,
+   "compagnie": "Aegean",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDJzMnh5Gi0SCjIwMjctMDctMjZqDQgCEgkvbS8wMnMyeHlyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUyR2dzSTBjY0JFQUlhQTBWVlVqZzRjSUxWQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSBu427hS4tlb45yq8J_rqgF82CO_HcIpzoyjsgAQ2u-GKe_3XWT4kTQBNs_YjUcAVxpRJS2g",
+   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
    "ville": "Athènes",
    "pays": "Grèce",
-   "prix": 131,
-   "prixMoyen": 298,
-   "remise": 56,
+   "prix": 152,
+   "prixMoyen": 227,
+   "remise": 33,
    "depart": "2027-07-16",
-   "retour": "2027-07-24",
+   "retour": "2027-07-27",
    "de": "ORY",
    "vers": "ATH",
    "escales": 0,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
+   "duree": 195,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhorEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgsIAhIHL20vMG4yehorEgoyMDI3LTA3LTI3agsIAhIHL20vMG4yenIHCAESA0NER3IHCAESA09SWUABSAFSA0VVUnp8Q2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFM0dnb0k0SFlRQWhvRFJWVlNPRGh3MjM0PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRDMQHkndx9yw_uGrzXEQ0mMh_ZzUZ0-FYMUdBQQEnMRcA5tpGMmBhXCb0maHHKWvPFhfrGg",
+   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
-   "ville": "New York",
-   "pays": "États-Unis",
-   "prix": 392,
-   "prixMoyen": 780,
-   "remise": 50,
-   "depart": "2027-07-17",
+   "ville": "Nice",
+   "pays": "France",
+   "prix": 110,
+   "prixMoyen": 161,
+   "remise": 32,
+   "depart": "2027-07-15",
    "retour": "2027-07-26",
-   "de": "CDG",
-   "vers": "JFK",
-   "escales": 0,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
-  },
-  {
-   "ville": "Marrakech",
-   "pays": "Maroc",
-   "prix": 96,
-   "prixMoyen": 241,
-   "remise": 60,
-   "depart": "2027-07-18",
-   "retour": "2027-07-28",
    "de": "ORY",
-   "vers": "RAK",
+   "vers": "NCE",
    "escales": 0,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
+   "duree": 85,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNwNncaLBIKMjAyNy0wNy0yNmoMCAISCC9tLzBjcDZ3cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEU0R2dvSStGVVFBaG9EUlZWU09EaHcyVnM9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI2wRo9MIgQfH8LU3NgZ_C4p_fJEuf2IuGUW87LkXJKF1eh2eKuIo84ATgc_SHvY8ns-8umw",
+   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
-   "ville": "Montréal",
-   "pays": "Canada",
-   "prix": 405,
-   "prixMoyen": 742,
-   "remise": 45,
-   "depart": "2027-07-19",
+   "ville": "Abidjan",
+   "pays": "Côte d’Ivoire",
+   "prix": 673,
+   "prixMoyen": 969,
+   "remise": 31,
+   "depart": "2027-07-16",
    "retour": "2027-07-26",
    "de": "CDG",
-   "vers": "YUL",
-   "escales": 0,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
+   "vers": "ABJ",
+   "escales": 2,
+   "duree": 1845,
+   "compagnie": "Brussels Airlines",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGZteWQaLBIKMjAyNy0wNy0yNmoMCAISCC9tLzBmbXlkcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFNUdnc0luWTBFRUFJYUEwVlZVamc0Y0xld0JBPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRGjSvnEbebBtmVf4zvH-GaEKi3l_YO4xiJCX0vkwqsiHKLGN5Cz-yIFYkDl4DzQdxndD_rhg",
+   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
    "ville": "Palerme",
    "pays": "Italie",
-   "prix": 84,
-   "prixMoyen": 196,
-   "remise": 57,
-   "depart": "2027-07-20",
-   "retour": "2027-07-28",
+   "prix": 122,
+   "prixMoyen": 174,
+   "remise": 30,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
    "de": "ORY",
    "vers": "PMO",
    "escales": 0,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
+   "duree": 140,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDlweGMaLBIKMjAyNy0wNy0yMmoMCAISCC9tLzA5cHhjcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl3R2dvSXFGOFFBaG9EUlZWU09EaHcybVU9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS6dGqsZqtAJs9M-bmsZaQcV6bhXaYXZabLJIjGyE-uVZo8gJswSCzUdtes6nt5hoNERamasw",
+   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
-   "ville": "Cancún",
-   "pays": "Mexique",
-   "prix": 561,
-   "prixMoyen": 1010,
-   "remise": 44,
+   "ville": "Bari",
+   "pays": "Italie",
+   "prix": 131,
+   "prixMoyen": 185,
+   "remise": 30,
    "depart": "2027-07-15",
    "retour": "2027-07-24",
-   "de": "CDG",
-   "vers": "CUN",
-   "escales": 1,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
+   "de": "ORY",
+   "vers": "BRI",
+   "escales": 0,
+   "duree": 135,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM2Nm0aLBIKMjAyNy0wNy0yNGoMCAISCC9tLzBjNjZtcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl4R2dvSTFtVVFBaG9EUlZWU09EaHd2bXc9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTdj1gA446zNKmArMZ3UKmsvroHz0TGyE40WfTU0vPHU4dTdNAdKZR5_WEO-CuITLKHxl2zgg",
+   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
-   "ville": "Reykjavik",
-   "pays": "Islande",
-   "prix": 158,
-   "prixMoyen": 327,
-   "remise": 52,
-   "depart": "2027-07-16",
+   "ville": "Milan",
+   "pays": "Italie",
+   "prix": 101,
+   "prixMoyen": 141,
+   "remise": 29,
+   "depart": "2027-07-15",
    "retour": "2027-07-26",
    "de": "ORY",
-   "vers": "KEF",
+   "vers": "LIN",
    "escales": 0,
-   "duree": 200,
-   "compagnie": "Compagnie exemple",
-   "lien": null,
-   "image": null,
-   "vu": "2026-12-28T23:04:15.707Z"
+   "duree": 85,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDk0N2waLBIKMjAyNy0wNy0yNmoMCAISCC9tLzA5NDdscgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl5R2dvSW5rNFFBaG9EUlZWU09EaHd2Vk09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTectvfqwOsB3dQ6w_7jk6jkKkk-f8Ry2nupnZWjw_oltH9VS8D9xpaMg3lSFaUXKXcMSlqvg",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Valence",
+   "pays": "Espagne",
+   "prix": 120,
+   "prixMoyen": 168,
+   "remise": 29,
+   "depart": "2027-07-15",
+   "retour": "2027-07-28",
+   "de": "ORY",
+   "vers": "VLC",
+   "escales": 0,
+   "duree": 120,
+   "compagnie": "Vueling",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGgzdHYaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzBoM3R2cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl6R2dvSTNsMFFBaG9EUlZWU09EaHdnbVE9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ226EC7SA5FH8TZEmiOC6HjvFDAi1eebwZjFa3hpk_Q3htickrk9mLLusrpGZCMxSb_o3Wsw",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Bâle",
+   "pays": "Suisse",
+   "prix": 110,
+   "prixMoyen": 152,
+   "remise": 27,
+   "depart": "2027-07-17",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "BSL",
+   "escales": 0,
+   "duree": 65,
+   "compagnie": "Air France",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDFrNGYaLBIKMjAyNy0wNy0yNGoMCAISCC9tLzAxazRmcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEkwR2dvSTRsVVFBaG9EUlZWU09EaHd3bHM9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQa4BCtZVNz5JSw5e2-IGIhpMNu2sk_gJ88BtIogcsmMFu71_a__xNMJVnA1dqUrCITVwgNHA",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Lanzarote",
+   "pays": "Espagne",
+   "prix": 216,
+   "prixMoyen": 295,
+   "remise": 27,
+   "depart": "2027-07-15",
+   "retour": "2027-07-27",
+   "de": "ORY",
+   "vers": "ACE",
+   "escales": 0,
+   "duree": 240,
+   "compagnie": "Vueling",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDFzOHdtGi0SCjIwMjctMDctMjdqDQgCEgkvbS8wMXM4d21yBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEkxR2dzSTNxZ0JFQUlhQTBWVlVqZzRjSWEwQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQgkQs6kltfuM-3aGhcIbhzXLfBPnpvYTJZi3pkcTl9UVUAVYzuzOYH6dCsd4fb1UKem4mEug",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Bastia",
+   "pays": "France",
+   "prix": 210,
+   "prixMoyen": 282,
+   "remise": 26,
+   "depart": "2027-07-16",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "BIA",
+   "escales": 1,
+   "duree": 500,
+   "compagnie": "Lufthansa",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNieG4aLBIKMjAyNy0wNy0yNGoMCAISCC9tLzBjYnhucgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJMkdnc0kyYU1CRUFJYUEwVlZVamc0Y05XdUFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRYVOTTZHJeZU5JT9_sZNda4RY0r8rRWTrbyFsPH-PtJBDEX7DnHYIXFGASKlQ0A51YXt-IsQ",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Bucarest",
+   "pays": "Roumanie",
+   "prix": 178,
+   "prixMoyen": 236,
+   "remise": 25,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "CDG",
+   "vers": "OTP",
+   "escales": 1,
+   "duree": 335,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDk2Z20aLBIKMjAyNy0wNy0yMmoMCAISCC9tLzA5NmdtcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJM0dnc0lpSXNCRUFJYUEwVlZVamc0Y0xHVUFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTMn32qxYXEsang-gZhJd1h-2GSeOKvFjLbBXC6Z2hB0FBvmNHYQJT3jHpMfFNUjTWjierDHQ",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Tunis",
+   "pays": "Tunisie",
+   "prix": 229,
+   "prixMoyen": 304,
+   "remise": 25,
+   "depart": "2027-07-17",
+   "retour": "2027-07-25",
+   "de": "ORY",
+   "vers": "TUN",
+   "escales": 2,
+   "duree": 1420,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGZ0bjgaLBIKMjAyNy0wNy0yNWoMCAISCC9tLzBmdG44cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJNEdnc0k5TElCRUFJYUEwVlZVamc0Y1BPK0FRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQogE008dS7bxbre_k9qxq5YhX6KF2JnYuBS1JEs_-qUw_P6HaFfS2CcrTl3jrAkUI4GETXkw",
+   "vu": "2026-12-28T23:21:49.368Z"
+  },
+  {
+   "ville": "Bilbao",
+   "pays": "Espagne",
+   "prix": 87,
+   "prixMoyen": 113,
+   "remise": 23,
+   "depart": "2027-07-16",
+   "retour": "2027-07-27",
+   "de": "ORY",
+   "vers": "BIO",
+   "escales": 0,
+   "duree": 100,
+   "compagnie": "Vueling",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGh0cXQaLBIKMjAyNy0wNy0yN2oMCAISCC9tLzBodHF0cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEk1R2dvSTkwTVFBaG9EUlZWU09EaHd2a2c9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRR_pGE8_1DvWWNTc5PWBIv7-jWnoBBFVmCEPxWq0W1oiT618MvvsLj5HLxCiNTnv5uwES0bA",
+   "vu": "2026-12-28T23:21:49.368Z"
   }
  ]
 }
