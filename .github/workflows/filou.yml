@@ -8,8 +8,8 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      test_alerte:
-        description: "Envoyer seulement une alerte de test"
+      essai_discord:
+        description: "Envoyer seulement une alerte de test sur Discord"
         type: boolean
         default: false
 
@@ -29,25 +29,21 @@ jobs:
       contents: write
     env:
       DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-      SMTP_USER: ${{ secrets.SMTP_USER }}
-      SMTP_PASS: ${{ secrets.SMTP_PASS }}
-      EMAIL_TO: ${{ secrets.EMAIL_TO }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npm ci
       - name: Alerte de test
-        if: inputs.test_alerte
-        run: npm run essai-alerte
+        if: inputs.essai_discord
+        run: npm run essai-discord
       - name: Chercher les prix
-        if: ${{ !inputs.test_alerte }}
+        if: ${{ !inputs.essai_discord }}
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: npm run scan
       - name: Enregistrer les prix
-        if: ${{ !cancelled() && !inputs.test_alerte }}
+        if: ${{ !cancelled() && !inputs.essai_discord }}
         run: |
           git add site/data donnees
           git diff --cached --quiet && exit 0
@@ -59,7 +55,7 @@ jobs:
 
   preparer:
     needs: scan
-    if: ${{ !cancelled() && !inputs.test_alerte }}
+    if: ${{ !cancelled() && !inputs.essai_discord }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -68,7 +64,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npm ci && npm test
+      - run: npm test
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { budget, choisirPaires, fenetresDeals, paires } from '../scan/plan.mjs';
 import { ErreurBloquante, lireDeals, lireVols } from '../scan/serpapi.mjs';
-import { choisirAlertes, envoyer, messageDiscord, messageMail } from '../scan/alertes.mjs';
+import { choisirAlertes, envoyer, messageDiscord } from '../scan/alertes.mjs';
 import { scanner } from '../scan/scan.mjs';
 import { ajouter, ecart } from '../scan/dates.mjs';
 
@@ -103,13 +103,10 @@ const faux = (prix, deals = []) => ({
 });
 const deal = { ville: 'Lisbonne', pays: 'Portugal', prix: 60, prixMoyen: 200, remise: 70, depart: '2027-07-15', retour: '2027-07-24', de: 'ORY', vers: 'LIS', escales: 0, duree: 150, compagnie: 'Test Air', lien: null, image: null };
 
-test("un scan complet efface les prix d'exemple et prévient une seule fois", async () => {
+test('un scan complet garde les prix connus et prévient une seule fois', async () => {
   const envois = [];
-  const envoi = async (c) => { envois.push(c); return { ok: ['Discord'], rates: [], aucun: false }; };
-  const depart = { exemple: true, miami: { paires: { faux: vol(1) }, historique: [{ jour: 'x', prix: 1 }] }, ailleurs: [deal] };
-  const a = await scanner({ config, donnees: depart, etat: {}, env: {}, now, api: faux(500, [deal, { ...deal, vers: 'MIA' }]), envoi, log() {} });
-  assert.equal(a.donnees.exemple, false);
-  assert.ok(!('faux' in a.donnees.miami.paires));
+  const envoi = async (c) => { envois.push(c); return true; };
+  const a = await scanner({ config, donnees: null, etat: {}, env: {}, now, api: faux(500, [deal, { ...deal, vers: 'MIA' }]), envoi, log() {} });
   assert.equal(Object.keys(a.donnees.miami.paires).length, 4);
   assert.equal(a.donnees.ailleurs.length, 1);
   assert.deepEqual(a.donnees.miami.historique, [{ jour, prix: 500 }]);
@@ -122,17 +119,17 @@ test("un scan complet efface les prix d'exemple et prévient une seule fois", as
 });
 
 test("une alerte qui n'est pas partie sera retentée", async () => {
-  const envoi = async () => ({ ok: [], rates: ['Discord : réponse 500'], aucun: false });
+  const envoi = async () => { throw new Error('Discord a répondu 500'); };
   const r = await scanner({ config, donnees: null, etat: {}, env: {}, now, api: faux(500), envoi, log() {} });
   assert.deepEqual(r.etat.alertes, {});
-  assert.deepEqual(r.erreurs, ['Discord : réponse 500']);
+  assert.deepEqual(r.erreurs, ['Discord a répondu 500']);
   assert.ok(r.donnees, 'les prix sont gardés quand même');
 });
 
 test('une clé refusée arrête le scan et garde les anciennes données', async () => {
   let appels = 0;
   const api = { ...faux(500), chercherDeals: async () => { appels++; throw new ErreurBloquante('Clé SerpApi refusée'); }, chercherMiami: async () => { appels++; return vol(1); } };
-  const avant = { exemple: true, miami: { paires: {}, historique: [] }, ailleurs: [] };
+  const avant = { miami: { paires: {}, historique: [] }, ailleurs: [] };
   const r = await scanner({ config, donnees: avant, etat: {}, env: {}, now, api, log() {} });
   assert.equal(appels, 1);
   assert.equal(r.donnees, avant);
@@ -145,14 +142,14 @@ test('après les vacances, le scan ne dépense plus rien', async () => {
   assert.deepEqual(r.erreurs, []);
 });
 
-test('les messages échappent le HTML et respectent Discord', async () => {
-  const choix = { miami: [{ ...vol(500), ville: 'Miami', depart: '2027-07-17', retour: '2027-07-27', compagnie: '<img src=x>' }], ailleurs: [deal] };
-  assert.doesNotMatch(messageMail(choix).html, /<img/);
+test('le message Discord est lisible et respecte ses limites', async () => {
+  const choix = { miami: [{ ...vol(500), ville: 'Miami', depart: '2027-07-17', retour: '2027-07-27' }], ailleurs: [deal] };
   const d = messageDiscord(choix);
   assert.ok(d.embeds.length <= 10);
   assert.match(d.content, /Miami à 500 €/);
   assert.match(d.embeds[0].description, /sam\. 17 juil\. → mar\. 27 juil\./);
   const long = { ...choix.miami[0], escales: 1, duree: 1400, direct: vol(787, { compagnie: 'Direct Air' }) };
   assert.match(messageDiscord({ miami: [long], ailleurs: [] }).embeds[0].description, /1 escale · 23 h 20\. En direct : 787 €, Direct Air/);
-  assert.equal((await envoyer(choix, {})).aucun, true);
+  assert.equal(await envoyer(choix, undefined), false);
+  await assert.rejects(envoyer(choix, 'http://127.0.0.1:1/secret'), (e) => !e.message.includes('secret'));
 });

@@ -16,8 +16,7 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
     return { donnees, etat, erreurs };
   }
 
-  // Les prix d'exemple ne doivent jamais se mélanger aux vrais.
-  const base = donnees && !donnees.exemple ? donnees : { miami: { paires: {}, historique: [] }, ailleurs: [] };
+  const base = donnees ?? { miami: { paires: {}, historique: [] }, ailleurs: [] };
   const connues = { ...base.miami.paires };
   let ailleurs = [...base.ailleurs];
   const memeJour = (iso) => Boolean(iso) && aujourdhui(new Date(iso)) === jour;
@@ -79,7 +78,6 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
   if (prix.length) historique.push({ jour, prix: Math.min(...prix) });
 
   const suite = {
-    exemple: false,
     maj: vu,
     reglages: {
       fenetre: config.fenetre, nuits: config.nuits, ideal: config.ideal,
@@ -93,12 +91,13 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
   const choix = choisirAlertes({ miami: vusMiami, ailleurs: vusAilleurs }, alertes, config, now.getTime());
   const tout = [...choix.miami, ...choix.ailleurs];
   if (tout.length) {
-    const r = await envoi(choix, env);
-    erreurs.push(...r.rates);
-    if (r.aucun) log('Bon prix trouvé, mais ni Discord ni e-mail ne sont configurés.');
-    // Si rien n'est parti, on ne note pas l'alerte : elle sera retentée.
-    if (r.ok.length) for (const v of tout) alertes[v.id] = { prix: v.prix, quand: vu };
-    log(`Alertes : ${tout.length}, envoyées par ${r.ok.join(' et ') || 'aucun canal'}.`);
+    // Une alerte qui n'est pas partie n'est pas notée : elle sera retentée.
+    try {
+      if (await envoi(choix, env.DISCORD_WEBHOOK)) {
+        for (const v of tout) alertes[v.id] = { prix: v.prix, quand: vu };
+        log(`${tout.length} bons prix envoyés sur Discord.`);
+      } else log('Bon prix trouvé, mais DISCORD_WEBHOOK manque.');
+    } catch (e) { erreurs.push(e.message); }
   } else log('Aucun prix sous tes seuils.');
 
   return { donnees: suite, etat: { ...etat, alertes }, erreurs };
@@ -116,7 +115,7 @@ if (import.meta.main ?? process.argv[1]?.endsWith('scan.mjs')) {
   const fDonnees = new URL('site/data/deals.json', racine);
   const fEtat = new URL('donnees/etat.json', racine);
   if (!process.env.SERPAPI_KEY) {
-    console.log('::warning::SERPAPI_KEY manque : aucun prix cherché. Voir le README, étape 1.');
+    console.log('::warning::SERPAPI_KEY manque : aucun prix cherché. Voir le README.');
   } else {
     const r = await scanner({
       config: await json(new URL('config.json', racine)),

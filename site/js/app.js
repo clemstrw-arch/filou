@@ -18,11 +18,8 @@ const depuis = (iso) => {
   if (h < 48) return `il y a ${h} h`;
   return `il y a ${Math.round(h / 24)} jours`;
 };
-const lien = (url, texte) => {
-  if (donnees.exemple) return `<a class="bouton" aria-disabled="true">Lien au premier scan</a>`;
-  return /^https:\/\/www\.google\.com\//.test(url ?? '')
-    ? `<a class="bouton" href="${ech(url)}" target="_blank" rel="noopener noreferrer">${texte}</a>` : '';
-};
+const lien = (url, texte) => (/^https:\/\/www\.google\.com\//.test(url ?? '')
+  ? `<a class="bouton" href="${ech(url)}" target="_blank" rel="noopener noreferrer">${texte}</a>` : '');
 
 let donnees;
 let choisie = null;
@@ -179,7 +176,7 @@ function cartes() {
   const liste = [...donnees.ailleurs].sort((a, b) => (tri === 'prix' ? a.prix - b.prix : (b.remise ?? 0) - (a.remise ?? 0)));
   $('.fleches').hidden = !liste.length;
   $('#cartes').innerHTML = liste.length ? liste.map((v, i) => `<article class="carte">
-      <div class="vue">${hublot(i)}${/^https:/.test(v.image ?? '') && !donnees.exemple ? `<img src="${ech(v.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${v.remise ? `<span class="remise">−${ech(v.remise)} %</span>` : ''}</div>
+      <div class="vue">${hublot(i)}${/^https:/.test(v.image ?? '') ? `<img src="${ech(v.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${v.remise ? `<span class="remise">−${ech(v.remise)} %</span>` : ''}</div>
       <div class="corps"><h3>${ech(v.ville)}</h3><p>${ech(v.pays)}</p>
         <p class="prix" style="color:inherit">${euros(v.prix)}${v.prixMoyen ? `<s aria-label="prix moyen ${euros(v.prixMoyen)}">${euros(v.prixMoyen)}</s>` : ''}</p>
         <p>${ech(jourMois(v.depart))} au ${ech(jourMois(v.retour))}<br>${ech([escales(v.escales), `depuis ${v.de}`].filter(Boolean).join(', '))}</p>
@@ -206,7 +203,7 @@ function etapes() {
   const textes = [
     ['Je scanne deux fois par jour', `Google Flights, de Paris vers Miami, du ${jourMois(fenetre.debut)} au ${jourMois(fenetre.fin)}, pour ${nuits.min} à ${nuits.max} nuits.`],
     ['Je compare les dates', 'Tes dates sont vérifiées chaque jour, toutes les autres en une dizaine de jours.'],
-    ['Je te préviens', `Discord et e-mail, dès que Miami passe sous ${euros(seuilMiami)} ou qu'une autre ville perd ${remiseMin} %.`],
+    ['Je te préviens', `Un message Discord, dès que Miami passe sous ${euros(seuilMiami)} ou qu'une autre ville perd ${remiseMin} %.`],
   ];
   $('#etapes').innerHTML = textes.map(([t, p], i) => `<li><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icones[i]}</svg><div><h3>${t}</h3><p>${ech(p)}</p></div></li>`).join('');
 }
@@ -217,13 +214,12 @@ try {
   const r = await fetch('data/deals.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
   donnees = await r.json();
-  $('#exemple').hidden = !donnees.exemple;
   const { depart, retour } = donnees.reglages.ideal;
   choisie = vol(`${depart}_${retour}`) ? `${depart}_${retour}` : meilleure()?.cle ?? null;
   tout(); cartes(); etapes();
   new ResizeObserver(() => { courbe(); encoches(); }).observe($('#courbe').parentElement);
   new ResizeObserver(encoches).observe($('#meilleur'));
-  $('#etat').textContent = donnees.exemple ? 'En attente du premier scan.' : `Dernier scan ${depuis(donnees.maj)}.`;
+  $('#etat').textContent = `Dernier scan ${depuis(donnees.maj)}.`;
 
   $('#direct').addEventListener('change', () => { if (choisie && !vol(choisie)) choisie = meilleure()?.cle ?? null; tout(); });
   $('#calendrier').addEventListener('click', (e) => {

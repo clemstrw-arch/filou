@@ -1,39 +1,68 @@
 # Filou
 
-Filou surveille les vols Paris-Miami de fin juillet 2027 sur Google Flights et prévient sur Discord et par e-mail quand un prix chute. Projet perso, sans serveur à payer : GitHub lance le scan deux fois par jour et héberge le site.
+**Filou surveille les vols Paris-Miami de fin juillet et prévient sur Discord quand un prix chute.**
 
-## Mise en route
+[Voir le site](https://clemstrw-arch.github.io/filou/)
 
-Les clés se rangent dans le dépôt, sous **Settings → Secrets and variables → Actions → New repository secret**. Ne les écris jamais dans un fichier ou une conversation.
+![Le site Filou : meilleur prix Paris-Miami et décor de plage](docs/apercu.png)
 
-1. **Prix.** Crée un compte gratuit sur <https://serpapi.com>, copie ta clé et enregistre-la sous le nom `SERPAPI_KEY`.
-2. **Discord.** Sur un serveur à toi : Modifier le salon → Intégrations → Webhooks → Nouveau webhook → Copier l'URL. Enregistre-la sous le nom `DISCORD_WEBHOOK`.
-3. **E-mail.** Avec Gmail et la validation en deux étapes active, crée un mot de passe d'application sur <https://myaccount.google.com/apppasswords>. Enregistre ton adresse sous `SMTP_USER` et ce mot de passe sous `SMTP_PASS`. Pour recevoir ailleurs, ajoute `EMAIL_TO`. Autre messagerie : `SMTP_HOST` et `SMTP_PORT` sont lus aussi, à ajouter dans `.github/workflows/filou.yml`.
-4. **Site.** Settings → Pages → Source : **GitHub Actions**.
-5. **Essai.** Actions → Filou → Run workflow. Coche « alerte de test » pour vérifier Discord et l'e-mail, puis relance sans la case pour le premier vrai scan.
+- **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
+- **Courbe du meilleur prix**, jour après jour.
+- **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
+- **Alertes Discord** quand un prix passe sous le seuil choisi.
 
-## Ce que fait un scan
+Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le site. Les prix viennent de Google Flights, lus avec [SerpApi](https://serpapi.com).
 
-- Il lit le quota SerpApi restant (250 recherches gratuites par mois) et n'en dépense qu'une part, pour tenir jusqu'au renouvellement.
-- Le premier scan du jour cherche les bons plans vers toutes les destinations.
-- Le reste va à Miami (MIA) et Fort Lauderdale (FLL) : d'abord le 17 → 27 juillet, puis le meilleur prix connu, puis les dates vérifiées il y a le plus longtemps. Les 52 combinaisons passent en une dizaine de jours.
-- Une alerte part si Miami est sous 550 € ou si une autre ville est à -40 % ou mieux. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
+## Comment ça marche
+
+1. Le scan lit le quota SerpApi restant (250 recherches gratuites par mois) et n'en dépense qu'une part, pour tenir jusqu'au renouvellement.
+2. Une fois par jour, il cherche les bons plans vers toutes les destinations.
+3. Le reste va à Miami et Fort Lauderdale : d'abord les dates idéales, puis le meilleur prix connu, puis les dates vérifiées il y a le plus longtemps.
+4. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
+5. Une alerte part si Miami passe sous le seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
 
 ## Réglages
 
-Tout est dans `config.json` : dates, durée, seuil, remise minimale, nombre d'adultes. Si `adultes` dépasse 1, vérifie sur Google Flights si le prix affiché est par personne ou au total.
+Tout se change dans [`config.json`](config.json) :
 
-## En local
+| Réglage | Rôle |
+|---|---|
+| `departs`, `arrivees` | Codes des aéroports |
+| `fenetre`, `nuits` | Période du voyage et durée sur place |
+| `ideal` | Dates vérifiées en priorité chaque jour |
+| `seuilMiami` | Prix en euros sous lequel une alerte part |
+| `remiseMin` | Remise minimale, en %, pour les autres villes |
+| `adultes` | Nombre de voyageurs |
+
+## Installer sa propre version
+
+1. Copier ce dépôt avec **Fork**, puis activer les actions dans l'onglet **Actions**.
+2. Dans **Settings → Secrets and variables → Actions**, ajouter `SERPAPI_KEY` (clé d'un compte SerpApi gratuit) et `DISCORD_WEBHOOK` (adresse d'un webhook Discord).
+3. Dans **Settings → Pages**, choisir la source **GitHub Actions**.
+4. Dans **Actions → Filou → Run workflow**, cocher l'alerte de test pour vérifier Discord, puis relancer sans la case pour un vrai scan.
+
+Les clés restent dans les secrets GitHub, jamais dans un fichier.
+
+## Développer
+
+Il faut Node.js 22 ou plus récent. Aucune dépendance à installer.
 
 ```bash
-npm ci
 npm test
-npm run exemple            # prix d'exemple pour le site
 python3 -m http.server -d site
 ```
 
+| Dossier | Contenu |
+|---|---|
+| `scan/` | Recherche des prix, gestion du quota, alertes |
+| `site/` | Le site, en HTML, CSS et JavaScript |
+| `donnees/` | Alertes déjà envoyées |
+| `test/` | Tests, avec les réponses d'exemple de la documentation SerpApi |
+
 ## Limites
 
-- Un prix peut disparaître entre deux scans : une erreur tarifaire de quelques heures peut passer inaperçue.
-- GitHub peut lancer les scans avec du retard.
+- Un prix peut disparaître entre deux scans, surtout une erreur tarifaire.
+- GitHub lance parfois les scans avec du retard.
 - Le bagage en soute n'est pas toujours compris dans le prix.
+
+Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.
