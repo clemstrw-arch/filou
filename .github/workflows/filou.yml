@@ -70,6 +70,13 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      # Une adresse par version : sans ça, un navigateur peut mélanger la nouvelle page et l'ancien code.
+      - name: Marquer la version du code
+        run: |
+          for f in css/style.css js/app.js; do
+            sed -i "s|\"$f\"|\"$f?v=$(sha1sum "site/$f" | cut -c1-8)\"|" site/index.html
+            grep -F "$f?v=" site/index.html
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

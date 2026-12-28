@@ -222,6 +222,16 @@ function etapes() {
 
 function tout() { billet(); encoches(); calendrier(); detail(); }
 
+// Une vieille version du site gardée en mémoire par le navigateur ne sait pas toujours lire les prix récents.
+// On va chercher la dernière version, une seule fois par minute pour ne jamais tourner en boucle.
+async function rafraichir() {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem('rafraichi')) < 60000) return false;
+    sessionStorage.setItem('rafraichi', Date.now());
+    return (await fetch(location.pathname, { cache: 'reload' })).ok;
+  } catch { return false; }
+}
+
 function choisirVille(id) {
   ville = id;
   const { depart, retour } = donnees.reglages.ideal;
@@ -274,5 +284,6 @@ try {
   $('#cartes').addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); glisser(s); } });
 } catch (e) {
   console.error(e);
-  $('#meilleur').innerHTML = '<p class="attente">Impossible de charger les prix. Recharge la page.</p>';
+  if (await rafraichir()) location.reload();
+  else $('#meilleur').innerHTML = '<p class="attente">Impossible de charger les prix. Recharge la page.</p>';
 }
