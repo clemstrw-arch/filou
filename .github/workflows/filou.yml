@@ -1,98 +1,17 @@
 name: Filou
-
 on:
-  schedule:
-    - cron: "23 5 * * *"
-    - cron: "23 16 * * *"
-  push:
-    branches: [main]
   workflow_dispatch:
-    inputs:
-      essai_discord:
-        description: "Envoyer seulement une alerte de test sur Discord"
-        type: boolean
-        default: false
-      recherches:
-        description: "Nombre de recherches (vide = automatique)"
-        type: string
-        default: ""
-
-concurrency:
-  group: filou
-  cancel-in-progress: false
-
 permissions:
   contents: read
-
 jobs:
-  scan:
-    if: github.event_name != 'push'
+  essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: write
+    timeout-minutes: 5
     env:
-      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Alerte de test
-        if: inputs.essai_discord
-        run: npm run essai-discord
-      - name: Chercher les prix
-        if: ${{ !inputs.essai_discord }}
-        env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-          RECHERCHES: ${{ inputs.recherches }}
-        run: npm run scan
-      - name: Enregistrer les prix
-        if: ${{ !cancelled() && !inputs.essai_discord }}
-        run: |
-          git add site/data donnees
-          git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Prix du $(TZ=Europe/Paris date '+%d/%m/%Y %Hh%M')"
-          git pull --rebase
-          git push
-
-  preparer:
-    needs: scan
-    if: ${{ !cancelled() && !inputs.essai_discord }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - run: npm test
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-
-  # Tâche séparée : juste après l'envoi, GitHub ne trouve pas toujours l'archive du site.
-  # La condition est explicite, sinon GitHub saute cette tâche quand "scan" est sautée.
-  site:
-    needs: preparer
-    if: ${{ !cancelled() && needs.preparer.result == 'success' }}
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url || steps.encore.outputs.page_url }}
-    steps:
-      - id: pages
-        uses: actions/deploy-pages@v5
-        continue-on-error: true
-      # GitHub Pages répond parfois par une erreur passagère : on réessaie une fois.
-      - if: steps.pages.outcome == 'failure'
-        run: sleep 30
-      - id: encore
-        if: steps.pages.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+      - run: node scan/essai-multi.mjs
