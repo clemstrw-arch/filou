@@ -7,6 +7,8 @@ import { choisirAlertes, envoyer, messageDiscord } from '../scan/alertes.mjs';
 import { scanner } from '../scan/scan.mjs';
 import { ajouter, ecart } from '../scan/dates.mjs';
 import { chezToi, instant, instants } from '../site/js/heures.js';
+import { contour, decouper } from '../site/js/globe.js';
+import { terre } from '../site/js/monde.js';
 
 const lire = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const config = lire('fixtures/config.json'); // figée : changer un réglage ne doit pas casser les tests
@@ -224,4 +226,28 @@ test("l'heure de la personne qui regarde est exacte, date comprise", () => {
   assert.deepEqual(instants([], []), []);
   const troue = instants([{ depart: '2027-07-15 10:00', duree: 60 }, { duree: 60 }], [{}]);
   assert.equal(troue[1].depart, null, 'escale inconnue : on ne devine pas');
+});
+
+test("le dos du globe : les continents s'arrêtent à l'horizon, quel que soit l'angle", () => {
+  const RAD = Math.PI / 180;
+  const formes = terre.map(contour);
+  for (let lon = -180; lon < 180; lon += 30) for (const lat of [-60, 0, 34, 80]) {
+    const [a, b] = [lon * RAD, lat * RAD];
+    const tourner = (x, y, z) => {
+      const [x1, z1] = [x * Math.cos(a) - z * Math.sin(a), x * Math.sin(a) + z * Math.cos(a)];
+      return [x1, y * Math.cos(b) - z1 * Math.sin(b), y * Math.sin(b) + z1 * Math.cos(b)];
+    };
+    let aire = 0; // aire visible sur le disque, morceaux d'horizon compris
+    for (const f of formes) {
+      for (const m of decouper(f, tourner)) {
+        for (let i = 0; i < m.pts.length; i += 2) assert.ok(Math.hypot(m.pts[i], m.pts[i + 1]) < 1.000001, 'rien ne sort du disque');
+        assert.equal(m.entree === undefined, m.sortie === undefined, 'un morceau coupé a une entrée et une sortie');
+        if (m.sortie !== undefined) for (const [bord, k] of [[m.entree, 0], [m.sortie, m.pts.length - 2]]) {
+          assert.ok(Math.hypot(m.pts[k] - Math.cos(bord), m.pts[k + 1] - Math.sin(bord)) < 1e-9, "les coupes sont sur l'horizon");
+        }
+        for (let i = 0; i < m.pts.length; i += 2) { const j = (i + 2) % m.pts.length; aire += (m.pts[j] * m.pts[i + 1] - m.pts[i] * m.pts[j + 1]) / 2; }
+      }
+    }
+    assert.ok(aire < 0.95 * Math.PI, `terre partout vue depuis ${lat}, ${lon}`);
+  }
 });

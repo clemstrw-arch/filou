@@ -1,7 +1,7 @@
 // Affiche les prix écrits par le scanner dans data/deals.json.
 import { aeroports, pays, terre } from './monde.js';
 import { creerGlobe } from './globe.js';
-import { chezToi, instants } from './heures.js';
+import { chezToi, instants, lire } from './heures.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -138,6 +138,9 @@ const horloge = (m) => {
 const SERVICES = [[/free wi-?fi/i, 'Wi-Fi gratuit'], [/wi-?fi/i, 'Wi-Fi payant'], [/power.*usb/i, 'Prise et USB'], [/power/i, 'Prise'], [/usb/i, 'Port USB'], [/on-demand video|live tv/i, 'Écran avec films'], [/stream/i, 'Films sur ton téléphone']];
 const service = (s) => SERVICES.find(([r]) => r.test(s))?.[1];
 const heure = (t) => t?.slice(11) ?? '';
+// Une photo libre de droits par ville. Sans photo, la section ne s'affiche pas.
+const PHOTOS = {
+};
 const FUSEAU = Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').at(-1).replaceAll('_', ' ') ?? 'local';
 const LOGO = /^https:\/\/www\.gstatic\.com\/flights\//;
 
@@ -398,6 +401,24 @@ async function rafraichir() {
   } catch { return false; }
 }
 
+function photo() {
+  const p = PHOTOS[ville];
+  $('#photo').hidden = !p;
+  if (!p) return;
+  if (!$(`#vues [data-v="${ville}"]`)) {
+    const img = Object.assign(new Image(), { alt: p.alt, decoding: 'async', loading: 'lazy', sizes: '100vw' });
+    img.dataset.v = ville;
+    img.addEventListener('load', () => img.classList.add('prete'));
+    img.srcset = `photos/${ville}-900.webp 900w, photos/${ville}-1800.webp 1800w`;
+    img.src = `photos/${ville}-900.webp`;
+    $('#vues').append(img);
+  }
+  for (const i of $$('#vues img')) { const ici = i.dataset.v === ville; i.classList.toggle('active', ici); i.setAttribute('aria-hidden', !ici); }
+  $('#credit').innerHTML = `Photo : <a href="${ech(p.page)}" target="_blank" rel="noopener noreferrer">${ech(p.auteur)}</a>, ${ech(p.licence)}`;
+  heureLaBas();
+}
+function heureLaBas() { const p = PHOTOS[ville]; if (p) $('#la-bas').textContent = lire(Date.now(), p.fuseau).slice(11); }
+
 function choisirVille(id) {
   ville = id;
   try { localStorage.setItem('ville', id); } catch { /* navigation privée */ }
@@ -405,7 +426,7 @@ function choisirVille(id) {
   calculerChoix();
   const { depart, retour } = donnees.reglages.ideal;
   jourChoisi = prixDuJour(`${depart}_${retour}`) ? `${depart}_${retour}` : choix[0]?.cle ?? null;
-  reglette(); montrerVol(); calendrier(); montrerJour($('#panneau')); alerte(); courbe();
+  reglette(); montrerVol(); photo(); calendrier(); montrerJour($('#panneau')); alerte(); courbe();
 }
 
 try {
@@ -417,7 +438,7 @@ try {
   let memoire = null;
   try { memoire = localStorage.getItem('ville'); } catch { /* navigation privée */ }
   $('#rebours').innerHTML = `<div>Prochain scan dans environ <strong></strong></div><p>Le dernier est passé ${depuis(donnees.maj)}.</p>`;
-  rebours(); setInterval(rebours, 1000);
+  rebours(); setInterval(() => { rebours(); heureLaBas(); }, 1000);
   segment($('#villes'), memoire in donnees.destinations ? memoire : villes[0][0], choisirVille);
   segment($('#tri'), 'remise', cartes);
   etapes(); feuille();

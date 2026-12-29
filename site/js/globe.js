@@ -14,23 +14,53 @@ const entre = (a, b, t) => {
 };
 const doux = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
-// Coupe les longs bords pour qu'ils suivent la courbure.
-function contour(plat) {
+// Coupe les longs bords pour qu'ils suivent la courbure, et range chaque contour dans le sens des aiguilles d'une montre.
+export function contour(plat) {
   const pts = [];
   const n = plat.length / 2;
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n;
     const a = vers3d(plat[2 * i + 1] / 10, plat[2 * i] / 10); const b = vers3d(plat[2 * j + 1] / 10, plat[2 * j] / 10);
     const pas = Math.max(1, Math.ceil(angle(a, b) / (4 * RAD)));
-    for (let k = 0; k < pas; k++) pts.push(...entre(a, b, k / pas));
+    for (let k = 0; k < pas; k++) pts.push(entre(a, b, k / pas));
   }
-  return Float32Array.from(pts);
+  const aire = [0, 0, 0]; const centre = [0, 0, 0];
+  pts.forEach((p, i) => {
+    const q = pts[(i + 1) % pts.length];
+    aire[0] += p[1] * q[2] - p[2] * q[1]; aire[1] += p[2] * q[0] - p[0] * q[2]; aire[2] += p[0] * q[1] - p[1] * q[0];
+    for (let k = 0; k < 3; k++) centre[k] += p[k];
+  });
+  if (aire[0] * centre[0] + aire[1] * centre[1] + aire[2] * centre[2] > 0) pts.reverse();
+  return Float32Array.from(pts.flat());
+}
+
+// Coupe un contour à l'horizon. Renvoie les morceaux visibles : { pts: [x, y, ...], entree, sortie },
+// avec les angles où le contour apparaît et disparaît. Sans angles, il est visible en entier.
+export function decouper(pts, tourner) {
+  const n = pts.length / 3;
+  const t = Array.from({ length: n }, (_, i) => tourner(pts[3 * i], pts[3 * i + 1], pts[3 * i + 2]));
+  const cache = t.findIndex((p) => p[2] <= 0);
+  if (cache < 0) return [{ pts: t.flatMap(([x, y]) => [x, y]) }];
+  const morceaux = [];
+  let m = null;
+  for (let k = 0; k < n; k++) {
+    const a = t[(cache + k) % n]; const b = t[(cache + k + 1) % n];
+    if ((a[2] > 0) !== (b[2] > 0)) {
+      const r = a[2] / (a[2] - b[2]);
+      const bord = Math.atan2(a[1] + (b[1] - a[1]) * r, a[0] + (b[0] - a[0]) * r);
+      if (b[2] > 0) m = { pts: [Math.cos(bord), Math.sin(bord)], entree: bord };
+      else { m.pts.push(Math.cos(bord), Math.sin(bord)); m.sortie = bord; morceaux.push(m); m = null; }
+    }
+    if (m && b[2] > 0) m.pts.push(b[0], b[1]);
+  }
+  return morceaux;
 }
 
 export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
   const ctx = toile.getContext('2d');
   const formes = [[C.terre, terre.map(contour)], [C.pays, [...pays.FR, ...pays.US].map(contour)]];
   let L = 0; let H = 0; let R = 0;
+  let gauche = 0; let droite = 0; // partie du canvas visible à l'écran
   let vue = { lat: 34, lon: -40 }; let depuis = vue; let cible = vue; let debut = -1e9;
   let trajet = null; let depart = 0; let elan = 0; let visible = true; let boucle = 0; let dernier = 0;
 
@@ -45,6 +75,30 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
     return { x: L / 2 + x * R * r, y: H / 2 - y * R * r, vu: z > 0 || Math.hypot(x, y) * r > 1 };
   };
 
+  // Relie les morceaux en suivant l'horizon : d'une sortie, on va dans le sens des aiguilles jusqu'à l'entrée suivante.
+  function terre2d(morceaux, cx, cy) {
+    if (!morceaux.length) return;
+    const reste = new Set(morceaux);
+    const TOUR = 2 * Math.PI;
+    ctx.beginPath();
+    while (reste.size) {
+      const [premier] = reste;
+      let m = premier;
+      ctx.moveTo(cx + m.pts[0] * R, cy - m.pts[1] * R);
+      do {
+        reste.delete(m);
+        for (let i = 2; i < m.pts.length; i += 2) ctx.lineTo(cx + m.pts[i] * R, cy - m.pts[i + 1] * R);
+        if (m.sortie === undefined) break;
+        const { sortie } = m;
+        const chemin = (x) => (((sortie - x.entree) % TOUR) + TOUR) % TOUR;
+        m = [premier, ...reste].reduce((p, x) => (chemin(x) < chemin(p) ? x : p));
+        ctx.arc(cx, cy, R, -sortie, -sortie + chemin(m));
+      } while (m !== premier);
+      ctx.closePath();
+    }
+    ctx.fill();
+  }
+
   function sphere() {
     const cx = L / 2; const cy = H / 2;
     ctx.fillStyle = 'rgba(255,255,255,.38)';
@@ -56,16 +110,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
     ctx.fillStyle = mer; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     for (const [couleur, liste] of formes) {
       ctx.fillStyle = couleur;
-      for (const pts of liste) {
-        let devant = false;
-        ctx.beginPath();
-        for (let i = 0; i < pts.length; i += 3) {
-          let [x, y, z] = tourner(pts[i], pts[i + 1], pts[i + 2]);
-          if (z > 0) devant = true; else { const d = Math.hypot(x, y) || 1; x /= d; y /= d; }
-          if (i) ctx.lineTo(cx + x * R, cy - y * R); else ctx.moveTo(cx + x * R, cy - y * R);
-        }
-        if (devant) ctx.fill();
-      }
+      for (const pts of liste) terre2d(decouper(pts, tourner), cx, cy);
     }
     // Ombre du côté opposé au soleil.
     ctx.fillStyle = 'rgba(58,13,43,.13)';
@@ -114,7 +159,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
     ctx.font = `700 ${Math.max(14, Math.min(17, R / 18))}px Figtree, system-ui, sans-serif`;
     const larg = ctx.measureText(lieu.nom).width + 22; const haut = 32;
     const dessus = i === 0;
-    const x = Math.min(L - larg - 6, Math.max(6, p.x - (i === 0 ? 18 : i === n - 1 ? larg / 2 : larg - 18)));
+    const x = Math.min(droite - larg - 8, Math.max(gauche + 8, p.x - (i === 0 ? 18 : i === n - 1 ? larg / 2 : larg - 18)));
     const y = dessus ? p.y - haut - 13 : p.y + 13;
     ctx.fillStyle = i > 0 && i < n - 1 ? C.encre : C.papier;
     ctx.beginPath(); ctx.roundRect(x, y, larg, haut, 16); ctx.fill();
@@ -162,6 +207,8 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
   new ResizeObserver(() => {
     const d = Math.min(2, devicePixelRatio || 1);
     L = toile.clientWidth; H = toile.clientHeight; R = Math.min(L, H) * 0.47;
+    const bord = toile.getBoundingClientRect();
+    gauche = Math.max(0, -bord.left); droite = Math.min(L, document.documentElement.clientWidth - bord.left);
     toile.width = L * d; toile.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     dessiner(dernier); relancer();
   }).observe(toile);
