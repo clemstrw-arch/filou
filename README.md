@@ -9,6 +9,7 @@
 - **Deux villes suivies de près** : Miami et Los Angeles.
 - **Une réglette du moins cher au plus rapide** : le prix, les dates et le trajet changent sous le doigt.
 - **Un globe interactif** qui montre le vrai trajet, à l'échelle : 1 seconde pour 3 heures de voyage, escales comprises.
+- **Une grande photo de la ville**, avec l'heure en direct sur place.
 - **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **Courbe du meilleur prix**, jour après jour.
@@ -73,4 +74,4 @@ python3 -m http.server -d site
 - Le bagage en soute n'est pas toujours compris dans le prix.
 - Les détails concernent le vol aller. Le retour se choisit sur Google Flights : le lire demanderait deux fois plus de recherches.
 
-Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Carte : Natural Earth. Aéroports : OurAirports. Les deux sont dans le domaine public. Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.
+Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Carte : Natural Earth. Aéroports : OurAirports. Les deux sont dans le domaine public. Photos, redimensionnées : [Miami](https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg) par Radomianin (CC BY-SA 4.0) et [Los Angeles](https://commons.wikimedia.org/wiki/File:Hollywood_Sign.jpg) par Thomas Wolf, www.foto-tw.de (CC BY-SA 3.0). Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.

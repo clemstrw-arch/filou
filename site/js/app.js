@@ -140,6 +140,8 @@ const service = (s) => SERVICES.find(([r]) => r.test(s))?.[1];
 const heure = (t) => t?.slice(11) ?? '';
 // Une photo libre de droits par ville. Sans photo, la section ne s'affiche pas.
 const PHOTOS = {
+  miami: { fuseau: 'America/New_York', cadre: '44%', alt: 'Cabane de sauveteurs violette et orange sur la plage de Miami Beach', auteur: 'Radomianin', page: 'https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg', licence: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr'] },
+  'los-angeles': { fuseau: 'America/Los_Angeles', cadre: '34%', alt: 'Le panneau Hollywood sur sa colline, sous un ciel bleu', auteur: 'Thomas Wolf, www.foto-tw.de', page: 'https://commons.wikimedia.org/wiki/File:Hollywood_Sign.jpg', licence: ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr'] },
 };
 const FUSEAU = Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').at(-1).replaceAll('_', ' ') ?? 'local';
 const LOGO = /^https:\/\/www\.gstatic\.com\/flights\//;
@@ -406,15 +408,16 @@ function photo() {
   $('#photo').hidden = !p;
   if (!p) return;
   if (!$(`#vues [data-v="${ville}"]`)) {
-    const img = Object.assign(new Image(), { alt: p.alt, decoding: 'async', loading: 'lazy', sizes: '100vw' });
+    const img = Object.assign(new Image(), { alt: p.alt, decoding: 'async', loading: 'lazy', sizes: 'max(100vw, 117vh)' });
     img.dataset.v = ville;
+    img.style.objectPosition = `${p.cadre} 50%`;
     img.addEventListener('load', () => img.classList.add('prete'));
     img.srcset = `photos/${ville}-900.webp 900w, photos/${ville}-1800.webp 1800w`;
     img.src = `photos/${ville}-900.webp`;
     $('#vues').append(img);
   }
   for (const i of $$('#vues img')) { const ici = i.dataset.v === ville; i.classList.toggle('active', ici); i.setAttribute('aria-hidden', !ici); }
-  $('#credit').innerHTML = `Photo : <a href="${ech(p.page)}" target="_blank" rel="noopener noreferrer">${ech(p.auteur)}</a>, ${ech(p.licence)}`;
+  $('#credit').innerHTML = `Photo : <a href="${ech(p.page)}" target="_blank" rel="noopener noreferrer">${ech(p.auteur)}</a>, <a href="${p.licence[1]}" target="_blank" rel="noopener noreferrer">${p.licence[0]}</a>`;
   heureLaBas();
 }
 function heureLaBas() { const p = PHOTOS[ville]; if (p) $('#la-bas').textContent = lire(Date.now(), p.fuseau).slice(11); }
