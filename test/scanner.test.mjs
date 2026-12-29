@@ -356,16 +356,13 @@ test("les logements utilisent seulement ce que les vols n'utiliseront pas d'ici 
   assert.deepEqual(un.donnees.quotas[1], quota);
 
   const deux = await passer('2027-01-10T16:23:00Z', 200, un);
-  assert.deepEqual(
-    demandes.map((d) => d.split(' ').slice(0, 4).join(' ')).sort(),
-    [
-      'airbnb miami miami-b 2027-07-27',
-      'airbnb tokyo tokyo-a 2027-07-31',
-      'airbnb tokyo tokyo-b 2027-07-31',
-      'hotel tokyo tokyo-a 2027-07-31',
-      'hotel tokyo tokyo-b 2027-07-31',
-    ],
-  );
+  assert.deepEqual(demandes.map((d) => d.split(' ').slice(0, 4).join(' ')).sort(), [
+    'airbnb miami miami-b 2027-07-27',
+    'airbnb tokyo tokyo-a 2027-07-31',
+    'airbnb tokyo tokyo-b 2027-07-31',
+    'hotel tokyo tokyo-a 2027-07-31',
+    'hotel tokyo tokyo-b 2027-07-31',
+  ]);
   const trois = await passer('2027-01-12T05:23:00Z', 200, deux);
   assert.equal(demandes.length, 0, 'pas deux fois dans la semaine');
   assert.deepEqual(quartiers(trois), quartiers(deux), 'les prix connus sont gardés');
