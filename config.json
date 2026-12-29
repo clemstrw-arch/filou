@@ -1,8 +1,8 @@
 {
   "departs": ["CDG", "ORY"],
   "destinations": [
-    { "id": "miami", "nom": "Miami", "arrivees": ["MIA", "FLL"], "seuil": 650 },
-    { "id": "los-angeles", "nom": "Los Angeles", "arrivees": ["LAX"], "seuil": 680 }
+    { "id": "miami", "nom": "Miami", "arrivees": ["MIA", "FLL"], "seuil": 650, "nuits": { "min": 9, "max": 12 } },
+    { "id": "los-angeles", "nom": "Los Angeles", "arrivees": ["LAX"], "seuil": 680, "nuits": { "min": 9, "max": 12 } }
   ],
   "tour": [["miami", "los-angeles"]],
   "fenetre": { "debut": "2027-07-15", "fin": "2027-07-31" },

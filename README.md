@@ -33,7 +33,7 @@ Tout se change dans [`config.json`](config.json) :
 | `departs` | Codes des aéroports de départ |
 | `destinations` | Villes suivies, avec leurs aéroports et leur `seuil` d'alerte en euros |
 | `tour` | Villes cherchées ensemble, et dans quel ordre |
-| `fenetre`, `nuits` | Période du voyage et durée sur place |
+| `fenetre`, `nuits` | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations` |
 | `ideal` | Dates vérifiées en priorité |
 | `remiseMin` | Remise minimale, en %, pour les autres villes |
 | `adultes` | Nombre de voyageurs |

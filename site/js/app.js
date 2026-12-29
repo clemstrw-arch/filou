@@ -27,6 +27,7 @@ let choisie = null;
 let tri = 'remise';
 
 const dest = () => donnees.destinations[ville];
+const sejour = (v) => v.nuits ?? donnees.reglages.nuits;
 
 // Le vol à montrer pour une paire de dates, selon le filtre « directs seulement ».
 const vol = (cle) => {
@@ -63,8 +64,9 @@ function encoches() {
 }
 
 function calendrier() {
-  const { fenetre, nuits, ideal } = donnees.reglages;
+  const { fenetre, ideal } = donnees.reglages;
   const { seuil } = dest();
+  const nuits = sejour(dest());
   const departs = [];
   for (let d = fenetre.debut; plus(d, nuits.min) <= fenetre.fin; d = plus(d, 1)) departs.push(d);
   const colonnes = Array.from({ length: nuits.max - nuits.min + 1 }, (_, i) => nuits.min + i);
@@ -204,8 +206,10 @@ const fleches = () => {
 };
 
 function etapes() {
-  const { fenetre, nuits, remiseMin } = donnees.reglages;
+  const { fenetre, remiseMin } = donnees.reglages;
   const suivies = Object.values(donnees.destinations);
+  const duree = (v) => [...new Set([sejour(v).min, sejour(v).max])].join(' à ') + ' nuits';
+  const memeDuree = new Set(suivies.map(duree)).size === 1;
   const liste = (x) => x.length > 1 ? `${x.slice(0, -1).join(', ')} et ${x.at(-1)}` : x[0];
   const icones = [
     '<circle cx="21" cy="21" r="14"/><path d="M32 32l12 12M21 13v16M13 21h16"/>',
@@ -213,7 +217,7 @@ function etapes() {
     '<path d="M10 34c4-4 3-8 3-14a11 11 0 0122 0c0 6-1 10 3 14zM20 41c2 3 6 3 8 0"/>',
   ];
   const textes = [
-    ['Je scanne deux fois par jour', `Google Flights, de Paris vers ${liste(suivies.map((v) => v.nom))}, du ${jourMois(fenetre.debut)} au ${jourMois(fenetre.fin)}, pour ${nuits.min} à ${nuits.max} nuits.`],
+    ['Je scanne deux fois par jour', `Google Flights, de Paris vers ${liste(suivies.map((v) => memeDuree ? v.nom : `${v.nom} (${duree(v)})`))}, du ${jourMois(fenetre.debut)} au ${jourMois(fenetre.fin)}${memeDuree ? `, pour ${duree(suivies[0])}` : ''}.`],
     ['Je compare les dates', 'Tes dates et les meilleurs prix sont revérifiés tous les deux jours. Les autres dates passent à tour de rôle.'],
     ['Je te préviens', `Un message Discord quand un prix passe sous le seuil : ${liste(suivies.map((v) => `${euros(v.seuil)} pour ${v.nom}`))}. Aussi quand une autre ville perd ${remiseMin} %.`],
   ];

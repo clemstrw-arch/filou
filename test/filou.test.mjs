@@ -16,6 +16,10 @@ test('les réglages du site sont cohérents', () => {
   const c = lire('../config.json');
   assert.deepEqual([...new Set(c.tour.flat())].sort(), c.destinations.map((v) => v.id).sort(), 'chaque ville doit être dans "tour"');
   for (const v of c.destinations) assert.ok(v.nom && v.seuil > 0 && v.arrivees.every((a) => /^[A-Z]{3}$/.test(a)), v.id);
+  for (const groupe of c.tour) {
+    const durees = groupe.map((id) => JSON.stringify(c.destinations.find((v) => v.id === id).nuits ?? c.nuits));
+    assert.equal(new Set(durees).size, 1, 'des villes cherchées ensemble doivent avoir la même durée');
+  }
   assert.ok(paires(c).some((p) => p.cle === `${c.ideal.depart}_${c.ideal.retour}`), 'les dates idéales doivent tenir dans la fenêtre');
 });
 
@@ -147,6 +151,21 @@ test('le prix habituel et les prix déjà connus sont conservés', async () => {
   const r = await scanner({ config, donnees, etat: {}, env: {}, now, api: faux(690), envoi: async () => true, log() {} });
   assert.deepEqual(r.donnees.destinations.miami.paires['2027-07-17_2027-07-27'].habituel, [710, 870]);
   assert.equal(r.donnees.destinations.miami.historique.length, 2);
+});
+
+test('chaque ville peut avoir sa propre durée', async () => {
+  const c = { ...config, destinations: config.destinations.map((v) => ({ ...v, nuits: v.id === 'tokyo' ? { min: 14, max: 14 } : { min: 9, max: 12 } })) };
+  const connu = (prix) => ({ ...vol(prix), vu: '2027-01-01T05:00:00Z' });
+  const donnees = { destinations: { miami: { paires: { '2027-07-17_2027-07-25': connu(400), '2027-07-17_2027-07-29': connu(600) }, historique: [] } }, ailleurs: [] };
+  const r = await scanner({ config: c, donnees, etat: {}, env: { RECHERCHES: '30' }, now, api: faux(700), envoi: async () => true, log() {} });
+  const { miami, tokyo } = r.donnees.destinations;
+  const nuits = (v) => Object.keys(v.paires).map((k) => ecart(k.slice(0, 10), k.slice(11)));
+  assert.ok(!miami.paires['2027-07-17_2027-07-25'], 'un prix hors durée disparaît');
+  assert.ok(nuits(miami).every((n) => n >= 9 && n <= 12) && nuits(tokyo).every((n) => n === 14));
+  assert.equal(nuits(tokyo).length, 3);
+  assert.deepEqual(tokyo.nuits, { min: 14, max: 14 });
+  const tard = await scanner({ config: c, donnees, etat: { dernierDeals: '2027-07-23' }, env: {}, now: new Date('2027-07-23T05:00:00Z'), api: faux(700), envoi: async () => true, log() {} });
+  assert.deepEqual(tard.erreurs, [], 'plus de départ possible : pas de plantage');
 });
 
 test('une clé refusée arrête le scan et garde les anciennes données', async () => {

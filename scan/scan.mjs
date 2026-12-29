@@ -10,17 +10,19 @@ const FRAICHEUR_AILLEURS = 5; // jours
 export async function scanner({ config, donnees, etat, env, now = new Date(), api = serpapi, envoi = envoyer, log = console.log }) {
   const jour = aujourdhui(now);
   const erreurs = [];
-  const toutes = paires(config);
-  if (!toutes.some((p) => p.depart > jour)) {
+  if (!paires(config).some((p) => p.depart > jour)) {
     log('La période de voyage est passée : plus rien à chercher.');
     return { donnees, etat, erreurs };
   }
 
-  const villes = config.destinations.map((v) => ({
-    ...v,
-    paires: { ...donnees?.destinations?.[v.id]?.paires },
-    historique: donnees?.destinations?.[v.id]?.historique ?? [],
-  }));
+  const villes = config.destinations.map((v) => {
+    const nuits = v.nuits ?? config.nuits;
+    const toutes = paires({ fenetre: config.fenetre, nuits });
+    // Si la durée change dans les réglages, les prix qui n'en font plus partie ne seraient plus jamais vérifiés.
+    const connues = donnees?.destinations?.[v.id]?.paires ?? {};
+    const gardees = Object.fromEntries(toutes.filter((p) => connues[p.cle]).map((p) => [p.cle, connues[p.cle]]));
+    return { ...v, nuits, toutes, paires: gardees, historique: donnees?.destinations?.[v.id]?.historique ?? [] };
+  });
   const arrivees = villes.flatMap((v) => v.arrivees);
   let ailleurs = [...(donnees?.ailleurs ?? [])];
 
@@ -63,7 +65,8 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
   let tour = etat.tour ?? 0;
   for (; n > 0 && !arret; n--, tour++) {
     const groupe = config.tour[tour % config.tour.length].map((id) => villes.find((v) => v.id === id));
-    const p = choisirPaire(toutes, groupe.map((v) => v.paires), config, jour, now.getTime());
+    const p = choisirPaire(groupe[0].toutes, groupe.map((v) => v.paires), config, jour, now.getTime());
+    if (!p) continue; // plus aucun départ possible pour ces villes
     const noms = groupe.map((v) => v.nom).join(' et ');
     const r = await essayer(`${noms} ${p.cle}`, () => api.chercherVilles(config, groupe, p, env.SERPAPI_KEY));
     if (!r) continue;
@@ -89,7 +92,7 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
     const prix = Object.values(futures).map((x) => x.prix).filter((x) => x != null);
     const historique = v.historique.filter((h) => h.jour !== jour);
     if (prix.length) historique.push({ jour, prix: Math.min(...prix) });
-    destinations[v.id] = { nom: v.nom, seuil: v.seuil, paires: futures, historique };
+    destinations[v.id] = { nom: v.nom, seuil: v.seuil, nuits: v.nuits, paires: futures, historique };
   }
 
   const { fenetre, nuits, ideal, remiseMin, adultes } = config;
