@@ -35,7 +35,7 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
 
   const compte = await api.compte(env.SERPAPI_KEY);
   let n = budget(compte, config, jour, Math.floor(Number(env.RECHERCHES)) || 0);
-  log(`Quota restant : ${compte.total_searches_left}. Recherches pour ce scan : ${n}.`);
+  log(`Quota restant : ${compte.total_searches_left}, renouvelé le ${compte.plan_renewal_date ?? '?'}. Déjà utilisées ce mois-ci : ${compte.this_month_usage ?? '?'}. Recherches pour ce scan : ${n}.`);
   const vu = now.toISOString();
   const vusSuivies = [];
   const vusAilleurs = [];
