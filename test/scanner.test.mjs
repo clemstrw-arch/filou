@@ -308,3 +308,55 @@ test("une clé refusée n'empêche pas l'autre de marcher", async () => {
   assert.ok(Object.keys(sansMoi.donnees.destinations.tokyo.paires).length);
   assert.deepEqual(sansMoi.donnees.destinations.miami.paires, sansAmi.donnees.destinations.miami.paires);
 });
+
+test('les hôtels utilisent seulement ce que les vols de la ville laissent de côté', async () => {
+  const c = { ...avecTokyo, logement: { cle: 'CLE_TOKYO', parChambre: 2 } };
+  const env = { SERPAPI_KEY: 'moi', CLE_TOKYO: 'ami' };
+  const demandes = [];
+  const passer = async (quand, avant, reste = 180) => {
+    const { appels, api } = espion({
+      compte: async () => ({ total_searches_left: reste, plan_renewal_date: '2027-02-01' }),
+      chercherHotels: async (_, ville, { depart, retour }, apiKey) => {
+        demandes.push([ville.id, `${depart}_${retour}`, apiKey]);
+        return { nuit: 121, hotels: [{ nom: 'Hôtel test', note: 4.1, nuit: 121 }] };
+      },
+    });
+    const { donnees = null, etat = {} } = avant ?? {};
+    const r = await scanner({
+      config: c,
+      donnees,
+      etat,
+      env,
+      now: new Date(quand),
+      api,
+      envoi: async () => true,
+      log() {},
+    });
+    assert.deepEqual(r.erreurs, []);
+    return { ...r, vols: appels.filter((a) => a.villes === 'tokyo').length };
+  };
+
+  // 180 recherches pour 22 jours : 4 par scan, dont 2 pour les vols de Tokyo.
+  const un = await passer('2027-01-10T05:23:00Z');
+  assert.deepEqual(demandes, [
+    ['miami', '2027-07-17_2027-07-27', 'ami'],
+    ['los-angeles', '2027-07-17_2027-07-27', 'ami'],
+  ]);
+  assert.equal(un.vols, 2, 'les vols de Tokyo ne perdent rien');
+  assert.deepEqual(un.donnees.destinations.miami.logement, {
+    nuit: 61,
+    parChambre: 2,
+    hotels: [{ nom: 'Hôtel test', note: 4.1, nuit: 61 }],
+    vu: '2027-01-10T05:23:00.000Z',
+  });
+  assert.deepEqual(un.donnees.quotas[1], { villes: ['Tokyo', 'les hôtels'], reste: 176, renouvellement: '2027-02-01' });
+
+  const deux = await passer('2027-01-10T16:23:00Z', un);
+  assert.deepEqual(demandes.slice(2), [['tokyo', '2027-07-17_2027-07-31', 'ami']]);
+  const trois = await passer('2027-01-12T05:23:00Z', deux);
+  assert.equal(demandes.length, 3, 'pas deux fois dans la semaine');
+  assert.equal(trois.donnees.destinations.miami.logement.nuit, 61, 'le prix connu est gardé');
+  const juste = await passer('2027-01-18T05:23:00Z', trois, 60);
+  assert.equal(demandes.length, 3, 'quota trop juste : les vols passent avant');
+  assert.equal(juste.vols, 2);
+});

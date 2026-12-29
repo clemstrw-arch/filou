@@ -124,7 +124,10 @@
 <section id="duel" class="bloc" hidden>
   <div class="titre">
     <h2>Le duel</h2>
-    <label class="bascule"><input type="checkbox" id="avec-valise" checked><span></span>Avec une valise</label>
+    <div class="bascules">
+      <label class="bascule"><input type="checkbox" id="avec-valise" checked><span></span>Valise</label>
+      <label class="bascule" hidden><input type="checkbox" id="avec-hotel" checked><span></span>Hôtel</label>
+    </div>
   </div>
   <div class="tuile duel">
     <div class="coins">
@@ -142,9 +145,10 @@
     </div>
     <ul id="points" class="points"></ul>
     <p id="resultat" class="resultat" role="status"></p>
+    <details id="hotels" hidden><summary>Quels hôtels ?</summary><div class="hotels"></div><p class="note"></p></details>
     <div id="voir-duel" class="deux-boutons"></div>
     <button type="button" id="envoyer-duel" class="bouton partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Faire voter tes potes</span></button>
-    <p class="note">Pour chaque ville, le meilleur compromis entre prix et temps de trajet. Le prix de la valise est approximatif, et le logement n'est pas compté.</p>
+    <p id="note-duel" class="note"></p>
     <p id="credits-duel" class="note"></p>
   </div>
 </section>

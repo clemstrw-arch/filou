@@ -1364,6 +1364,44 @@ summary {
   font: 800 clamp(28px, 6vw, 44px)/1.05 var(--titre);
   letter-spacing: -0.02em;
 }
+.bascules {
+  display: flex;
+  gap: 8px 22px;
+}
+#hotels {
+  margin: 0 clamp(12px, 3vw, 32px) 22px;
+}
+.hotels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+.hotels h4 {
+  margin: 0 0 8px;
+  font: 700 18px/1.2 var(--titre);
+}
+.hotels ul {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.hotels li {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.hotels small {
+  display: block;
+  font-size: 14px;
+  color: var(--doux);
+}
+.hotels a {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 15px;
+}
 .duel .deux-boutons,
 .duel > .partage {
   width: min(100% - 40px, 520px);

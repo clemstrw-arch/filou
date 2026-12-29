@@ -59,7 +59,7 @@ test('le duel compte les points et explique le résultat', () => {
   assert.equal(partage.titre, 'Tokyo gagne 2 à 1');
   assert.equal(
     partage.raison,
-    '434\u00a0€ de moins et une meilleure affaire. Mais Miami est devant sur le temps de trajet.',
+    '434\u00a0€ de moins et une meilleure affaire. Miami garde un avantage : 5\u00a0h\u00a015 de trajet en moins.',
   );
 });
 
@@ -67,18 +67,31 @@ test("moins d'une heure gagnée s'écrit en minutes", () => {
   assert.match(resultat([fiche(900, 860, 0), fiche(1300, 905, 0)], noms).raison, /45\u00a0min de trajet en moins/);
 });
 
+test("l'hôtel compte les vraies nuits sur place : un vol pour Tokyo arrive le lendemain", () => {
+  const cle = '2027-07-16_2027-07-31';
+  const tokyo = vol(1186, 15, 'Scandinavian Airlines', { cle, arrivee: '2027-07-17 07:55' });
+  const avec = choisir([tokyo], { nuitee: 50 });
+  assert.deepEqual([avec.nuits, avec.hotel, avec.total], [14, 700, 1186 + 140 + 700]);
+  const memeJour = vol(752, 10, 'French bee', { cle, arrivee: '2027-07-16 20:50' });
+  assert.equal(choisir([memeJour], { nuitee: 50 }).nuits, 15);
+  const sans = choisir([tokyo]);
+  assert.deepEqual([sans.nuits, sans.hotel, sans.total], [14, null, 1326]);
+});
+
 test('le duel accepte une égalité et un prix habituel inconnu', () => {
   assert.deepEqual(resultat([fiche(800, 900, null), fiche(900, 600, -5)], noms), {
     titre: 'Égalité',
-    raison: 'Miami est devant sur le prix, Tokyo est devant sur le temps de trajet.',
+    raison: 'Miami : 100\u00a0€ de moins. Tokyo : 5\u00a0h\u00a000 de trajet en moins.',
   });
   assert.equal(resultat([fiche(800, 600, 0), fiche(800, 600, 0)], noms).raison, 'Rien ne les sépare.');
 });
 
 test("le lien d'un duel rouvre les deux mêmes villes", () => {
   const villes = ['miami', 'los-angeles'];
-  for (const avecValise of [true, false]) {
-    assert.deepEqual(lireDuel(adresseDuel(villes, avecValise)), { villes, avecValise });
+  for (const valise of [true, false]) {
+    for (const hotel of [true, false]) {
+      assert.deepEqual(lireDuel(adresseDuel(villes, { valise, hotel })), { villes, valise, hotel });
+    }
   }
   for (const faux of ['', '#duel=miami', '#duel=miami.<b>', '#vol=miami.tokyo']) assert.equal(lireDuel(faux), null);
 });

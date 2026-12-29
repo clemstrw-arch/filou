@@ -8,7 +8,8 @@ import { enumerer } from '../site/js/textes.js';
 import { prixHabituel, verdict } from '../site/js/verdict.js';
 
 const FRAICHEUR_AILLEURS = 5 * JOUR;
-const FRAICHEUR_SUIVI = 6.5 * JOUR; // un peu moins d'une semaine, pour que l'heure exacte du scan ne compte pas
+const SEMAINE = 6.5 * JOUR; // un peu moins de sept jours, pour que l'heure exacte du scan ne compte pas
+const age = (quand, now) => now - Date.parse(quand); // NaN si on ne sait pas
 
 // L'adresse du site GitHub Pages, déduite du nom du dépôt.
 function adresseSite({ GITHUB_REPOSITORY: depot }) {
@@ -40,15 +41,16 @@ function compteur(reste) {
 }
 
 // Les comptes SerpApi à utiliser. Une ville avec sa propre "cle" (le nom d'un secret) a son propre quota,
-// et n'est suivie que si ce secret existe.
+// et n'est suivie que si ce secret existe. "max" limite ses recherches de vols : ce qu'il laisse peut servir au logement.
 function listerComptes(config, env) {
   const autres = config.destinations.filter((v) => v.cle && env[v.cle]);
   return [
-    { cle: env.SERPAPI_KEY, tour: config.tour, max: config.rechercheMaxParScan, principal: true },
+    { cle: env.SERPAPI_KEY, tour: config.tour, principal: true },
     ...autres.map((v) => ({
       cle: env[v.cle],
       tour: [[v.id]],
-      max: v.rechercheMaxParScan ?? config.rechercheMaxParScan,
+      max: v.rechercheMaxParScan,
+      logement: v.cle === config.logement?.cle,
     })),
   ];
 }
@@ -69,6 +71,7 @@ function suivre(ville, config, donnees) {
     paires: prix,
     historique: connue?.historique ?? [],
     suivi: connue?.suivi ?? null,
+    logement: connue?.logement ?? null,
   };
 }
 
@@ -105,7 +108,8 @@ export async function scanner({
   for (const compte of listerComptes(config, env)) {
     const groupes = compte.tour.map((ids) => ids.map((id) => villes.find((v) => v.id === id)));
     const sesVilles = [...new Set(groupes.flat())];
-    const noms = enumerer(sesVilles.map((v) => v.nom));
+    const usages = [...sesVilles.map((v) => v.nom), ...(compte.logement ? ['les hôtels'] : [])];
+    const noms = enumerer(usages);
     let quota;
     try {
       quota = await api.compte(compte.cle);
@@ -113,16 +117,18 @@ export async function scanner({
       erreurs.push(`${noms} : ${e.message}`); // un compte en panne n'empêche pas l'autre de chercher
       continue;
     }
-    const reglages = { ...config, rechercheMaxParScan: compte.max };
-    const recherches = compteur(budget(quota, reglages, jour, Math.floor(Number(env.RECHERCHES)) || 0));
+    const demande = Math.floor(Number(env.RECHERCHES)) || 0;
+    const recherches = compteur(budget(quota, config, jour, demande));
     log(
       `${noms} : il reste ${quota.total_searches_left} recherches, renouvelées le ${quota.plan_renewal_date ?? '?'}. ` +
         `Déjà utilisées ce mois-ci : ${quota.this_month_usage ?? '?'}. Pour ce scan : ${recherches.reste}.`,
     );
     if (compte.principal) aujourdhui.ailleurs = await chercherAilleurs(compte.cle, recherches);
+    if (compte.logement) await chercherLogements(compte, recherches);
+    if (!demande) recherches.reste = Math.min(recherches.reste, compte.max ?? Infinity);
     await chercherSuivies(compte, groupes, sesVilles, recherches);
     quotas.push({
-      villes: sesVilles.map((v) => v.nom),
+      villes: usages,
       reste: quota.total_searches_left - recherches.faites,
       renouvellement: quota.plan_renewal_date ?? null,
     });
@@ -149,13 +155,31 @@ export async function scanner({
       .map((d) => ({ ...d, vu }));
   }
 
+  // Une fois par semaine, le prix des hôtels de chaque ville, aux dates idéales. Ces recherches n'utilisent que
+  // ce que les vols laissent de côté.
+  async function chercherLogements({ cle: apiKey, max }, recherches) {
+    const aVoir = villes.filter((v) => !(age(v.logement?.vu, now) < SEMAINE) && v.ideal.depart > jour);
+    for (const ville of aVoir) {
+      if (recherches.reste <= max) return;
+      const trouve = await recherches.essayer(`Hôtels à ${ville.nom}`, () =>
+        api.chercherHotels(config, ville, ville.ideal, apiKey),
+      );
+      if (!trouve) continue;
+      const { parChambre } = config.logement;
+      const parPersonne = (prix) => prix && Math.round(prix / parChambre);
+      const hotels = trouve.hotels.map((h) => ({ ...h, nuit: parPersonne(h.nuit) }));
+      const nuit = parPersonne(trouve.nuit);
+      ville.logement = { nuit, parChambre, hotels, vu };
+      const liste = hotels.map((h) => `${h.nom} ${h.nuit} €`).join(', ');
+      log(`Hôtels à ${ville.nom} : ${nuit ? `${nuit} € par personne et par nuit (${liste})` : 'trop peu de réponses'}`);
+    }
+  }
+
   // Une fois par semaine, chaque ville est cherchée seule à ses meilleures dates : c'est la seule façon
   // d'avoir son prix habituel et son historique. Le reste du temps, les groupes passent à tour de rôle.
   async function chercherSuivies(compte, groupes, sesVilles, recherches) {
     let tour = compte.principal ? (etat.tour ?? 0) : 0;
-    const aSuivre = sesVilles.filter(
-      (v) => !(now - Date.parse(v.suivi?.vu) < FRAICHEUR_SUIVI) && meilleurePaire(v, jour),
-    );
+    const aSuivre = sesVilles.filter((v) => !(age(v.suivi?.vu, now) < SEMAINE) && meilleurePaire(v, jour));
     while (recherches.reste > 0) {
       const seule = aSuivre.shift();
       const groupe = seule ? [seule] : groupes[tour++ % groupes.length];
@@ -289,8 +313,8 @@ function resumer(ville, jour) {
     .filter((x) => x != null);
   const historique = ville.historique.filter((h) => h.jour !== jour);
   if (prix.length) historique.push({ jour, prix: Math.min(...prix) });
-  const { nom, seuil, nuits, ideal, suivi } = ville;
-  return { nom, seuil, nuits, ideal, paires: futures, historique, suivi };
+  const { nom, seuil, nuits, ideal, suivi, logement } = ville;
+  return { nom, seuil, nuits, ideal, paires: futures, historique, suivi, logement };
 }
 
 // Les bons plans du jour remplacent les anciens pour les mêmes dates. Les trop vieux disparaissent.

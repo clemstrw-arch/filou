@@ -15,6 +15,7 @@
     }
   ],
   "tour": [["miami", "los-angeles"]],
+  "logement": { "cle": "SERPAPI_KEY_TOKYO", "parChambre": 2 },
   "fenetre": { "debut": "2027-07-15", "fin": "2027-07-31" },
   "nuits": { "min": 7, "max": 14 },
   "ideal": { "depart": "2027-07-17", "retour": "2027-07-27" },

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lire } from './fixtures/aide.mjs';
-import { lireDeals, lireVols } from '../scan/serpapi.mjs';
+import { lireDeals, lireHotels, lireVols } from '../scan/serpapi.mjs';
 
 test("lit la réponse d'exemple officielle de Google Flights", () => {
   const r = lireVols(lire('vols.json'), ['AUS']);
@@ -81,4 +81,34 @@ test('lit les conditions du billet et deux mois de prix', () => {
   const { historique } = lireVols(lire('vols.json'), ['AUS']);
   assert.ok(historique.length > 3);
   assert.ok(historique.every((h) => /^\d{4}-\d\d-\d\d$/.test(h.jour) && h.prix > 0));
+});
+
+test('lit les hôtels et garde le prix du milieu, pour ne pas suivre un hôtel anormalement bon marché', () => {
+  const hotel = (nom, total, plus) => ({
+    type: 'hotel',
+    name: nom,
+    overall_rating: 4.2,
+    total_rate: { extracted_lowest: total },
+    ...plus,
+  });
+  const properties = [
+    hotel('Cher', 3000),
+    hotel('Louche', 100),
+    hotel('B', 1200),
+    hotel('C', 1300),
+    hotel('D', null, { rate_per_night: { extracted_lowest: 140 } }),
+    hotel('Mal noté', 500, { overall_rating: 3.1 }),
+    hotel('Sans prix', undefined),
+    hotel('Appartement', 200, { type: 'vacation rental' }),
+  ];
+  assert.deepEqual(lireHotels({ properties }, 10), {
+    nuit: 130,
+    hotels: [
+      { nom: 'B', note: 4.2, nuit: 120 },
+      { nom: 'C', note: 4.2, nuit: 130 },
+      { nom: 'D', note: 4.2, nuit: 140 },
+    ],
+  });
+  assert.deepEqual(lireHotels({ properties: properties.slice(0, 3) }, 10), { nuit: null, hotels: [] });
+  assert.deepEqual(lireHotels({ vide: true }, 10), { nuit: null, hotels: [] });
 });

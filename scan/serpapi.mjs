@@ -1,9 +1,11 @@
 // Lecture de Google Flights par SerpApi. Doc : https://serpapi.com/google-flights-api
 import { utiles } from '../site/js/choix.js';
-import { jourAParis } from '../site/js/dates.js';
+import { ecart, jourAParis } from '../site/js/dates.js';
 
 const BASE = 'https://serpapi.com';
 const OPTIONS_MAX = 5; // vols gardés par date
+const NOTE_MIN = 4; // sur 5, pour les hôtels
+const HOTELS_MIN = 5;
 
 export class ErreurBloquante extends Error {}
 
@@ -77,6 +79,24 @@ export async function chercherDeals(config, fenetre, apiKey) {
     trip_length: `${fenetre.min},${fenetre.max}`,
   };
   return lireDeals(await chercher('google_flights_deals', config, params, apiKey));
+}
+
+// Les hôtels de 3 et 4 étoiles d'une ville, du moins cher au plus cher, pour une chambre à "parChambre" personnes.
+export async function chercherHotels({ logement }, ville, { depart, retour }, apiKey) {
+  const params = {
+    engine: 'google_hotels',
+    q: `Hôtels à ${ville.nom}`,
+    check_in_date: depart,
+    check_out_date: retour,
+    adults: logement.parChambre,
+    hotel_class: '3,4',
+    rating: 8, // notés 4 sur 5 ou plus
+    sort_by: 3, // par prix
+    currency: 'EUR',
+    hl: 'fr',
+    gl: 'fr',
+  };
+  return lireHotels(await lire('/search.json', params, apiKey), ecart(depart, retour));
 }
 
 // Le site affiche ces adresses telles quelles : on ne garde que celles de Google.
@@ -184,4 +204,21 @@ export function lireDeals(json) {
       lien: lienGoogle(d.flight_link),
       image: image(d.thumbnail),
     }));
+}
+
+// Le prix d'une nuit, taxes comprises, pour la chambre entière. "nuit" est le prix du milieu de la liste : un hôtel
+// anormalement bon marché ne fausse pas le budget. Il est null s'il y a trop peu d'hôtels pour en juger.
+export function lireHotels(json, nuits) {
+  const hotels = (json.properties ?? [])
+    .filter((h) => h.type !== 'vacation rental' && h.name && h.overall_rating >= NOTE_MIN)
+    .map((h) => ({
+      nom: h.name,
+      note: h.overall_rating,
+      nuit: Math.round(h.total_rate?.extracted_lowest / nuits || h.rate_per_night?.extracted_lowest || 0),
+    }))
+    .filter((h) => h.nuit > 0)
+    .sort((a, b) => a.nuit - b.nuit);
+  if (hotels.length < HOTELS_MIN) return { nuit: null, hotels: [] };
+  const milieu = Math.floor((hotels.length - 1) / 2);
+  return { nuit: hotels[milieu].nuit, hotels: hotels.slice(milieu - 1, milieu + 2) };
 }
