@@ -24,6 +24,15 @@ const PHOTOS = {
     licence: 'CC BY-SA 3.0',
     texteLicence: 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr',
   },
+  tokyo: {
+    alt: 'Les gratte-ciel de Shinjuku devant le mont Fuji enneigé',
+    cadre: '35%',
+    fuseau: 'Asia/Tokyo',
+    auteur: 'Morio',
+    page: 'https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg',
+    licence: 'CC BY-SA 3.0',
+    texteLicence: 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr',
+  },
 };
 
 function creerImage(ville, { alt, cadre }) {
