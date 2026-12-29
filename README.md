@@ -7,7 +7,7 @@
 ![Le site Filou : prix en grand, réglette et globe avec le trajet de l'avion](docs/apercu.png)
 
 - **Trois villes suivies de près** : Miami, Los Angeles et Tokyo.
-- **Une réglette du moins cher au plus rapide** : le prix, les dates et le trajet changent sous le doigt.
+- **Une réglette du moins cher au plus rapide** : le prix, les dates et le trajet changent sous le doigt. Un vol qui coûte plus de 100 € par heure gagnée n'y figure pas.
 - **Un globe interactif** qui montre le vrai trajet, à l'échelle : 1 seconde pour 3 heures de voyage, escales comprises.
 - **Une grande photo de la ville**, avec l'heure en direct sur place.
 - **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
