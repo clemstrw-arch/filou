@@ -2,15 +2,8 @@
 import { datesDe, ecart } from './dates.js';
 import { parRetour, retourChoisi, supposerRetours, tempsTotal } from './retour.js';
 
-const PRIX_HEURE = 20; // ce que vaut une heure de voyage en moins, en euros
 const PRIX_HEURE_MAX = 100; // au-delà de ce prix, une heure gagnée ne vaut plus le coup
 export const GAIN_MIN = 0.5; // un vol plus cher doit faire gagner au moins une demi-heure par trajet
-
-// Le meilleur compromis entre le prix et le temps de tout le voyage.
-function meilleurCompromis(vols) {
-  const cout = (vol) => vol.prix + (tempsTotal(vol) / 60) * PRIX_HEURE;
-  return vols.reduce((mieux, autre) => (cout(autre) < cout(mieux) ? autre : mieux));
-}
 
 // Tous les voyages possibles, chaque aller avec chacun de ses retours, du moins cher au plus cher.
 // À égalité, le plus rapide, puis celui dont le retour est connu, puis le plus proche des dates idéales.
@@ -44,14 +37,8 @@ export function utiles(vols, { gainMin = 0, toujours = null, temps = tempsTotal 
 export const voyagesUtiles = (vols, ideal) => utiles(trier(vols, ideal), { gainMin: 2 * GAIN_MIN });
 
 // Les allers de la réglette, du moins cher au plus rapide : chacun une seule fois, avec son retour le moins cher.
-// "cran" est la place du meilleur compromis, qui garde le retour qui le rend meilleur.
 export function allersUtiles(vols, ideal) {
   const voyages = voyagesUtiles(vols, ideal);
-  if (!voyages.length) return { crans: [], cran: 0 };
   const memeAller = (a) => (b) => a.vols === b.vols && a.cle === b.cle;
-  const crans = voyages.filter((voyage, i) => voyages.findIndex(memeAller(voyage)) === i);
-  const mieux = meilleurCompromis(voyages);
-  const cran = crans.findIndex(memeAller(mieux));
-  crans[cran] = mieux;
-  return { crans, cran };
+  return voyages.filter((voyage, i) => voyages.findIndex(memeAller(voyage)) === i);
 }

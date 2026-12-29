@@ -9,7 +9,7 @@ import {
   ouvrirVols,
 } from './calendrier.js';
 import { montrerCourbe } from './courbe.js';
-import { ouvrirDuelPartage, preparerDuel } from './duel.js';
+import { ouvrirDuelPartage, preparerDuel, suivreLaVille } from './duel.js';
 import { destination, etat, offres } from './etat.js';
 import { montrerEtapes } from './etapes.js';
 import { brancherFeuille } from './feuille.js';
@@ -38,6 +38,7 @@ function choisirVille(ville) {
   montrerPanneau();
   montrerSeuil();
   montrerCourbe();
+  suivreLaVille();
 }
 
 // Quelqu'un a reçu le lien d'un vol : on ouvre directement ce vol, ou les autres de la même date s'il a disparu.

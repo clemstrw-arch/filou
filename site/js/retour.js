@@ -1,6 +1,6 @@
 // Le vol retour. Google affiche le prix d'un aller avec le retour le moins cher, qui peut être bien plus long.
 import { nomVille } from './lieux.js';
-import { codeVol } from './offre.js';
+import { codeVol, reference } from './offre.js';
 import { duree, euros } from './textes.js';
 
 const BIEN_PLUS_LONG = 5 * 60; // en minutes de plus que l'aller
@@ -13,6 +13,22 @@ export function retoursDe({ prix, retours }) {
 }
 
 export const retourChoisi = (vol) => retoursDe(vol)[vol.retours?.choisi ?? 0];
+
+// Ce qui désigne un voyage précis : ses dates, son aller et son retour s'il est connu.
+export const referenceDe = (vol) => reference(vol.cle, vol.vols, retourChoisi(vol)?.vols);
+const allerDe = (ref) => ref.split('.').slice(0, 2).join('.');
+
+// La place du même aller dans une liste de vols, ou -1.
+export const trouverAller = (vols, ref) => vols.findIndex((vol) => allerDe(referenceDe(vol)) === allerDe(ref));
+
+// Retrouve un voyage parmi des vols. Si son retour n'existe plus, le même aller avec le retour le moins cher.
+// undefined si l'aller a disparu.
+export function retrouver(vols, ref) {
+  const vol = vols[trouverAller(vols, ref)];
+  if (!vol) return undefined;
+  const i = retoursDe(vol).findIndex((_, n) => referenceDe(avecRetour(vol, n)) === ref);
+  return avecRetour(vol, Math.max(0, i));
+}
 
 // Le même aller avec un autre retour : le prix change avec lui.
 export function avecRetour(vol, i) {

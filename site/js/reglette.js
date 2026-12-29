@@ -1,13 +1,22 @@
 // Le haut de la page : le prix en grand et la réglette. Chaque cran coûte plus cher mais fait gagner du temps.
 // Elle choisit le vol aller, ou un retour pour cet aller.
 import { creerAchat, majBoutonsDuHaut } from './achat.js';
+import { choisis, retenir, suivreLesChoix } from './choisis.js';
 import { allersUtiles } from './choix.js';
 import { detail, ecouterDetail } from './detail.js';
 import { datesIdeales, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
-import { codeVol } from './offre.js';
 import { $, $$, animer, garderFocus, retirerImagesCassees } from './page.js';
-import { avecRetour, retoursDe, texteDuree, texteTrajets, trajetDe } from './retour.js';
+import {
+  avecRetour,
+  referenceDe,
+  retoursDe,
+  retrouver,
+  texteDuree,
+  texteTrajets,
+  trajetDe,
+  trouverAller,
+} from './retour.js';
 import { duree, echapper, escales, euros, periode } from './textes.js';
 import { montrerVerdict } from './veille.js';
 import { tracer } from './voyage.js';
@@ -26,12 +35,27 @@ function choisirCran(cran) {
   else {
     etat.cran = cran;
     montrerVol();
+    garder();
   }
 }
 
 function choisirRetour(i) {
   etat.crans[etat.cran] = avecRetour(volAffiche(), i);
   montrerVol();
+  garder();
+}
+
+// Le choix retenu pour cette ville. Rien si c'est le moins cher : il pourra changer au prochain scan.
+const choixAffiche = () => (etat.cran === 0 && !volAffiche().retours?.choisi ? undefined : referenceDe(volAffiche()));
+const garder = () => retenir('vols', etat.ville, choixAffiche());
+
+// Cale la réglette sur un vol, ou sur le moins cher si on n'en donne pas. Renvoie faux si ce vol n'y est pas.
+function caler(voulu) {
+  const cran = voulu ? trouverAller(etat.crans, voulu) : 0;
+  if (cran < 0 || !etat.crans.length) return false;
+  etat.cran = cran;
+  etat.crans[cran] = voulu ? retrouver(etat.crans, voulu) : avecRetour(volAffiche(), 0);
+  return true;
 }
 
 function choisirSens(sens) {
@@ -41,19 +65,17 @@ function choisirSens(sens) {
 }
 
 export function preparerReglette() {
-  Object.assign(etat, allersUtiles(toutesLesOffres(), datesIdeales()), { sens: 'aller' });
+  Object.assign(etat, { crans: allersUtiles(toutesLesOffres(), datesIdeales()), cran: 0, sens: 'aller' });
+  caler(choisis.vols[etat.ville]);
   montrerCrans();
   montrerVol();
 }
 
 // Met la réglette sur un vol reçu par un lien, s'il y est.
 export function allerAuVol({ cle, code, retour }) {
-  const cran = etat.crans.findIndex((vol) => vol.cle === cle && codeVol(vol.vols) === code);
-  if (cran < 0) return;
-  etat.cran = cran;
-  const i = retoursDe(volAffiche()).findIndex(({ vols }) => codeVol(vols) === retour);
-  if (i >= 0) etat.crans[cran] = avecRetour(volAffiche(), i);
+  if (!caler([cle, code, retour].filter(Boolean).join('.'))) return;
   choisirSens('aller');
+  garder();
 }
 
 // ---------- L'affichage ----------
@@ -131,6 +153,13 @@ function montrerPhrase(vol) {
 
 // ---------- Les gestes ----------
 export function brancherReglette() {
+  // Un vol choisi ailleurs, par exemple dans le duel : la réglette le suit.
+  suivreLesChoix(() => {
+    const voulu = choisis.vols[etat.ville];
+    if (!volAffiche() || choixAffiche() === voulu || !caler(voulu)) return;
+    montrerCrans();
+    montrerVol();
+  });
   const curseur = $('#curseur');
   // Pendant que le doigt glisse, le vol change dès qu'on passe un nouveau cran.
   curseur.addEventListener('input', () => {

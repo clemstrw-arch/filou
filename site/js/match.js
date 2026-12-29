@@ -1,21 +1,7 @@
 // Le duel entre deux villes : un vol pour chacune, comparé point par point.
 import { datesDe, ecart } from './dates.js';
-import { reference } from './offre.js';
-import { retourChoisi, trajetDe } from './retour.js';
+import { trajetDe } from './retour.js';
 import { duree, enumerer, euros } from './textes.js';
-
-// Ce qui désigne un voyage précis : ses dates, son aller et son retour s'il est connu.
-export const referenceDe = (vol) => reference(vol.cle, vol.vols, retourChoisi(vol)?.vols);
-
-// Retrouve un voyage parmi ceux d'une ville. Si son retour a changé depuis, le même aller avec le retour le moins cher.
-// "voyages" va du moins cher au plus cher.
-export function retrouver(voyages, voulu) {
-  const allerDe = (ref) => ref.split('.').slice(0, 2).join('.');
-  return (
-    voyages.find((vol) => referenceDe(vol) === voulu) ??
-    voyages.find((vol) => allerDe(referenceDe(vol)) === allerDe(voulu))
-  );
-}
 
 // Ce qu'il faut savoir d'un vol pour le comparer. "habituel" est la fourchette de prix habituelle, ou null. "nuitee" est
 // le prix d'une nuit sur place par personne, ou null pour ne pas compter le logement. "sens" est le trajet comparé.

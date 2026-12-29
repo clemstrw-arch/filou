@@ -1,26 +1,24 @@
-// La section « Le duel » : deux villes côte à côte, point par point.
+// La section « Le duel » : la ville et le vol de la réglette à gauche, une autre ville en face.
 import { habituelDe } from './avis.js';
-import { trier } from './choix.js';
+import { choisis, retenir, suivreLesChoix } from './choisis.js';
+import { allersUtiles } from './choix.js';
 import { boutonsSens, ecouterDetail } from './detail.js';
 import { datesIdeales, etat, toutesLesOffres } from './etat.js';
 import { fermerFeuille } from './feuille.js';
 import { parOu } from './lieux.js';
 import { exemples, methode, quartierRetenu, quartiersConnus, TYPES } from './logement.js';
-import { adresseDuel, champion, comparer, lireDuel, referenceDe, resultat, retrouver } from './match.js';
+import { adresseDuel, champion, comparer, lireDuel, resultat } from './match.js';
 import { adresseVol } from './offre.js';
 import { $, $$, garderFocus, memoire, segment } from './page.js';
 import { adressePage, envoyer } from './partage.js';
 import { creditPhoto, photoDe } from './photo.js';
-import { retourChoisi, texteDuree, texteTrajets, trajetDe } from './retour.js';
-import { dates, echapper, enumerer, escales, euros } from './textes.js';
+import { referenceDe, retourChoisi, retrouver, texteDuree, texteTrajets, trajetDe, trouverAller } from './retour.js';
+import { dates, echapper, enumerer, euros } from './textes.js';
 
-let villes = []; // les identifiants des deux villes
+let villes = []; // les identifiants des deux villes : celle du haut de la page, puis celle d'en face
 let vols = []; // le vol comparé pour chacune
 let sens = 'aller'; // le trajet comparé, à l'aller ou au retour
 let logement = 'aucun'; // ou un des TYPES
-
-// Ce que la personne a choisi dans chaque ville : { miami: 'brickell' } et { miami: référence d'un vol }.
-const choisis = { quartiers: {}, vols: {} };
 
 const infos = (id) => etat.donnees.destinations[id];
 const noms = () => villes.map((id) => infos(id).nom);
@@ -30,16 +28,15 @@ const connu = (type) => type in TYPES && villes.every((id) => quartiersConnus(in
 const compte = () => (connu(logement) ? logement : null);
 const quartier = (id) => compte() && quartierRetenu(infos(id), logement, choisis.quartiers[id]);
 
-// Tous les voyages possibles vers une ville, du moins cher au plus cher.
-const voyagesDe = (id) => trier(toutesLesOffres(infos(id)), datesIdeales(infos(id)));
-
 // Le vol choisi pour cette ville, sinon le moins cher.
 function volDe(id) {
-  const voyages = voyagesDe(id);
-  const vol = (choisis.vols[id] && retrouver(voyages, choisis.vols[id])) || voyages[0];
+  const vol = (choisis.vols[id] && retrouver(toutesLesOffres(infos(id)), choisis.vols[id])) || crans(id)[0];
   const nuitee = quartier(id)?.[logement].nuit ?? null;
   return champion(vol, { habituel: habituelDe(vol, infos(id)), nuitee, sens });
 }
+
+// Les vols de la réglette pour cette ville.
+const crans = (id) => allersUtiles(toutesLesOffres(infos(id)), datesIdeales(infos(id)));
 
 // ---------- Les listes de choix ----------
 // Une pastille qui ouvre la liste du téléphone. "pour" est ce qu'on choisit : 'vols' ou 'quartiers'.
@@ -59,35 +56,25 @@ function listeQuartiers(vol, id) {
   return liste({ pour: 'quartiers', nom: `Quartier de ${infos(id).nom}`, texte: nom, options: options.join('') });
 }
 
-// "752 €, French bee, direct, aller 9 h 50, retour 8 h 55"
-function resumeVol(vol) {
-  const retour = retourChoisi(vol) && `retour ${texteDuree(vol, 'retour')}`;
-  const aller = `aller ${texteDuree(vol, 'aller')}`;
-  return [euros(vol.prix), vol.compagnie, escales(vol.escales).toLowerCase(), aller, retour].filter(Boolean).join(', ');
-}
+// Ce qu'on retient quand un vol est choisi. Rien si c'est le moins cher : il pourra changer au prochain scan.
+const aRetenir = (vol, id) => (referenceDe(vol) === referenceDe(crans(id)[0]) ? '' : referenceDe(vol));
 
-// Le moins cher, puis tous les vols, date par date.
+// Les mêmes vols que sur la réglette, plus celui choisi dans le calendrier s'il n'y est pas.
 function listeVols(vol, id) {
-  const voyages = voyagesDe(id);
-  const choisi = choisis.vols[id] ? referenceDe(vol) : '';
-  const parDates = [...new Set(voyages.map((v) => v.cle))].sort().map((cle) => {
-    const options = voyages.filter((v) => v.cle === cle).map((v) => option(referenceDe(v), resumeVol(v), choisi));
-    return `<optgroup label="Du ${echapper(dates(cle))}">${options.join('')}</optgroup>`;
-  });
-  const options = option('', `Le moins cher\u00a0: ${euros(voyages[0].prix)}`, choisi) + parDates.join('');
-  return liste({ pour: 'vols', nom: `Vol pour ${infos(id).nom}`, texte: vol.compagnie, options });
+  const vols = crans(id);
+  const place = trouverAller(vols, referenceDe(vol));
+  if (place < 0) vols.push(vol);
+  else vols[place] = vol; // avec le retour choisi
+  const options = vols.map((v) =>
+    option(aRetenir(v, id), `${euros(v.prix)}, ${v.compagnie}, ${texteDuree(v, 'aller')}`, aRetenir(vol, id)),
+  );
+  return liste({ pour: 'vols', nom: `Vol pour ${infos(id).nom}`, texte: vol.compagnie, options: options.join('') });
 }
 
-function retenir(quoi, id, valeur) {
-  choisis[quoi][id] = valeur || undefined;
-  memoire.ecrire(quoi, JSON.stringify(choisis[quoi]));
-}
-
-// Depuis le détail d'un vol : il représente sa ville dans le duel, à la place de la première si elle n'y était pas.
-export function mettreAuDuel(id, vol) {
-  retenir('vols', id, referenceDe(vol));
+// Depuis le détail d'un vol : il représente la ville du haut dans le duel.
+export function mettreAuDuel(vol) {
   if ($('#fiche').open) fermerFeuille();
-  choisirVilles(villes.includes(id) ? villes : [id, villes[1]]);
+  retenir('vols', etat.ville, aRetenir(vol, etat.ville));
   $('#duel').scrollIntoView();
 }
 
@@ -143,10 +130,12 @@ const LIGNES = [
 
 // ---------- L'affichage ----------
 function montrerDuel() {
+  $('#duel').hidden = !villes.every(aDesVols);
+  if ($('#duel').hidden) return;
   $('#logement').hidden = !Object.keys(TYPES).some(connu);
   vols = villes.map(volDe);
   const { gagnants, score } = comparer(...vols);
-  $$('#duel .coin').forEach((coin, cote) => montrerCoin(coin, villes[cote]));
+  $$('#duel .coin').forEach((coin, cote) => montrerCoin(coin, cote));
   $('#score').innerHTML = `${score[0]}<i>à</i>${score[1]}`;
   const ligne = ({ nom, point, choix, avant, valeur, note }) => {
     const cellule = (vol, cote) => `<p class="${point && gagnants[point] === cote ? 'gagne' : ''}">
@@ -186,9 +175,14 @@ function montrerExemples() {
   $('.note', boite).textContent = methode(logement, quartiers[0][logement].vu);
 }
 
-function montrerCoin(coin, id) {
+// À gauche on peut prendre n'importe quelle ville, en face toutes sauf celle de gauche.
+function montrerCoin(coin, cote) {
+  const id = villes[cote];
   $('.nom', coin).textContent = infos(id).nom;
-  $('select', coin).value = id;
+  $('select', coin).innerHTML = Object.keys(etat.donnees.destinations)
+    .filter((autre) => aDesVols(autre) && (cote === 0 || autre !== villes[0]))
+    .map((autre) => option(autre, infos(autre).nom, id))
+    .join('');
   const image = $('img', coin);
   const photo = photoDe(id);
   image.hidden = !photo;
@@ -198,10 +192,28 @@ function montrerCoin(coin, id) {
   image.src = photo.petite;
 }
 
-function choisirVilles(nouvelles) {
-  villes = nouvelles;
-  memoire.ecrire('duel', villes.join('.'));
+// La ville du haut de la page passe à gauche. Si elle était déjà en face, les deux échangent leur place.
+export function suivreLaVille() {
+  if (!villes.length) return;
+  const [avant, enFace] = villes;
+  villes[0] = etat.ville;
+  choisirEnFace(enFace === etat.ville ? avant : enFace);
+}
+
+function choisirEnFace(id) {
+  villes[1] = id;
+  memoire.ecrire('enFace', id);
   montrerDuel();
+}
+
+const choisirEnHaut = (id) => $(`#villes [data-v="${id}"]`).click();
+
+// Changer la ville ou le vol de gauche change aussi le haut de la page : le duel reste quand même sous les yeux.
+function sansBouger(changer) {
+  const place = () => $('#duel').getBoundingClientRect().top;
+  const avant = place();
+  changer();
+  scrollBy({ top: place() - avant, behavior: 'instant' });
 }
 
 function partager(clique) {
@@ -224,29 +236,22 @@ function partager(clique) {
 }
 
 // ---------- Mise en route ----------
-const possibles = () => Object.keys(etat.donnees.destinations).filter((id) => toutesLesOffres(infos(id)).length);
-const valides = (choix) =>
-  choix?.length === 2 && choix[0] !== choix[1] && choix.every((id) => possibles().includes(id));
+const aDesVols = (id) => toutesLesOffres(infos(id)).length > 0;
 
 export function preparerDuel() {
-  const choix = possibles();
-  $('#duel').hidden = choix.length < 2;
-  if (choix.length < 2) return;
-  const options = choix.map((id) => `<option value="${echapper(id)}">${echapper(infos(id).nom)}</option>`).join('');
-  $$('#duel .coin select').forEach((liste, cote) => {
-    liste.innerHTML = options;
-    liste.addEventListener('change', () => {
-      const nouvelles = [...villes];
-      if (liste.value === villes[1 - cote]) nouvelles.reverse(); // la même ville des deux côtés : on échange
-      nouvelles[cote] = liste.value;
-      choisirVilles(nouvelles);
-    });
-  });
+  const autres = Object.keys(etat.donnees.destinations).filter((id) => id !== etat.ville);
+  if (!autres.length) return;
+  const derniere = memoire.lire('enFace');
+  villes = [etat.ville, autres.includes(derniere) ? derniere : autres[0]];
+
+  const [gauche, enFace] = $$('#duel .coin select');
+  gauche.addEventListener('change', () => sansBouger(() => choisirEnHaut(gauche.value)));
+  enFace.addEventListener('change', () => choisirEnFace(enFace.value));
   $('#points').addEventListener('change', (e) => {
     const cote = [...$$('select', e.target.closest('li'))].indexOf(e.target);
-    retenir(e.target.dataset.pour, villes[cote], e.target.value);
-    montrerDuel();
+    sansBouger(() => retenir(e.target.dataset.pour, villes[cote], e.target.value));
   });
+  suivreLesChoix(montrerDuel);
   ecouterDetail($('#points'), {
     surSens(nouveau) {
       sens = nouveau;
@@ -254,15 +259,6 @@ export function preparerDuel() {
     },
   });
   $('#envoyer-duel').addEventListener('click', (e) => partager(e.currentTarget));
-  const derniers = memoire.lire('duel')?.split('.');
-  villes = valides(derniers) ? derniers : choix.slice(0, 2);
-  for (const quoi of Object.keys(choisis)) {
-    try {
-      Object.assign(choisis[quoi], JSON.parse(memoire.lire(quoi)));
-    } catch {
-      /* mémoire abîmée : le quartier et le vol les moins chers */
-    }
-  }
   const dernier = memoire.lire('logement');
   segment($('#logement'), dernier === 'aucun' || TYPES[dernier] ? dernier : 'hotel', (type) => {
     logement = type;
@@ -276,14 +272,16 @@ export function ouvrirDuelPartage() {
   const recu = lireDuel(location.hash);
   if (!recu) return false;
   history.replaceState(null, '', location.pathname + location.search);
-  if (valides(recu.villes)) {
+  const [gauche, enFace] = recu.villes;
+  if (gauche !== enFace && recu.villes.every((id) => infos(id) && aDesVols(id))) {
     // Les mêmes choix que la personne qui l'envoie.
     sens = recu.sens;
     recu.villes.forEach((id, cote) => {
       retenir('quartiers', id, recu.quartiers[cote]);
       retenir('vols', id, recu.vols[cote]);
     });
-    choisirVilles(recu.villes);
+    choisirEnHaut(gauche);
+    choisirEnFace(enFace);
     $(`#logement [data-v="${recu.logement}"]`).click();
     $('#duel').scrollIntoView();
   }

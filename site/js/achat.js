@@ -96,7 +96,7 @@ export function brancherAchats() {
     const compteur = e.target.closest('.achat [data-pas]');
     if (compteur) changerVoyageurs(Number(compteur.dataset.pas));
     const duel = e.target.closest('.au-duel');
-    if (duel) mettreAuDuel(etat.ville, volDuBloc.get(duel.closest('.achat')));
+    if (duel) mettreAuDuel(volDuBloc.get(duel.closest('.achat')));
     const envoi = e.target.closest('.achat .partage, #envoyer');
     if (envoi) partager(volDuBloc.get(envoi.closest('.achat')) ?? volAffiche(), envoi);
   });

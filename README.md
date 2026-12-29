@@ -13,7 +13,7 @@
 - **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **« J'achète ou j'attends ? »** : un avis pour chaque vol, selon ton seuil, le prix habituel et le temps qu'il reste.
-- **Un duel entre deux villes**, avec le vol de ton choix ou le moins cher : budget par personne (vol, et hôtel ou Airbnb dans le quartier choisi), temps de trajet à l'aller ou au retour, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
+- **Un duel entre deux villes**, avec les vols choisis sur la réglette, les moins chers au départ : budget par personne (vol, et hôtel ou Airbnb dans le quartier choisi), temps de trajet à l'aller ou au retour, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
 - **Valise en soute** : comprise ou non d'après Google, et la page des tarifs de la compagnie.
 - **Courbe du prix** des meilleures dates, sur deux mois.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.

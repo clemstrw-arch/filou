@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { trier } from '../site/js/choix.js';
-import { adresseDuel, champion, comparer, lireDuel, referenceDe, resultat, retrouver } from '../site/js/match.js';
+import { adresseDuel, champion, comparer, lireDuel, resultat } from '../site/js/match.js';
+import { referenceDe, retrouver } from '../site/js/retour.js';
 
 const vol = (prix, heures, numero, plus) => ({
   prix,

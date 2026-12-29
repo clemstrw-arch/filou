@@ -50,20 +50,21 @@ test('un même aller avec un retour plus rapide est un autre voyage, avec son pr
   assert.equal(tempsTotal(vol(1146, 15, 1)) / 60, 30, 'retour inconnu : compté aussi long que l’aller');
 });
 
-test('la réglette montre chaque aller une seule fois, et part du meilleur compromis avec son retour', () => {
+test('la réglette montre chaque aller une seule fois, avec son retour le moins cher', () => {
   const lufthansa = avecRetours({ ...vol(1133, 15.7, 1), vols: [{ numero: 'LH 1' }] }, [1133, 32]);
   const sas = avecRetours({ ...vol(1146, 15, 1), vols: [{ numero: 'SK 1' }] }, [1146, 29], [1186, 17]);
   const jal = { ...vol(1504, 13.9, 0), vols: [{ numero: 'JL 1' }] };
-  const { crans, cran } = allersUtiles([jal, sas, lufthansa], cle);
+  const crans = allersUtiles([jal, sas, lufthansa], cle);
   assert.deepEqual(
-    crans.map((v) => v.vols[0].numero),
-    ['LH 1', 'SK 1', 'JL 1'],
+    crans.map((v) => [v.vols[0].numero, v.prix]),
+    [
+      ['LH 1', 1133],
+      ['SK 1', 1146],
+      ['JL 1', 1504],
+    ],
   );
-  assert.equal(cran, 1);
-  assert.equal(crans[1].prix, 1186, 'le retour de 17 h vaut ses 40 €');
   assert.equal(retoursDe(crans[1]).length, 2, 'les autres retours restent au choix');
-  assert.equal(crans[0].prix, 1133);
-  assert.deepEqual(allersUtiles([], cle), { crans: [], cran: 0 });
+  assert.deepEqual(allersUtiles([], cle), []);
 });
 
 test('un retour inconnu est supposé pareil que celui du même vol à d’autres dates', () => {
