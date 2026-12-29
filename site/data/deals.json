@@ -1,20 +1,19 @@
 {
- "maj": "2026-12-29T01:35:19.719Z",
+ "maj": "2026-12-29T06:44:41.291Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
    "fin": "2027-07-31"
   },
-  "nuits": {
-   "min": 7,
-   "max": 14
-  },
   "ideal": {
    "depart": "2027-07-17",
    "retour": "2027-07-27"
   },
-  "remiseMin": 40,
-  "adultes": 1
+  "remiseMin": 40
+ },
+ "quota": {
+  "reste": 148,
+  "renouvellement": "2027-01-28"
  },
  "destinations": {
   "miami": {
@@ -1810,37 +1809,36 @@
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-29": {
-     "prix": 600,
+     "prix": 580,
      "compagnie": "Air Serbia",
      "escales": 1,
      "duree": 1615,
      "de": "CDG",
      "vers": "MIA",
-     "heure": "20:35",
      "direct": {
       "prix": 787,
       "compagnie": "French bee",
       "escales": 0,
       "duree": 590,
       "de": "ORY",
-      "vers": "MIA",
-      "heure": "17:00"
+      "vers": "MIA"
      },
      "options": [
       {
-       "prix": 600,
+       "prix": 580,
        "compagnie": "Air Serbia",
        "escales": 1,
        "duree": 1615,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "20:35",
        "depart": "2027-07-17 20:35",
        "arrivee": "2027-07-18 17:30",
        "co2": {
         "kg": 924,
-        "ecart": 41
+        "ecart": 42
        },
+       "valise": null,
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -1890,13 +1888,14 @@
        "duree": 1400,
        "de": "ORY",
        "vers": "MIA",
-       "heure": "21:15",
        "depart": "2027-07-17 21:15",
        "arrivee": "2027-07-18 14:35",
        "co2": {
         "kg": 583,
-        "ecart": -11
+        "ecart": -10
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "ORY",
@@ -1947,13 +1946,14 @@
        "duree": 590,
        "de": "ORY",
        "vers": "MIA",
-       "heure": "17:00",
        "depart": "2027-07-17 17:00",
        "arrivee": "2027-07-17 20:50",
        "co2": {
         "kg": 589,
         "ecart": -10
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "ORY",
@@ -1981,8 +1981,8 @@
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-17+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:15:36.582Z"
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjlqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T06:44:41.291Z"
     },
     "2027-07-18_2027-07-27": {
      "prix": 785,
@@ -4818,9 +4818,263 @@
    "historique": [
     {
      "jour": "2026-12-29",
-     "prix": 600
+     "prix": 580
     }
-   ]
+   ],
+   "suivi": {
+    "cle": "2027-07-17_2027-07-29",
+    "vu": "2026-12-29T06:44:41.291Z",
+    "prix": [
+     {
+      "jour": "2026-10-29",
+      "prix": 713
+     },
+     {
+      "jour": "2026-10-30",
+      "prix": 714
+     },
+     {
+      "jour": "2026-10-31",
+      "prix": 714
+     },
+     {
+      "jour": "2026-11-01",
+      "prix": 702
+     },
+     {
+      "jour": "2026-11-02",
+      "prix": 702
+     },
+     {
+      "jour": "2026-11-03",
+      "prix": 702
+     },
+     {
+      "jour": "2026-11-04",
+      "prix": 701
+     },
+     {
+      "jour": "2026-11-05",
+      "prix": 701
+     },
+     {
+      "jour": "2026-11-06",
+      "prix": 576
+     },
+     {
+      "jour": "2026-11-07",
+      "prix": 576
+     },
+     {
+      "jour": "2026-11-08",
+      "prix": 576
+     },
+     {
+      "jour": "2026-11-09",
+      "prix": 576
+     },
+     {
+      "jour": "2026-11-10",
+      "prix": 596
+     },
+     {
+      "jour": "2026-11-11",
+      "prix": 597
+     },
+     {
+      "jour": "2026-11-12",
+      "prix": 597
+     },
+     {
+      "jour": "2026-11-13",
+      "prix": 597
+     },
+     {
+      "jour": "2026-11-14",
+      "prix": 597
+     },
+     {
+      "jour": "2026-11-15",
+      "prix": 597
+     },
+     {
+      "jour": "2026-11-16",
+      "prix": 597
+     },
+     {
+      "jour": "2026-11-17",
+      "prix": 597
+     },
+     {
+      "jour": "2026-11-18",
+      "prix": 598
+     },
+     {
+      "jour": "2026-11-19",
+      "prix": 598
+     },
+     {
+      "jour": "2026-11-20",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-21",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-22",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-23",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-24",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-25",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-26",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-27",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-28",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-29",
+      "prix": 578
+     },
+     {
+      "jour": "2026-11-30",
+      "prix": 578
+     },
+     {
+      "jour": "2026-12-01",
+      "prix": 578
+     },
+     {
+      "jour": "2026-12-02",
+      "prix": 578
+     },
+     {
+      "jour": "2026-12-03",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-04",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-05",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-06",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-07",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-08",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-09",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-10",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-11",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-12",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-13",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-14",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-15",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-16",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-17",
+      "prix": 579
+     },
+     {
+      "jour": "2026-12-18",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-19",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-20",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-21",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-22",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-23",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-24",
+      "prix": 625
+     },
+     {
+      "jour": "2026-12-25",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-26",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-27",
+      "prix": 580
+     },
+     {
+      "jour": "2026-12-28",
+      "prix": 600
+     },
+     {
+      "jour": "2026-12-29",
+      "prix": 580
+     }
+    ]
+   }
   },
   "los-angeles": {
    "nom": "Los Angeles",
@@ -4954,15 +5208,13 @@
      "duree": 860,
      "de": "CDG",
      "vers": "LAX",
-     "heure": "13:15",
      "direct": {
       "prix": 1152,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 695,
       "de": "CDG",
-      "vers": "LAX",
-      "heure": "09:05"
+      "vers": "LAX"
      },
      "options": [
       {
@@ -4972,13 +5224,14 @@
        "duree": 860,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "13:15",
        "depart": "2027-07-15 13:15",
        "arrivee": "2027-07-15 18:35",
        "co2": {
         "kg": 626,
-        "ecart": -5
+        "ecart": -12
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -5031,13 +5284,14 @@
        "duree": 695,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "09:05",
        "depart": "2027-07-15 09:05",
        "arrivee": "2027-07-15 11:40",
        "co2": {
         "kg": 675,
-        "ecart": 3
+        "ecart": -5
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -5060,9 +5314,12 @@
        "correspondances": []
       }
      ],
-     "habituel": null,
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "habituel": [
+      740,
+      970
+     ],
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDTEFYGicSCjIwMjctMDctMjVqBwgBEgNMQVhyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T06:44:41.291Z"
     },
     "2027-07-15_2027-07-26": {
      "prix": 808,
@@ -7982,7 +8239,261 @@
      "jour": "2026-12-29",
      "prix": 808
     }
-   ]
+   ],
+   "suivi": {
+    "cle": "2027-07-15_2027-07-25",
+    "vu": "2026-12-29T06:44:41.291Z",
+    "prix": [
+     {
+      "jour": "2026-10-29",
+      "prix": 809
+     },
+     {
+      "jour": "2026-10-30",
+      "prix": 810
+     },
+     {
+      "jour": "2026-10-31",
+      "prix": 810
+     },
+     {
+      "jour": "2026-11-01",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-02",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-03",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-04",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-05",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-06",
+      "prix": 812
+     },
+     {
+      "jour": "2026-11-07",
+      "prix": 812
+     },
+     {
+      "jour": "2026-11-08",
+      "prix": 812
+     },
+     {
+      "jour": "2026-11-09",
+      "prix": 812
+     },
+     {
+      "jour": "2026-11-10",
+      "prix": 812
+     },
+     {
+      "jour": "2026-11-11",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-12",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-13",
+      "prix": 813
+     },
+     {
+      "jour": "2026-11-14",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-15",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-16",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-17",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-18",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-19",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-20",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-21",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-22",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-23",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-24",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-25",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-26",
+      "prix": 803
+     },
+     {
+      "jour": "2026-11-27",
+      "prix": 802
+     },
+     {
+      "jour": "2026-11-28",
+      "prix": 802
+     },
+     {
+      "jour": "2026-11-29",
+      "prix": 802
+     },
+     {
+      "jour": "2026-11-30",
+      "prix": 814
+     },
+     {
+      "jour": "2026-12-01",
+      "prix": 814
+     },
+     {
+      "jour": "2026-12-02",
+      "prix": 814
+     },
+     {
+      "jour": "2026-12-03",
+      "prix": 803
+     },
+     {
+      "jour": "2026-12-04",
+      "prix": 804
+     },
+     {
+      "jour": "2026-12-05",
+      "prix": 804
+     },
+     {
+      "jour": "2026-12-06",
+      "prix": 818
+     },
+     {
+      "jour": "2026-12-07",
+      "prix": 823
+     },
+     {
+      "jour": "2026-12-08",
+      "prix": 823
+     },
+     {
+      "jour": "2026-12-09",
+      "prix": 823
+     },
+     {
+      "jour": "2026-12-10",
+      "prix": 804
+     },
+     {
+      "jour": "2026-12-11",
+      "prix": 823
+     },
+     {
+      "jour": "2026-12-12",
+      "prix": 823
+     },
+     {
+      "jour": "2026-12-13",
+      "prix": 850
+     },
+     {
+      "jour": "2026-12-14",
+      "prix": 850
+     },
+     {
+      "jour": "2026-12-15",
+      "prix": 870
+     },
+     {
+      "jour": "2026-12-16",
+      "prix": 870
+     },
+     {
+      "jour": "2026-12-17",
+      "prix": 870
+     },
+     {
+      "jour": "2026-12-18",
+      "prix": 850
+     },
+     {
+      "jour": "2026-12-19",
+      "prix": 850
+     },
+     {
+      "jour": "2026-12-20",
+      "prix": 850
+     },
+     {
+      "jour": "2026-12-21",
+      "prix": 850
+     },
+     {
+      "jour": "2026-12-22",
+      "prix": 809
+     },
+     {
+      "jour": "2026-12-23",
+      "prix": 809
+     },
+     {
+      "jour": "2026-12-24",
+      "prix": 808
+     },
+     {
+      "jour": "2026-12-25",
+      "prix": 808
+     },
+     {
+      "jour": "2026-12-26",
+      "prix": 808
+     },
+     {
+      "jour": "2026-12-27",
+      "prix": 808
+     },
+     {
+      "jour": "2026-12-28",
+      "prix": 808
+     },
+     {
+      "jour": "2026-12-29",
+      "prix": 808
+     }
+    ]
+   }
   }
  },
  "ailleurs": [
