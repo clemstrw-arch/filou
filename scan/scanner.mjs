@@ -320,7 +320,7 @@ function resumer(ville, jour) {
   const historique = ville.historique.filter((h) => h.jour !== jour);
   if (prix.length) historique.push({ jour, prix: Math.min(...prix) });
   const { nom, seuil, nuits, ideal, suivi } = ville;
-  const quartiers = ville.quartiers.map(({ centre, ...q }) => q);
+  const quartiers = ville.quartiers.map(({ centre, rayon, ...q }) => q);
   return { nom, seuil, nuits, ideal, paires: futures, historique, suivi, quartiers };
 }
 

@@ -5130,7 +5130,7 @@
        }
       ],
       "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Brickell%2C+Miami&hl=fr&gl=fr&curr=EUR",
-      "vu": "2026-12-29T19:43:56.251Z"
+      "vu": "2026-12-01T00:00:00.000Z"
      },
      "airbnb": {
       "nuit": 71,
@@ -5156,7 +5156,7 @@
        }
       ],
       "page": "https://www.airbnb.fr/s/Brickell--Miami/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
-      "vu": "2026-12-29T19:43:56.251Z"
+      "vu": "2026-12-01T00:00:00.000Z"
      }
     },
     {
@@ -5186,7 +5186,7 @@
        }
       ],
       "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Downtown%2C+Miami&hl=fr&gl=fr&curr=EUR",
-      "vu": "2026-12-29T19:43:56.251Z"
+      "vu": "2026-12-01T00:00:00.000Z"
      },
      "airbnb": {
       "nuit": 71,
@@ -5212,7 +5212,7 @@
        }
       ],
       "page": "https://www.airbnb.fr/s/Downtown--Miami/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
-      "vu": "2026-12-29T19:43:56.251Z"
+      "vu": "2026-12-01T00:00:00.000Z"
      }
     }
    ]
@@ -8663,7 +8663,7 @@
       "nombre": 4,
       "exemples": [],
       "page": "https://www.airbnb.fr/s/Hollywood--Los-Angeles/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
-      "vu": "2026-12-29T19:43:56.251Z"
+      "vu": "2026-12-01T00:00:00.000Z"
      }
     },
     {
@@ -10178,7 +10178,7 @@
       "nombre": 0,
       "exemples": [],
       "page": "https://www.airbnb.fr/s/Shibuya--Tokyo/homes?checkin=2027-07-17&checkout=2027-07-31&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
-      "vu": "2026-12-29T19:43:56.251Z"
+      "vu": "2026-12-01T00:00:00.000Z"
      }
     },
     {

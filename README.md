@@ -49,19 +49,19 @@ Ces 133 et 50 jours viennent des [conseils de Google Flights](https://9to5google
 
 Tout se change dans [`config.json`](config.json) :
 
-| Réglage               | Rôle                                                                                                       |
-| --------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `departs`             | Codes des aéroports de départ                                                                              |
-| `destinations`        | Villes suivies, avec leurs aéroports et leur `seuil` d'alerte en euros                                     |
-| `tour`                | Villes cherchées ensemble, et dans quel ordre, avec la clé principale                                      |
-| `cle`                 | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas |
-| `rechercheMaxParScan` | Recherches maximum par scan. Une ville avec sa propre clé peut avoir son propre maximum                    |
-| `logement`            | Clé SerpApi utilisée pour les logements, et nombre de personnes qui partagent la chambre                   |
-| `quartiers`           | Dans une ville : quartiers où chercher un logement, avec la latitude et la longitude de leur centre        |
-| `fenetre`, `nuits`    | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations`             |
-| `ideal`               | Dates vérifiées en priorité. Une ville peut avoir les siennes                                              |
-| `remiseMin`           | Remise minimale, en %, pour les autres villes                                                              |
-| `adultes`             | Nombre de voyageurs pour les prix et les alertes. Le compteur du site ne change que le lien vers l'offre   |
+| Réglage               | Rôle                                                                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `departs`             | Codes des aéroports de départ                                                                                                           |
+| `destinations`        | Villes suivies, avec leurs aéroports et leur `seuil` d'alerte en euros                                                                  |
+| `tour`                | Villes cherchées ensemble, et dans quel ordre, avec la clé principale                                                                   |
+| `cle`                 | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas                              |
+| `rechercheMaxParScan` | Recherches maximum par scan. Une ville avec sa propre clé peut avoir son propre maximum                                                 |
+| `logement`            | Clé SerpApi utilisée pour les logements, et nombre de personnes qui partagent la chambre                                                |
+| `quartiers`           | Dans une ville : quartiers où chercher un logement, avec la latitude et la longitude de leur centre (et un `rayon` en km, 2 par défaut) |
+| `fenetre`, `nuits`    | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations`                                          |
+| `ideal`               | Dates vérifiées en priorité. Une ville peut avoir les siennes                                                                           |
+| `remiseMin`           | Remise minimale, en %, pour les autres villes                                                                                           |
+| `adultes`             | Nombre de voyageurs pour les prix et les alertes. Le compteur du site ne change que le lien vers l'offre                                |
 
 ## Installer sa propre version
 

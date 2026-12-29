@@ -9,8 +9,8 @@
       "nuits": { "min": 9, "max": 12 },
       "quartiers": [
         { "id": "south-beach", "nom": "South Beach", "centre": [25.7826, -80.1341] },
-        { "id": "brickell", "nom": "Brickell", "centre": [25.7602, -80.1959] },
-        { "id": "downtown", "nom": "Downtown", "centre": [25.7743, -80.1937] }
+        { "id": "brickell", "nom": "Brickell", "centre": [25.7602, -80.1959], "rayon": 1 },
+        { "id": "downtown", "nom": "Downtown", "centre": [25.7743, -80.1937], "rayon": 1 }
       ]
     },
     {

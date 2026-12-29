@@ -1,12 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lireAirbnb, lireHotels } from '../scan/logements.mjs';
+import { chercherAirbnb, lireAirbnb, lireHotels } from '../scan/logements.mjs';
 import { quartierRetenu, quartiersConnus } from '../site/js/logement.js';
 
-const centre = [25.7826, -80.1341]; // South Beach
+const quartier = { nom: 'South Beach', centre: [25.7826, -80.1341] };
 const ici = { latitude: 25.785, longitude: -80.135 };
 const loin = { latitude: 25.7602, longitude: -80.1959 }; // Brickell, à 6 km
-const voyage = { centre, nuits: 10, personnes: 2 };
+const voyage = { quartier, nuits: 10, personnes: 2 };
 
 const hotel = (nom, total, plus) => ({
   type: 'hotel',
@@ -39,6 +39,8 @@ test("le prix d'une nuit à l'hôtel est bas mais pas le plus bas, par personne 
     ],
   );
   assert.ok(exemples.every((e) => e.lien.startsWith('https://www.google.com/travel/search?q=H')));
+  const serre = { ...voyage, quartier: { ...quartier, rayon: 0.2 } };
+  assert.equal(lireHotels({ properties }, serre).nombre, 0, 'un quartier peut avoir son propre rayon');
 });
 
 test("sans prix du séjour, le prix d'une nuit suffit", () => {
@@ -91,4 +93,18 @@ test('sans choix, le site prend le quartier le moins cher, et ignore ceux sans p
   assert.equal(quartierRetenu(ville, 'hotel', 'c').id, 'b', "le quartier choisi n'a pas de prix");
   assert.equal(quartierRetenu(ville, 'airbnb'), null);
   assert.deepEqual(quartiersConnus({}, 'hotel'), [], "données d'avant les quartiers");
+});
+
+test("Airbnb est cherché dans un carré autour du quartier, sans jamais montrer la clé en cas d'erreur", async (t) => {
+  let demande;
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    demande = new URL(url).searchParams;
+    return Response.json({ error: 'refusé pour secret' }, { status: 500 });
+  });
+  const sejour = { depart: '2027-07-17', retour: '2027-07-27' };
+  await assert.rejects(chercherAirbnb({ quartier, sejour, personnes: 2 }, 'secret'), /refusé pour \*\*\*/);
+  const [nord, est, sud, ouest] = demande.get('map_bounds').split(',').map(Number);
+  assert.ok(nord > ici.latitude && sud < quartier.centre[0] && est > ici.longitude && ouest < quartier.centre[1]);
+  assert.ok(Math.abs((nord - sud) * 111.2 - 4) < 0.01, '4 km de haut');
+  assert.equal(demande.get('q'), null);
 });
