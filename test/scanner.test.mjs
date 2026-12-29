@@ -26,8 +26,10 @@ test('un scan complet garde les prix connus et prévient une seule fois', async 
   assert.equal(Object.keys(a.donnees.destinations.tokyo.paires).length, 1);
   assert.equal(a.donnees.ailleurs.length, 1);
   assert.deepEqual(a.donnees.destinations.tokyo.historique, [{ jour, prix: 500 }]);
-  assert.equal(envois.length, 1);
-  assert.equal(envois[0].ailleurs.length, 1);
+  assert.equal(envois.length, 2, "l'alerte, puis le point de la semaine");
+  assert.match(envois[0].content, /vérifie vite/);
+  assert.equal(envois[0].embeds.filter((e) => /Lisbonne/.test(e.title)).length, 1);
+  assert.match(envois[1].content, /point de la semaine/);
   assert.doesNotMatch(JSON.stringify(a), /api_key/);
   const b = await scanner({
     config,
@@ -42,6 +44,71 @@ test('un scan complet garde les prix connus et prévient une seule fois', async 
   assert.equal(b.donnees.ailleurs.length, 1, 'les deals du matin restent');
   assert.ok(Object.keys(b.donnees.destinations.miami.paires).length > 3);
   assert.deepEqual(Object.keys(b.donnees.destinations), ['miami', 'los-angeles', 'tokyo']);
+});
+
+test('le point de la semaine part une fois par semaine, le dimanche après-midi', async () => {
+  let donnees = null;
+  let etat = {};
+  const partis = [];
+  const passer = async (quand, webhook = true) => {
+    const envoi = async (message) => {
+      if (webhook) partis.push([quand, message]);
+      return webhook;
+    };
+    const r = await scanner({ config, donnees, etat, env: {}, now: new Date(quand), api: faux(2000), envoi, log() {} });
+    ({ donnees, etat } = r);
+    assert.deepEqual(r.erreurs, []);
+  };
+  await passer('2027-01-05T05:23:00Z', false); // mardi, Discord pas encore branché
+  await passer('2027-01-05T16:23:00Z'); // branché : rattrapé tout de suite
+  await passer('2027-01-06T05:23:00Z');
+  await passer('2027-01-10T05:23:00Z'); // dimanche matin : trop tôt
+  await passer('2027-01-10T16:23:00Z');
+  await passer('2027-01-11T05:23:00Z');
+  await passer('2027-01-19T05:23:00Z'); // le scan du dimanche 17 a manqué
+  assert.deepEqual(
+    partis.map(([quand]) => quand),
+    ['2027-01-05T16:23:00Z', '2027-01-10T16:23:00Z', '2027-01-19T05:23:00Z'],
+  );
+  assert.match(partis[0][1].embeds[0].title, /à 2000 € : attends$/);
+});
+
+test('chaque ville est cherchée seule une fois par semaine, à ses meilleures dates', async () => {
+  const connu = (prix) => ({ ...vol(prix), vu: '2027-01-09T05:00:00Z' });
+  const paires = { '2027-07-17_2027-07-27': connu(700), '2027-07-16_2027-07-26': connu(620) };
+  const ville = { paires, historique: [] };
+  let donnees = { destinations: { miami: ville, 'los-angeles': ville }, ailleurs: [] };
+  let etat = {};
+  const seules = [];
+  const api = {
+    ...faux(630),
+    chercherVilles: async (c, villes, { cle }) => {
+      const seule = villes.length === 1 && villes[0].id !== 'tokyo';
+      if (seule) seules.push(`${villes[0].id} ${cle}`);
+      const plus = seule ? { habituel: [710, 870], historique: [{ jour: '2027-01-03', prix: 660 }] } : {};
+      return Object.fromEntries(villes.map((v) => [v.id, vol(630, plus)]));
+    },
+  };
+  const passer = async (quand) => {
+    const envoi = async () => true;
+    ({ donnees, etat } = await scanner({ config, donnees, etat, env: {}, now: new Date(quand), api, envoi, log() {} }));
+  };
+  await passer('2027-01-10T05:23:00Z');
+  assert.deepEqual(seules, ['miami 2027-07-16_2027-07-26', 'los-angeles 2027-07-16_2027-07-26']);
+  const { suivi, paires: apres } = donnees.destinations.miami;
+  assert.deepEqual(suivi.prix, [{ jour: '2027-01-03', prix: 660 }]);
+  assert.deepEqual(apres[suivi.cle].habituel, [710, 870]);
+  assert.equal(apres[suivi.cle].historique, undefined, "l'historique n'est pas recopié à chaque date");
+  await passer('2027-01-12T05:23:00Z');
+  assert.equal(seules.length, 2, 'pas deux fois dans la semaine');
+  await passer('2027-01-17T05:20:00Z');
+  assert.equal(seules.length, 4);
+});
+
+test('le quota restant est compté après les recherches du scan', async () => {
+  const [env, api, envoi] = [{ RECHERCHES: '5' }, faux(900), async () => true];
+  const r = await scanner({ config, donnees: null, etat: {}, env, now, api, envoi, log() {} });
+  assert.deepEqual(r.donnees.quota, { reste: 245, renouvellement: '2027-02-01' });
 });
 
 test("une alerte qui n'est pas partie sera retentée", async () => {

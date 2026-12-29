@@ -7,7 +7,7 @@ import { etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
 import { $, $$, animer, retirerImagesCassees } from './page.js';
 import { duree, echapper, escales, euros, periode } from './textes.js';
-import { jauge } from './veille.js';
+import { montrerVerdict } from './veille.js';
 import { tracer } from './voyage.js';
 
 const GAIN_MIN = 0.5; // un cran doit faire gagner au moins une demi-heure
@@ -92,7 +92,7 @@ function montrerVol() {
   $('#vol').innerHTML = detail(vol);
   $('#vol').append(creerAchat(vol));
   retirerImagesCassees($('#vol'));
-  jauge();
+  montrerVerdict();
   tracer(vol);
 }
 

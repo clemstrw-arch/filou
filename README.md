@@ -12,11 +12,13 @@
 - **Une grande photo de la ville**, avec l'heure en direct sur place.
 - **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
-- **Courbe du meilleur prix**, jour après jour.
+- **« J'achète ou j'attends ? »** : un avis pour chaque vol, selon ton seuil, le prix habituel et le temps qu'il reste.
+- **Valise en soute** : le montant approximatif quand il est connu, et la page des tarifs de la compagnie.
+- **Courbe du prix** des meilleures dates, sur deux mois.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
 - **Lien direct vers l'offre** : Google Flights s'ouvre avec le vol aller déjà choisi, pour 1 à 9 voyageurs.
 - **Envoi d'un vol à quelqu'un** : le lien rouvre ce vol précis sur Filou.
-- **Alertes Discord** quand un prix passe sous le seuil choisi.
+- **Alertes Discord** quand un prix passe sous le seuil choisi, et un point chaque dimanche.
 
 Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le site. Les prix viennent de Google Flights, lus avec [SerpApi](https://serpapi.com).
 
@@ -27,8 +29,18 @@ Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le s
 3. Le reste va aux villes suivies : d'abord les dates idéales et le meilleur prix connu, revérifiés tous les deux jours, puis les dates vérifiées il y a le plus longtemps.
 
    Miami et Los Angeles partagent la même recherche. Une ville bien plus chère doit avoir la sienne dans `tour` : groupée, Google cache ses vols les moins chers.
-4. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
-5. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
+4. Une fois par semaine, chaque ville est cherchée seule à ses meilleures dates : Google donne alors le prix habituel et deux mois d'historique.
+5. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
+6. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
+7. Le dimanche après-midi, un message résume la semaine : le meilleur vol de chaque ville, son évolution, l'avis de Filou, les bons plans ailleurs et les recherches restantes.
+
+### L'avis de Filou
+
+- **Achète** si le prix est sous ton seuil, sous le prix habituel de Google, ou si le départ est dans moins de 50 jours.
+- **Achète** aussi entre 133 et 50 jours avant le départ, si le prix est dans la moitié basse des prix habituels.
+- **Attends** dans les autres cas.
+
+Ces 133 et 50 jours viennent des [conseils de Google Flights](https://9to5google.com/2026/10/05/google-flights-cheap-times/) pour les vols internationaux au départ des États-Unis. C'est un repère, pas une prédiction. Les règles sont dans `site/js/verdict.js`.
 
 ## Réglages
 
@@ -75,17 +87,17 @@ python3 -m http.server -d site
 | `site/js/etat.js` | Ce que la page affiche en ce moment (ville, vol, dates) |
 | `site/js/` | Un fichier par morceau de page : `reglette`, `detail`, `calendrier`, `achat`, `courbe`, `globe`... |
 | `site/data/` | Les prix, écrits par le scan |
-| `donnees/` | Alertes déjà envoyées |
+| `donnees/` | Alertes et résumés déjà envoyés |
 | `test/` | Tests, avec les réponses d'exemple de la documentation SerpApi |
 
-Le scan et le site partagent `dates`, `textes`, `choix` et `offre`, dans `site/js/`.
+Le scan et le site partagent `dates`, `textes`, `choix`, `offre` et `verdict`, dans `site/js/`.
 
 ## Limites
 
 - Un prix peut disparaître entre deux scans, surtout une erreur tarifaire.
 - Le lien direct suit un format que Google n'a pas documenté. S'il change, il faudra corriger `site/js/offre.js`.
 - GitHub lance parfois les scans avec du retard.
-- Le bagage en soute n'est pas toujours compris dans le prix.
+- La valise en soute n'est presque jamais comprise, et Google ne donne pas son prix sur ces vols. Les montants affichés ont été relevés en décembre 2026, dans `site/js/valise.js`.
 - Les détails concernent le vol aller. Le retour se choisit sur Google Flights : le lire demanderait deux fois plus de recherches.
 
 Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Carte : Natural Earth. Aéroports : OurAirports. Les deux sont dans le domaine public. Photos, redimensionnées : [Miami](https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg) par Radomianin (CC BY-SA 4.0) et [Los Angeles](https://commons.wikimedia.org/wiki/File:Hollywood_Sign.jpg) par Thomas Wolf, www.foto-tw.de (CC BY-SA 3.0). Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.

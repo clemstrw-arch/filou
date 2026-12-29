@@ -2,6 +2,7 @@
 import { chezToi, instants } from './heures.js';
 import { nomAeroport, nomVille } from './lieux.js';
 import { dateCourte, depuis, duree, echapper, escales, euros, periode } from './textes.js';
+import { valise } from './valise.js';
 
 // Google décrit les services en anglais. La première règle qui correspond gagne.
 const SERVICES = [
@@ -102,21 +103,28 @@ const attente = (pause, changeDeJour) =>
     pause.nuit || changeDeJour ? ', avec une nuit sur place' : ''
   }</div></li>`;
 
-function faits({ prix, habituel, vols, co2, vu }) {
+function faits(vol) {
+  const { prix, habituel, vols, co2, vu } = vol;
   const jambes = vols.map((v) => parseInt(v.jambes, 10)).filter(Boolean);
   const auPlusSerre = new Set(jambes).size > 1 ? ' au plus serré' : '';
+  const bagage = valise(vol);
   const liste = [
     ['Aller-retour', euros(prix)],
     ['Prix habituel', habituel && `${habituel[0]} à ${euros(habituel[1])}`],
+    ['Valise en soute', bagage.texte, bagage.lien],
+    ['Si tu annules', vol.nonRemboursable && 'Non remboursé'],
     ['Place pour les jambes', jambes.length && `${Math.min(...jambes)} cm${auPlusSerre}`],
     ["CO₂ de l'aller", co2?.kg && `${co2.kg} kg${comparerCo2(co2.ecart)}`],
     ['Prix vérifié', depuis(vu)],
   ];
   return `<dl class="faits">${liste
     .filter(([, valeur]) => valeur)
-    .map(([nom, valeur]) => `<div><dt>${nom}</dt><dd>${echapper(valeur)}</dd></div>`)
+    .map(([nom, valeur, lien]) => `<div><dt>${nom}</dt><dd>${echapper(valeur)}</dd>${lien ? voir(lien) : ''}</div>`)
     .join('')}</dl>`;
 }
+
+const voir = ({ nom, url }) =>
+  `<dd class="voir"><a href="${url}" target="_blank" rel="noopener noreferrer">${echapper(nom)}</a></dd>`;
 
 const comparerCo2 = (ecart) =>
   ecart ? `, ${Math.abs(ecart)} % de ${ecart < 0 ? 'moins' : 'plus'} que la moyenne` : '';

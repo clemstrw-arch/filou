@@ -65,3 +65,20 @@ test('garde les détails des vols et écarte ceux qui sont plus chers et plus lo
   assert.ok(o.co2.kg > 0 && o.vols[0].avion && o.vols[0].logo && o.arrivee.length === 16);
   assert.ok(o.vols.every((x) => x.services.every((e) => !/carbon|legroom/i.test(e))));
 });
+
+test('lit les conditions du billet et deux mois de prix', () => {
+  const lireAvec = (extensions) => {
+    const json = lire('vols.json');
+    for (const v of [...(json.best_flights ?? []), ...(json.other_flights ?? [])]) v.extensions = extensions;
+    const { valise, nonRemboursable } = lireVols(json, ['AUS']).options[0];
+    return [valise, nonRemboursable];
+  };
+  const payante = ['Checked baggage for a fee', 'Fare non-refundable, taxes may be refundable'];
+  assert.deepEqual(lireAvec(payante), ['payante', true]);
+  assert.deepEqual(lireAvec(['1 free checked bag']), ['comprise', false]);
+  assert.deepEqual(lireAvec(['Bag and fare conditions depend on the return flight']), [null, false], 'rien de deviné');
+  assert.deepEqual(lireAvec(undefined), [null, false]);
+  const { historique } = lireVols(lire('vols.json'), ['AUS']);
+  assert.ok(historique.length > 3);
+  assert.ok(historique.every((h) => /^\d{4}-\d\d-\d\d$/.test(h.jour) && h.prix > 0));
+});

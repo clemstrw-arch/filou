@@ -1,4 +1,5 @@
 // Acheter un vol ou l'envoyer à quelqu'un : nombre de voyageurs, lien vers l'offre, partage.
+import { avis } from './avis.js';
 import { datesDe } from './dates.js';
 import { destination, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
@@ -20,6 +21,7 @@ function lienVers(vol) {
 }
 
 export function creerAchat(vol) {
+  const { titre, raison } = avis(vol);
   const bloc = document.createElement('div');
   bloc.className = 'achat';
   bloc.innerHTML = `
@@ -29,6 +31,7 @@ export function creerAchat(vol) {
       <button type="button" data-pas="1" aria-label="Un voyageur de plus">+</button>
     </div>
     <p class="total"></p>
+    <p class="avis"><b>${titre}.</b> ${raison}</p>
     <div class="deux-boutons">
       <a class="bouton" target="_blank" rel="noopener noreferrer">Voir l'offre</a>
       <button type="button" class="bouton clair partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Envoyer</span></button>

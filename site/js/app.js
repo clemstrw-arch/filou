@@ -16,7 +16,7 @@ import { codeVol, lireAdresse } from './offre.js';
 import { $, $$, memoire, segment } from './page.js';
 import { heureSurPlace, montrerPhoto } from './photo.js';
 import { allerAuCran, brancherReglette, preparerReglette } from './reglette.js';
-import { depuis, echapper } from './textes.js';
+import { dateSimple, depuis, echapper } from './textes.js';
 import { majRebours, montrerSeuil, preparerRebours } from './veille.js';
 import { demarrerGlobe } from './voyage.js';
 
@@ -66,13 +66,18 @@ function ouvrirVolPartage() {
   );
 }
 
+function texteQuota({ reste, renouvellement } = {}) {
+  if (reste === undefined) return '';
+  return ` Il reste ${reste} recherches${renouvellement ? ` jusqu'au ${dateSimple(renouvellement)}` : ' ce mois-ci'}.`;
+}
+
 async function demarrer() {
   etat.donnees = await chargerPrix();
-  const { destinations, maj } = etat.donnees;
+  const { destinations, maj, quota } = etat.donnees;
   $('#villes').innerHTML = Object.entries(destinations)
     .map(([id, ville]) => `<button type="button" data-v="${echapper(id)}">${echapper(ville.nom)}</button>`)
     .join('');
-  $('#etat').textContent = `Dernier scan ${depuis(maj)}.`;
+  $('#etat').textContent = `Dernier scan ${depuis(maj)}.${texteQuota(quota)}`;
 
   const derniere = memoire.lire('ville');
   segment($('#villes'), derniere in destinations ? derniere : Object.keys(destinations)[0], choisirVille);

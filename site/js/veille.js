@@ -1,36 +1,36 @@
-// "Filou garde l'œil ouvert" : prix habituel, seuil d'alerte et prochain scan.
+// "Filou garde l'œil ouvert" : son avis, le seuil d'alerte et le prochain scan.
+import { avis, habituelDe } from './avis.js';
 import { ajouter } from './dates.js';
-import { datesIdeales, destination, etat, offres, volAffiche } from './etat.js';
+import { destination, etat, offres, volAffiche } from './etat.js';
 import { $ } from './page.js';
 import { depuis, echapper, euros } from './textes.js';
 
 const SCANS = ['05:23', '16:23']; // heures UTC, comme dans .github/workflows/filou.yml
 const MARGE = 90; // € autour des prix, pour que rien ne touche le bord de la jauge
 
-// Le prix affiché, comparé à ce que Google voit d'habitude.
-export function jauge() {
-  const { prix, habituel } = volAffiche();
-  const { paires } = destination();
-  const connu = habituel ?? paires[datesIdeales()]?.habituel ?? Object.values(paires).find((p) => p.habituel)?.habituel;
-  $('#jauge').hidden = !connu;
-  if (!connu) return;
+// "J'achète ou j'attends ?" pour le vol affiché en haut, comparé à ce que Google voit d'habitude.
+export function montrerVerdict() {
+  const vol = volAffiche();
+  const { titre, raison } = avis(vol);
+  const habituel = habituelDe(vol);
+  $('#verdict').innerHTML = `
+    <h3>J'achète ou j'attends ?</h3>
+    <p class="reponse"><strong>${titre}</strong> ${raison}</p>
+    ${habituel ? jauge(vol.prix, habituel) : ''}`;
+}
 
-  const [bas, haut] = connu;
+function jauge(prix, [bas, haut]) {
   const debut = Math.min(prix, bas) - MARGE;
   const fin = Math.max(prix, haut) + MARGE;
   const x = (p) => ((p - debut) / (fin - debut)) * 100;
-  let titre = 'Dans les prix habituels';
-  if (prix < bas) titre = `${euros(bas - prix)} sous le prix habituel`;
-  if (prix > haut) titre = `${euros(prix - haut)} au-dessus du prix habituel`;
-  $('#jauge').innerHTML = `<h3>${titre}</h3>
-    <div class="echelle">
+  return `<div class="echelle">
       <div class="zone" style="left:${x(bas)}%;width:${x(haut) - x(bas)}%"></div>
       <span class="haut" style="left:${x(prix)}%">${euros(prix)}</span>
       <i class="ici" style="left:${x(prix)}%"></i>
       <span class="bas" style="left:${x(bas)}%">${euros(bas)}</span>
       <span class="bas" style="left:${x(haut)}%">${euros(haut)}</span>
     </div>
-    <p class="note">En rose, ce que Google voit d'habitude sur ce trajet.</p>`;
+    <p class="note">Avis pour le vol choisi en haut. En rose, ce que Google voit d'habitude sur ce trajet.</p>`;
 }
 
 export function montrerSeuil() {

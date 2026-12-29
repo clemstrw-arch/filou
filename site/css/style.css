@@ -622,6 +622,12 @@ h1 svg {
 .faits dd {
   font: 700 22px/1.25 var(--titre);
 }
+.faits .voir {
+  font:
+    400 15px/1.6 Figtree,
+    system-ui,
+    sans-serif;
+}
 .note {
   color: var(--doux);
   font-size: 15px;
@@ -897,6 +903,9 @@ h1 svg {
 .total:empty {
   display: none;
 }
+.avis b {
+  font: 800 20px/1.2 var(--titre);
+}
 .total b {
   font: 800 24px/1.2 var(--titre);
 }
@@ -1066,6 +1075,14 @@ h1 svg {
 .vert-fond {
   background: var(--vert);
   color: #fff;
+}
+.reponse {
+  margin-top: 10px;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.reponse strong {
+  margin-bottom: 8px;
 }
 .echelle {
   position: relative;

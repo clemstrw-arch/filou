@@ -30,6 +30,7 @@ function format(options) {
 }
 export const dateLongue = format({ weekday: 'long', day: 'numeric', month: 'long' }); // samedi 17 juillet
 export const dateMoyenne = format({ weekday: 'short', day: 'numeric', month: 'short' }); // sam. 17 juil.
+export const dateSimple = format({ day: 'numeric', month: 'long' }); // 17 juillet
 export const dateCourte = format({ day: 'numeric', month: 'short' }); // 17 juil.
 const jourLong = format({ weekday: 'long', day: 'numeric' }); // samedi 17
 export const jourCourt = format({ weekday: 'short', day: 'numeric' }); // sam. 17
