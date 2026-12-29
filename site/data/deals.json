@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29T00:16:29.751Z",
+ "maj": "2026-12-29T01:35:19.719Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -1629,7 +1629,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-17+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:15:36.582Z"
+     "vu": "2026-12-29T01:35:19.719Z"
     },
     "2027-07-17_2027-07-28": {
      "prix": 708,
@@ -4830,6 +4830,357 @@
     "max": 12
    },
    "paires": {
+    "2027-07-15_2027-07-24": {
+     "prix": 815,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-15 13:15",
+       "arrivee": "2027-07-15 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-15 13:15",
+         "arrivee": "2027-07-15 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-15 15:25",
+         "arrivee": "2027-07-15 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-15 09:05",
+       "arrivee": "2027-07-15 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-15 09:05",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-24&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-15_2027-07-25": {
+     "prix": 808,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 808,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-15 13:15",
+       "arrivee": "2027-07-15 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-15 13:15",
+         "arrivee": "2027-07-15 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-15 15:25",
+         "arrivee": "2027-07-15 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-15 09:05",
+       "arrivee": "2027-07-15 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-15 09:05",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-15_2027-07-26": {
+     "prix": 808,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 808,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-15 13:15",
+       "arrivee": "2027-07-15 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-15 13:15",
+         "arrivee": "2027-07-15 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-15 15:25",
+         "arrivee": "2027-07-15 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-15 09:05",
+       "arrivee": "2027-07-15 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-15 09:05",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
     "2027-07-15_2027-07-27": {
      "prix": 808,
      "compagnie": "Aer Lingus",
@@ -4945,6 +5296,124 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-16_2027-07-25": {
+     "prix": 815,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1024,
+      "compagnie": "French bee",
+      "escales": 0,
+      "duree": 700,
+      "de": "ORY",
+      "vers": "LAX",
+      "heure": "14:50"
+     },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-16 13:15",
+       "arrivee": "2027-07-16 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-16 13:15",
+         "arrivee": "2027-07-16 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-16 15:25",
+         "arrivee": "2027-07-16 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1024,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-16 14:50",
+       "arrivee": "2027-07-16 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-16 14:50",
+         "arrivee": "2027-07-16 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-26": {
@@ -5418,13 +5887,13 @@
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-27": {
-     "prix": 815,
-     "compagnie": "Aer Lingus",
-     "escales": 1,
-     "duree": 860,
-     "de": "CDG",
+     "prix": 896,
+     "compagnie": "LOT",
+     "escales": 2,
+     "duree": 1950,
+     "de": "ORY",
      "vers": "LAX",
-     "heure": "13:15",
+     "heure": "20:35",
      "direct": {
       "prix": 1152,
       "compagnie": "Air France",
@@ -5436,48 +5905,64 @@
      },
      "options": [
       {
-       "prix": 815,
-       "compagnie": "Aer Lingus",
-       "escales": 1,
-       "duree": 860,
-       "de": "CDG",
+       "prix": 896,
+       "compagnie": "LOT",
+       "escales": 2,
+       "duree": 1950,
+       "de": "ORY",
        "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-17 13:15",
-       "arrivee": "2027-07-17 18:35",
+       "heure": "20:35",
+       "depart": "2027-07-17 20:35",
+       "arrivee": "2027-07-18 20:05",
        "co2": {
-        "kg": 626,
-        "ecart": -5
+        "kg": 687,
+        "ecart": 5
        },
        "vols": [
         {
-         "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-17 13:15",
-         "arrivee": "2027-07-17 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
+         "de": "ORY",
+         "vers": "KRK",
+         "depart": "2027-07-17 20:35",
+         "arrivee": "2027-07-17 22:50",
+         "duree": 135,
+         "compagnie": "LOT",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/LO.png",
+         "numero": "LO 2152",
+         "avion": "Boeing 737MAX 8 Passenger",
+         "jambes": "76 cm",
          "services": [
           "In-seat power & USB outlets",
-          "On-demand video"
+          "Stream media to your device"
          ],
          "retards": false
         },
         {
-         "de": "DUB",
+         "de": "KRK",
+         "vers": "WAW",
+         "depart": "2027-07-18 14:55",
+         "arrivee": "2027-07-18 15:45",
+         "duree": 50,
+         "compagnie": "LOT",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/LO.png",
+         "numero": "LO 3906",
+         "avion": "Embraer 195 E2",
+         "jambes": "74 cm",
+         "services": [
+          "In-seat power outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "WAW",
          "vers": "LAX",
-         "depart": "2027-07-17 15:25",
-         "arrivee": "2027-07-17 18:35",
-         "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
-         "jambes": "79 cm",
+         "depart": "2027-07-18 16:45",
+         "arrivee": "2027-07-18 20:05",
+         "duree": 740,
+         "compagnie": "LOT",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/LO.png",
+         "numero": "LO 23",
+         "avion": "Boeing 787",
+         "jambes": "81 cm",
          "services": [
           "In-seat power & USB outlets",
           "On-demand video"
@@ -5487,9 +5972,15 @@
        ],
        "correspondances": [
         {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
+         "id": "KRK",
+         "nom": "Aéroport international Jean-Paul II de Cracovie-Balice",
+         "duree": 965,
+         "nuit": false
+        },
+        {
+         "id": "WAW",
+         "nom": "Aéroport de Varsovie-Chopin",
+         "duree": 60,
          "nuit": false
         }
        ]
@@ -5528,77 +6019,6 @@
         }
        ],
        "correspondances": []
-      },
-      {
-       "prix": 1483,
-       "compagnie": "Air France",
-       "escales": 0,
-       "duree": 685,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "19:30",
-       "depart": "2027-07-17 19:30",
-       "arrivee": "2027-07-17 21:55",
-       "co2": {
-        "kg": 574,
-        "ecart": -13
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-17 19:30",
-         "arrivee": "2027-07-17 21:55",
-         "duree": 685,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 26",
-         "avion": "Airbus A350",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      },
-      {
-       "prix": 1673,
-       "compagnie": "Air Tahiti Nui",
-       "escales": 0,
-       "duree": 675,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "12:05",
-       "depart": "2027-07-17 12:05",
-       "arrivee": "2027-07-17 14:20",
-       "co2": {
-        "kg": 492,
-        "ecart": -25
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-17 12:05",
-         "arrivee": "2027-07-17 14:20",
-         "duree": 675,
-         "compagnie": "Air Tahiti Nui",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TN.png",
-         "numero": "TN 7",
-         "avion": "Boeing 787",
-         "jambes": "79 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
       }
      ],
      "habituel": [
@@ -5606,7 +6026,7 @@
       970
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-17+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:15:36.582Z"
+     "vu": "2026-12-29T01:35:19.719Z"
     },
     "2027-07-17_2027-07-28": {
      "prix": 822,
@@ -6148,241 +6568,6 @@
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:16:29.751Z"
     },
-    "2027-07-15_2027-07-26": {
-     "prix": 808,
-     "compagnie": "Aer Lingus",
-     "escales": 1,
-     "duree": 860,
-     "de": "CDG",
-     "vers": "LAX",
-     "heure": "13:15",
-     "direct": {
-      "prix": 1152,
-      "compagnie": "Air France",
-      "escales": 0,
-      "duree": 695,
-      "de": "CDG",
-      "vers": "LAX",
-      "heure": "09:05"
-     },
-     "options": [
-      {
-       "prix": 808,
-       "compagnie": "Aer Lingus",
-       "escales": 1,
-       "duree": 860,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-15 13:15",
-       "arrivee": "2027-07-15 18:35",
-       "co2": {
-        "kg": 626,
-        "ecart": -5
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-15 13:15",
-         "arrivee": "2027-07-15 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        },
-        {
-         "de": "DUB",
-         "vers": "LAX",
-         "depart": "2027-07-15 15:25",
-         "arrivee": "2027-07-15 18:35",
-         "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1152,
-       "compagnie": "Air France",
-       "escales": 0,
-       "duree": 695,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "09:05",
-       "depart": "2027-07-15 09:05",
-       "arrivee": "2027-07-15 11:40",
-       "co2": {
-        "kg": 675,
-        "ecart": 3
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-15 09:05",
-         "arrivee": "2027-07-15 11:40",
-         "duree": 695,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 20",
-         "avion": "Boeing 777",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": null,
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
-    },
-    "2027-07-16_2027-07-25": {
-     "prix": 815,
-     "compagnie": "Aer Lingus",
-     "escales": 1,
-     "duree": 860,
-     "de": "CDG",
-     "vers": "LAX",
-     "heure": "13:15",
-     "direct": {
-      "prix": 1024,
-      "compagnie": "French bee",
-      "escales": 0,
-      "duree": 700,
-      "de": "ORY",
-      "vers": "LAX",
-      "heure": "14:50"
-     },
-     "options": [
-      {
-       "prix": 815,
-       "compagnie": "Aer Lingus",
-       "escales": 1,
-       "duree": 860,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-16 13:15",
-       "arrivee": "2027-07-16 18:35",
-       "co2": {
-        "kg": 626,
-        "ecart": -5
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-16 13:15",
-         "arrivee": "2027-07-16 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        },
-        {
-         "de": "DUB",
-         "vers": "LAX",
-         "depart": "2027-07-16 15:25",
-         "arrivee": "2027-07-16 18:35",
-         "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1024,
-       "compagnie": "French bee",
-       "escales": 0,
-       "duree": 700,
-       "de": "ORY",
-       "vers": "LAX",
-       "heure": "14:50",
-       "depart": "2027-07-16 14:50",
-       "arrivee": "2027-07-16 17:30",
-       "co2": {
-        "kg": 695,
-        "ecart": 6
-       },
-       "vols": [
-        {
-         "de": "ORY",
-         "vers": "LAX",
-         "depart": "2027-07-16 14:50",
-         "arrivee": "2027-07-16 17:30",
-         "duree": 700,
-         "compagnie": "French bee",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
-         "numero": "BF 730",
-         "avion": "Airbus A350",
-         "jambes": "81 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": null,
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
-    },
     "2027-07-18_2027-07-29": {
      "prix": 822,
      "compagnie": "Aer Lingus",
@@ -6498,241 +6683,6 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
-    },
-    "2027-07-19_2027-07-28": {
-     "prix": 853,
-     "compagnie": "Aer Lingus",
-     "escales": 1,
-     "duree": 860,
-     "de": "CDG",
-     "vers": "LAX",
-     "heure": "13:15",
-     "direct": {
-      "prix": 1014,
-      "compagnie": "French bee",
-      "escales": 0,
-      "duree": 700,
-      "de": "ORY",
-      "vers": "LAX",
-      "heure": "14:50"
-     },
-     "options": [
-      {
-       "prix": 853,
-       "compagnie": "Aer Lingus",
-       "escales": 1,
-       "duree": 860,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-19 13:15",
-       "arrivee": "2027-07-19 18:35",
-       "co2": {
-        "kg": 626,
-        "ecart": -5
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-19 13:15",
-         "arrivee": "2027-07-19 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        },
-        {
-         "de": "DUB",
-         "vers": "LAX",
-         "depart": "2027-07-19 15:25",
-         "arrivee": "2027-07-19 18:35",
-         "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1014,
-       "compagnie": "French bee",
-       "escales": 0,
-       "duree": 700,
-       "de": "ORY",
-       "vers": "LAX",
-       "heure": "14:50",
-       "depart": "2027-07-19 14:50",
-       "arrivee": "2027-07-19 17:30",
-       "co2": {
-        "kg": 695,
-        "ecart": 6
-       },
-       "vols": [
-        {
-         "de": "ORY",
-         "vers": "LAX",
-         "depart": "2027-07-19 14:50",
-         "arrivee": "2027-07-19 17:30",
-         "duree": 700,
-         "compagnie": "French bee",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
-         "numero": "BF 730",
-         "avion": "Airbus A350",
-         "jambes": "81 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": null,
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
-    },
-    "2027-07-15_2027-07-25": {
-     "prix": 808,
-     "compagnie": "Aer Lingus",
-     "escales": 1,
-     "duree": 860,
-     "de": "CDG",
-     "vers": "LAX",
-     "heure": "13:15",
-     "direct": {
-      "prix": 1152,
-      "compagnie": "Air France",
-      "escales": 0,
-      "duree": 695,
-      "de": "CDG",
-      "vers": "LAX",
-      "heure": "09:05"
-     },
-     "options": [
-      {
-       "prix": 808,
-       "compagnie": "Aer Lingus",
-       "escales": 1,
-       "duree": 860,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-15 13:15",
-       "arrivee": "2027-07-15 18:35",
-       "co2": {
-        "kg": 626,
-        "ecart": -5
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-15 13:15",
-         "arrivee": "2027-07-15 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        },
-        {
-         "de": "DUB",
-         "vers": "LAX",
-         "depart": "2027-07-15 15:25",
-         "arrivee": "2027-07-15 18:35",
-         "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1152,
-       "compagnie": "Air France",
-       "escales": 0,
-       "duree": 695,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "09:05",
-       "depart": "2027-07-15 09:05",
-       "arrivee": "2027-07-15 11:40",
-       "co2": {
-        "kg": 675,
-        "ecart": 3
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-15 09:05",
-         "arrivee": "2027-07-15 11:40",
-         "duree": 695,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 20",
-         "avion": "Boeing 777",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": null,
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-18_2027-07-30": {
@@ -6853,6 +6803,124 @@
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:16:29.751Z"
     },
+    "2027-07-19_2027-07-28": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1014,
+      "compagnie": "French bee",
+      "escales": 0,
+      "duree": 700,
+      "de": "ORY",
+      "vers": "LAX",
+      "heure": "14:50"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-19 13:15",
+       "arrivee": "2027-07-19 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-19 13:15",
+         "arrivee": "2027-07-19 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-19 15:25",
+         "arrivee": "2027-07-19 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1014,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-19 14:50",
+       "arrivee": "2027-07-19 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-19 14:50",
+         "arrivee": "2027-07-19 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
     "2027-07-19_2027-07-29": {
      "prix": 853,
      "compagnie": "Aer Lingus",
@@ -6968,123 +7036,6 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
-    },
-    "2027-07-15_2027-07-24": {
-     "prix": 815,
-     "compagnie": "Aer Lingus",
-     "escales": 1,
-     "duree": 860,
-     "de": "CDG",
-     "vers": "LAX",
-     "heure": "13:15",
-     "direct": {
-      "prix": 1152,
-      "compagnie": "Air France",
-      "escales": 0,
-      "duree": 695,
-      "de": "CDG",
-      "vers": "LAX",
-      "heure": "09:05"
-     },
-     "options": [
-      {
-       "prix": 815,
-       "compagnie": "Aer Lingus",
-       "escales": 1,
-       "duree": 860,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-15 13:15",
-       "arrivee": "2027-07-15 18:35",
-       "co2": {
-        "kg": 626,
-        "ecart": -5
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-15 13:15",
-         "arrivee": "2027-07-15 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        },
-        {
-         "de": "DUB",
-         "vers": "LAX",
-         "depart": "2027-07-15 15:25",
-         "arrivee": "2027-07-15 18:35",
-         "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1152,
-       "compagnie": "Air France",
-       "escales": 0,
-       "duree": 695,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "09:05",
-       "depart": "2027-07-15 09:05",
-       "arrivee": "2027-07-15 11:40",
-       "co2": {
-        "kg": 675,
-        "ecart": 3
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-15 09:05",
-         "arrivee": "2027-07-15 11:40",
-         "duree": 695,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 20",
-         "avion": "Boeing 777",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": null,
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-24&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-19_2027-07-30": {
@@ -7205,123 +7156,6 @@
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:16:29.751Z"
     },
-    "2027-07-20_2027-07-29": {
-     "prix": 853,
-     "compagnie": "Aer Lingus",
-     "escales": 1,
-     "duree": 860,
-     "de": "CDG",
-     "vers": "LAX",
-     "heure": "13:15",
-     "direct": {
-      "prix": 1152,
-      "compagnie": "Air France",
-      "escales": 0,
-      "duree": 700,
-      "de": "CDG",
-      "vers": "LAX",
-      "heure": "14:35"
-     },
-     "options": [
-      {
-       "prix": 853,
-       "compagnie": "Aer Lingus",
-       "escales": 1,
-       "duree": 860,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-20 13:15",
-       "arrivee": "2027-07-20 18:35",
-       "co2": {
-        "kg": 626,
-        "ecart": -5
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-20 13:15",
-         "arrivee": "2027-07-20 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        },
-        {
-         "de": "DUB",
-         "vers": "LAX",
-         "depart": "2027-07-20 15:25",
-         "arrivee": "2027-07-20 18:35",
-         "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1152,
-       "compagnie": "Air France",
-       "escales": 0,
-       "duree": 700,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "14:35",
-       "depart": "2027-07-20 14:35",
-       "arrivee": "2027-07-20 17:15",
-       "co2": {
-        "kg": 675,
-        "ecart": 3
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-20 14:35",
-         "arrivee": "2027-07-20 17:15",
-         "duree": 700,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 24",
-         "avion": "Boeing 777",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": null,
-     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-20+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
-    },
     "2027-07-19_2027-07-31": {
      "prix": 853,
      "compagnie": "Aer Lingus",
@@ -7437,6 +7271,123 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-20_2027-07-29": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 700,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "14:35"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-20 13:15",
+       "arrivee": "2027-07-20 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-20 13:15",
+         "arrivee": "2027-07-20 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-20 15:25",
+         "arrivee": "2027-07-20 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 700,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "14:35",
+       "depart": "2027-07-20 14:35",
+       "arrivee": "2027-07-20 17:15",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-20 14:35",
+         "arrivee": "2027-07-20 17:15",
+         "duree": 700,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 24",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-20+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-20_2027-07-30": {
