@@ -2,6 +2,7 @@
 import { aeroports, pays, terre } from './monde.js';
 import { creerGlobe } from './globe.js';
 import { chezToi, instants, lire } from './heures.js';
+import { adresseVol, codeVol, lienOffre, lireAdresse } from './offre.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -35,6 +36,8 @@ let choix = []; // les vols de la réglette, du moins cher au plus rapide
 let actif = 0;
 let jourChoisi = null;
 let globe = null;
+let voyageurs = 1;
+try { voyageurs = Math.min(9, Math.max(1, Number(localStorage.getItem('voyageurs')) || 1)); } catch { /* navigation privée */ }
 
 const dest = () => donnees.destinations[ville];
 const sejour = (v) => v.nuits ?? donnees.reglages.nuits;
@@ -95,7 +98,7 @@ function montrerVol() {
   if (!o) {
     $('#prix').textContent = '';
     $('#phrase').textContent = 'Pas encore de prix. Ils arrivent au prochain scan.';
-    $('#reserver').hidden = true; $('#trajet').hidden = true;
+    $('#reserver').hidden = $('#envoyer').hidden = $('#trajet').hidden = true;
     return;
   }
   $('#trajet').hidden = false;
@@ -105,9 +108,8 @@ function montrerVol() {
   $('#phrase').innerHTML = `<span class="lu">${euros(o.prix)} aller-retour. </span><span class="une"><b>${ech(comment)}</b>, ${ech(o.compagnie.replace(/ (Airlines|Air Lines|Airways)\b/g, ''))}</span><span class="lu"> ${duree(o.duree)}. </span>${ech(periode(o.cle))}`;
   $('#curseur').setAttribute('aria-valuetext', `${euros(o.prix)}, ${duree(o.duree)}, ${escales(o.escales)}`);
   $$('#durees span').forEach((x, i) => x.classList.toggle('ici', i === actif));
-  $('#reserver').hidden = !o.lien;
-  if (o.lien) $('#reserver').href = o.lien;
   $('#vol').innerHTML = fiche(o);
+  achat($('#vol'), o);
   images($('#vol'));
   jauge();
   tracerGlobe(o);
@@ -182,9 +184,92 @@ function fiche(o) {
     ${vols.length ? `<div class="barres" aria-hidden="true"${vols.length < 2 ? ' hidden' : ''}>${vols.map((x, i) => `<div class="air" style="flex:${part(x.duree)}">${part(x.duree) > 0.18 ? duree(x.duree) : ''}</div>${pauses[i] ? `<div class="sol" style="flex:${part(pauses[i].duree)}">${part(pauses[i].duree) > 0.3 ? `${duree(pauses[i].duree)}<br>à ${ech(nomVille(pauses[i].id))}` : ''}</div>` : ''}`).join('')}</div>
     <ol class="heures">${etapes}</ol>` : `<p class="note" style="margin:0 0 22px">Décollage à ${ech(o.heure ?? '?')} de ${ech(LIEUX[o.de] ?? o.de)}. Les horaires complets arrivent au prochain scan de cette date.</p>`}
     <dl class="faits">${faits.map(([a, b]) => `<div><dt>${a}</dt><dd>${ech(b)}</dd></div>`).join('')}</dl>
-    <p class="note" style="grid-column:1/-1">${ailleurs ? `Les heures en gras sont celles sur place. «\u00a0Chez toi\u00a0» suit le fuseau de ton appareil (${ech(FUSEAU)}). ` : 'Heures locales. '}Le vol retour se choisit ensuite sur Google Flights, au même prix ou plus cher.${o.vers === 'FLL' ? ' Fort Lauderdale est au nord de Miami, compte le trajet en plus.' : ''}</p>`;
+    <p class="note" style="grid-column:1/-1">${ailleurs ? `Les heures en gras sont celles sur place. «\u00a0Chez toi\u00a0» suit le fuseau de ton appareil (${ech(FUSEAU)}). ` : 'Heures locales. '}Le lien ouvre Google Flights avec ce vol aller déjà choisi : il reste à prendre le retour, au même prix ou plus cher.${o.vers === 'FLL' ? ' Fort Lauderdale est au nord de Miami, compte le trajet en plus.' : ''}</p>`;
 }
 const images = (boite) => { for (const im of boite.querySelectorAll('img')) im.addEventListener('error', () => im.remove()); };
+
+// ---------- Acheter ou envoyer un vol ----------
+const ouvrirIcone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M6 11H5v10h14V11h-1"/></svg>';
+function lienDe(o) {
+  const tous = Object.keys(dest().paires).flatMap(offres);
+  const [depart, retour] = o.cle.split('_');
+  const uniques = (champ) => [...new Set(tous.map((x) => x[champ]).filter(Boolean))].sort();
+  return lienOffre({ vols: o.vols, depart, retour, departs: uniques('de'), arrivees: uniques('vers'), voyageurs }, o.lien);
+}
+const achats = new WeakMap(); // le vol affiché par chaque bloc
+function achat(boite, o) {
+  const b = document.createElement('div');
+  b.className = 'achat';
+  b.innerHTML = `<div class="qui" role="group" aria-label="Nombre de voyageurs"><button type="button" data-pas="-1" aria-label="Un voyageur de moins">–</button><p aria-live="polite"></p><button type="button" data-pas="1" aria-label="Un voyageur de plus">+</button></div>
+    <p class="total"></p>
+    <div class="deux-boutons"><a class="bouton" target="_blank" rel="noopener noreferrer">Voir l'offre</a><button type="button" class="bouton clair partage">${ouvrirIcone}<span>Envoyer</span></button></div>`;
+  if (boite.matches('.dans')) boite.prepend(b); else boite.append(b);
+  achats.set(b, o);
+  majAchats();
+}
+function majAchats() {
+  for (const b of $$('.achat')) {
+    const o = achats.get(b); const lien = lienDe(o);
+    b.querySelector('.qui p').textContent = `${voyageurs} voyageur${voyageurs > 1 ? 's' : ''}`;
+    b.querySelector('[data-pas="-1"]').disabled = voyageurs === 1;
+    b.querySelector('[data-pas="1"]').disabled = voyageurs === 9;
+    b.querySelector('.total').innerHTML = voyageurs > 1 ? `<b>${euros(o.prix * voyageurs)}</b> s'il reste ${voyageurs} places à ce prix. Le lien le vérifie.` : '';
+    b.querySelector('a').hidden = !lien;
+    if (lien) b.querySelector('a').href = lien;
+  }
+  const o = choix[actif]; const lien = o && lienDe(o);
+  $('#reserver').hidden = !lien; $('#envoyer').hidden = !o;
+  if (lien) $('#reserver').href = lien;
+}
+async function partager(o, bouton) {
+  const ou = (o.correspondances ?? []).map((l) => nomVille(l.id)).join(' et ');
+  const lien = lienDe(o);
+  const url = new URL(adresseVol(ville, o.cle, o.vols), location.href.split('#')[0]).href;
+  const texte = `Paris → ${dest().nom} à ${euros(o.prix)} aller-retour. ${periode(o.cle)}. ${o.compagnie}, ${escales(o.escales).toLowerCase()}${ou ? ` à ${ou}` : ''}, ${duree(o.duree)}.${lien ? `\n\nL'offre : ${lien}` : ''}\n\nTous les détails :`;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Filou', text: texte, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const mot = bouton.querySelector('span');
+  try { await navigator.clipboard.writeText(`${texte} ${url}`); mot.textContent = 'Copié !'; } catch { mot.textContent = 'Copie impossible'; }
+  setTimeout(() => { mot.textContent = 'Envoyer'; }, 2200);
+}
+function boutonsAchat() {
+  document.addEventListener('click', (e) => {
+    const pas = e.target.closest('.achat [data-pas]'); const b = e.target.closest('.partage');
+    if (pas) {
+      voyageurs = Math.min(9, Math.max(1, voyageurs + Number(pas.dataset.pas)));
+      try { localStorage.setItem('voyageurs', voyageurs); } catch { /* navigation privée */ }
+      majAchats();
+    } else if (b) partager(b.id === 'envoyer' ? choix[actif] : achats.get(b.closest('.achat')), b);
+  });
+}
+
+// Quelqu'un a reçu le lien d'un vol : on ouvre directement ce vol, ou les autres de la même date s'il a disparu.
+function ouvrirPartage() {
+  const v = lireAdresse(location.hash);
+  if (!v || !donnees.destinations[v.ville]) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  $('#direct').checked = false;
+  if (v.ville !== ville) $(`#villes [data-v="${v.ville}"]`).click();
+  const liste = offres(v.cle);
+  if (!liste.length) { $('#dates').scrollIntoView(); return; }
+  jourChoisi = v.cle;
+  const trouve = liste.some((o) => codeVol(o.vols) === v.code);
+  const cran = choix.findIndex((o) => o.cle === v.cle && codeVol(o.vols) === v.code);
+  if (cran >= 0) { actif = cran; $('#curseur').value = place(actif); montrerVol(); }
+  calendrier();
+  const boite = ouvrirJour(v.code);
+  if (!trouve) boite.insertAdjacentHTML('afterbegin', '<p class="parti">Le vol qu\'on t\'a envoyé n\'est plus dans la liste. Voici les autres pour ces dates.</p>');
+}
+// Sur téléphone, les vols d'une date montent dans une feuille ; sur ordinateur, ils sont dans le panneau.
+function ouvrirJour(code) {
+  montrerJour($('#panneau'), code);
+  if (matchMedia('(min-width:900px)').matches) { if (code !== undefined) $('#dates').scrollIntoView(); return $('#panneau'); }
+  montrerJour($('#contenu'), code);
+  if (!$('#fiche').open) $('#fiche').showModal();
+  $('#fiche').scrollTop = 0;
+  return $('#contenu');
+}
 
 // ---------- Le calendrier ----------
 function calendrier() {
@@ -219,10 +304,11 @@ function calendrier() {
 }
 
 // Les vols d'une date : dans le panneau sur ordinateur, dans une feuille qui monte sur téléphone.
-function montrerJour(boite) {
+function montrerJour(boite, code) {
   const liste = jourChoisi ? offres(jourChoisi) : [];
   if (!liste.length) { boite.innerHTML = '<p class="vide">Touche un prix du calendrier pour voir ses vols.</p>'; return; }
   let i = Math.max(0, liste.indexOf(liste.find((o) => o.prix === prixDuJour(jourChoisi)?.prix && o.duree === prixDuJour(jourChoisi)?.duree)));
+  if (code) i = Math.max(0, liste.findIndex((o) => codeVol(o.vols) === code));
   const nom = `offre-${boite.id}`;
   boite.innerHTML = `<p class="prix"></p><p class="jour">${ech(periode(jourChoisi))}</p>
     <fieldset class="offres"><legend class="lu">Vols disponibles</legend>${liste.map((o, n) => `<label><input type="radio" name="${nom}" value="${n}"${n === i ? ' checked' : ''}><span>${ech(o.compagnie)}</span><small>${escales(o.escales)}, ${duree(o.duree)}</small><strong>${euros(o.prix)}</strong></label>`).join('')}</fieldset>
@@ -230,7 +316,8 @@ function montrerJour(boite) {
   const dans = () => {
     const o = liste[i];
     boite.querySelector('.prix').textContent = euros(o.prix);
-    boite.querySelector('.dans').innerHTML = fiche(o) + (o.lien ? `<a class="bouton" href="${ech(o.lien)}" target="_blank" rel="noopener noreferrer">Voir sur Google Flights</a>` : '');
+    boite.querySelector('.dans').innerHTML = fiche(o);
+    achat(boite.querySelector('.dans'), o);
     images(boite);
   };
   boite.querySelector('.offres').addEventListener('change', (e) => { i = Number(e.target.value); dans(); });
@@ -444,7 +531,8 @@ try {
   rebours(); setInterval(() => { rebours(); heureLaBas(); }, 1000);
   segment($('#villes'), memoire in donnees.destinations ? memoire : villes[0][0], choisirVille);
   segment($('#tri'), 'remise', cartes);
-  etapes(); feuille();
+  etapes(); feuille(); boutonsAchat();
+  ouvrirPartage(); addEventListener('hashchange', ouvrirPartage);
   $('#etat').textContent = `Dernier scan ${depuis(donnees.maj)}.`;
   new ResizeObserver(courbe).observe($('#histoire').parentElement);
 
@@ -474,8 +562,7 @@ try {
     if (!b) return;
     jourChoisi = b.dataset.cle;
     for (const x of $$('#calendrier button')) x.setAttribute('aria-pressed', x === b);
-    montrerJour($('#panneau'));
-    if (!matchMedia('(min-width:900px)').matches) { montrerJour($('#contenu')); $('#fiche').showModal(); $('#fiche').scrollTop = 0; }
+    ouvrirJour();
   });
 
   // Le globe vient en dernier : s'il ne marche pas, tout le reste est déjà là.

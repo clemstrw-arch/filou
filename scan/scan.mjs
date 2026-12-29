@@ -4,11 +4,15 @@ import { aujourdhui } from './dates.mjs';
 import { budget, choisirPaire, fenetresDeals, paires } from './plan.mjs';
 import * as serpapi from './serpapi.mjs';
 import { choisirAlertes, envoyer } from './alertes.mjs';
+import { adresseVol, lienOffre } from '../site/js/offre.js';
 
 const FRAICHEUR_AILLEURS = 5; // jours
 
 // Les prix relevés avant l'ajout des détails de vol (escale, avion...) repassent en premier.
 const aRevoir = (l, vu) => Object.fromEntries(Object.entries(l).map(([k, x]) => [k, x.prix != null && !x.options && x.vu !== vu ? { ...x, vu: undefined } : x]));
+
+// L'adresse du site GitHub Pages, déduite du nom du dépôt.
+const page = ({ GITHUB_REPOSITORY: r }) => { const [qui, nom] = (r ?? '').split('/'); return nom ? `https://${qui.toLowerCase()}.github.io/${nom}/` : null; };
 
 export async function scanner({ config, donnees, etat, env, now = new Date(), api = serpapi, envoi = envoyer, log = console.log }) {
   const jour = aujourdhui(now);
@@ -78,7 +82,11 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
       const prix = r[v.id];
       // Google ne donne le prix habituel que pour une ville seule : on garde le dernier connu.
       v.paires[p.cle] = prix.prix == null ? { prix: null, vu } : { ...prix, habituel: prix.habituel ?? avant?.habituel ?? null, vu };
-      if (prix.prix != null) vusSuivies.push({ ...v.paires[p.cle], ...p, id: `${v.id}_${p.cle}`, ville: v.nom, seuil: v.seuil });
+      if (prix.prix != null) {
+        const { vols } = prix.options?.[0] ?? {};
+        const lien = lienOffre({ vols, depart: p.depart, retour: p.retour, departs: config.departs, arrivees: v.arrivees, voyageurs: config.adultes }, prix.lien);
+        vusSuivies.push({ ...v.paires[p.cle], ...p, id: `${v.id}_${p.cle}`, ville: v.nom, seuil: v.seuil, lien, page: page(env) && page(env) + adresseVol(v.id, p.cle, vols) });
+      }
       log(`${v.nom}, ${p.depart} → ${p.retour} : ${prix.prix == null ? 'aucun vol' : prix.prix + ' €'}${avant?.prix ? ` (avant : ${avant.prix} €)` : ''}`);
     }
   }

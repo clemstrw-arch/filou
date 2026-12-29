@@ -8,6 +8,7 @@ import { scanner } from '../scan/scan.mjs';
 import { ajouter, ecart } from '../scan/dates.mjs';
 import { chezToi, instant, instants } from '../site/js/heures.js';
 import { contour, decouper } from '../site/js/globe.js';
+import { adresseVol, lienOffre, lireAdresse } from '../site/js/offre.js';
 import { terre } from '../site/js/monde.js';
 
 const lire = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
@@ -250,4 +251,39 @@ test("le dos du globe : les continents s'arrêtent à l'horizon, quel que soit l
     }
     assert.ok(aire < 0.95 * Math.PI, `terre partout vue depuis ${lat}, ${lon}`);
   }
+});
+
+test("le lien d'une offre est identique, caractère par caractère, à une vraie adresse Google Flights", () => {
+  // Adresse relevée sur Google Flights : New York → Londres, trois vols à l'aller déjà choisis, retour encore libre.
+  const vrai = 'CBwQAhqCARIKMjAyNy0wMS0xNiIfCgNKRksSCjIwMjctMDEtMTYaA1BETCoCUzQyAzI0NiIfCgNQREwSCjIwMjctMDEtMTcaA0xJUyoCUzQyAzEyMCIgCgNMSVMSCjIwMjctMDEtMTcaA0xIUioCVFAyBDEzNThqBwgBEgNKRktyBwgBEgNMSFIaHhIKMjAyNy0wMS0yM2oHCAESA0xIUnIHCAESA0pGS0ABSAFwAYIBCwj___________8BmAEB';
+  const offre = {
+    vols: [
+      { de: 'JFK', vers: 'PDL', depart: '2027-01-16 21:00', numero: 'S4 246' },
+      { de: 'PDL', vers: 'LIS', depart: '2027-01-17 08:00', numero: 'S4 120' },
+      { de: 'LIS', vers: 'LHR', depart: '2027-01-17 14:00', numero: 'TP 1358' },
+    ],
+    depart: '2027-01-16', retour: '2027-01-23', departs: ['JFK'], arrivees: ['LHR'],
+  };
+  const tfs = (o) => new URL(lienOffre(o)).searchParams.get('tfs');
+  assert.equal(tfs(offre), vrai);
+  assert.equal(Buffer.from(tfs({ ...offre, voyageurs: 3 }), 'base64url').length, Buffer.from(vrai, 'base64url').length + 4, 'deux voyageurs de plus');
+  assert.equal(lienOffre({ ...offre, vols: [] }, 'secours'), 'secours');
+  assert.equal(lienOffre({ ...offre, vols: [{ ...offre.vols[0], numero: '?' }] }, 'secours'), 'secours', 'numéro illisible : on garde la recherche simple');
+});
+
+test("l'adresse d'un vol partagé se relit, et rien d'autre ne passe", () => {
+  const vols = [{ numero: 'JU 243' }, { numero: 'JU 502' }];
+  const a = adresseVol('los-angeles', '2027-07-17_2027-07-29', vols);
+  assert.equal(a, '#vol=los-angeles.2027-07-17_2027-07-29.JU243-JU502');
+  assert.deepEqual(lireAdresse(a), { ville: 'los-angeles', cle: '2027-07-17_2027-07-29', code: 'JU243-JU502' });
+  for (const x of ['', '#dates', '#vol=miami', '#vol=miami.2027-07-17_2027-07-29.<img>', '#vol="].2027-07-17_2027-07-29.JU1']) assert.equal(lireAdresse(x), null);
+});
+
+test("Discord : les liens de l'offre et de Filou, sans jamais dépasser 6 000 caractères", () => {
+  const lien = `https://www.google.com/${'x'.repeat(420)}`;
+  const v = { ...vol(500), ville: 'Miami', depart: '2027-07-17', retour: '2027-07-27', lien, page: 'https://exemple.github.io/filou/#vol=miami.2027-07-17_2027-07-27.JU243' };
+  const d = messageDiscord({ suivies: Array(6).fill(v), ailleurs: Array(4).fill({ ...deal, lien }) });
+  assert.ok(d.embeds[0].description.endsWith(`[Voir l'offre](${lien}) · [Voir sur Filou](${v.page})`));
+  assert.ok(d.embeds.every((e) => e.url === lien), 'le titre mène toujours à une offre');
+  assert.ok(d.embeds.reduce((n, e) => n + e.title.length + e.description.length, 0) < 6000);
 });

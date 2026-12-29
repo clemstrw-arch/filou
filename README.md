@@ -14,6 +14,8 @@
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **Courbe du meilleur prix**, jour après jour.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
+- **Lien direct vers l'offre** : Google Flights s'ouvre avec le vol aller déjà choisi, pour 1 à 9 voyageurs.
+- **Envoi d'un vol à quelqu'un** : le lien rouvre ce vol précis sur Filou.
 - **Alertes Discord** quand un prix passe sous le seuil choisi.
 
 Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le site. Les prix viennent de Google Flights, lus avec [SerpApi](https://serpapi.com).
@@ -40,7 +42,7 @@ Tout se change dans [`config.json`](config.json) :
 | `fenetre`, `nuits` | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations` |
 | `ideal` | Dates vérifiées en priorité |
 | `remiseMin` | Remise minimale, en %, pour les autres villes |
-| `adultes` | Nombre de voyageurs |
+| `adultes` | Nombre de voyageurs pour les prix et les alertes. Le compteur du site ne change que le lien vers l'offre |
 
 ## Installer sa propre version
 
@@ -70,6 +72,7 @@ python3 -m http.server -d site
 ## Limites
 
 - Un prix peut disparaître entre deux scans, surtout une erreur tarifaire.
+- Le lien direct suit un format que Google n'a pas documenté. S'il change, il faudra corriger `site/js/offre.js`.
 - GitHub lance parfois les scans avec du retard.
 - Le bagage en soute n'est pas toujours compris dans le prix.
 - Les détails concernent le vol aller. Le retour se choisit sur Google Flights : le lire demanderait deux fois plus de recherches.

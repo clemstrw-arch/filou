@@ -37,10 +37,18 @@ export function titre({ suivies, ailleurs }) {
 }
 
 export function messageDiscord(choix) {
+  // Discord refuse un message de plus de 6 000 caractères : le titre mène toujours à l'offre, les liens écrits s'ajoutent s'il y a la place.
+  let reste = 5200;
+  const liens = (v) => {
+    const l = [v.lien && `[Voir l'offre](${v.lien})`, v.page && `[Voir sur Filou](${v.page})`].filter(Boolean).join(' · ');
+    if (!l || l.length + 400 > reste) return '';
+    reste -= l.length;
+    return `\n${l}`;
+  };
   const carte = (v, couleur) => ({
     title: `${v.ville} · ${v.prix} € aller-retour${v.remise ? ` (−${v.remise} %)` : ''}`.slice(0, 250),
     url: v.lien ?? undefined,
-    description: `${dates(v)}\n${detail(v)}`.slice(0, 1000),
+    description: `${dates(v)}\n${detail(v)}`.slice(0, 300) + liens(v),
     color: couleur,
   });
   return {
