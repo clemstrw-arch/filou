@@ -1,6 +1,6 @@
 // Google donne chaque heure dans le fuseau de l'aéroport, sans dire lequel.
-// Tous les vols partent de Paris : en ajoutant les durées, on retrouve l'instant exact de chaque étape.
-const DEPART = 'Europe/Paris';
+// L'aller part de Paris et le retour y arrive : avec les durées, on retrouve l'instant exact de chaque étape.
+const PARIS = 'Europe/Paris';
 const MINUTE = 60000;
 
 const formats = {}; // un format par fuseau : les créer est lent
@@ -31,7 +31,7 @@ export function instant(local, fuseau) {
 // Pour chaque vol : l'instant réel du décollage et de l'atterrissage, ou null s'il manque une donnée.
 export function instants(vols, correspondances) {
   if (!vols?.length || !vols[0].depart) return [];
-  let depart = instant(vols[0].depart, DEPART);
+  let depart = instant(vols[0].depart, PARIS);
   return vols.map((vol, i) => {
     if (depart === null || !vol.duree) {
       depart = null;
@@ -42,6 +42,20 @@ export function instants(vols, correspondances) {
     depart = pause ? etape.arrivee + pause * MINUTE : null;
     return etape;
   });
+}
+
+// Pareil pour un retour, en remontant le temps depuis l'atterrissage à Paris.
+export function instantsRetour(vols, correspondances) {
+  if (!vols?.at(-1)?.arrivee) return [];
+  const etapes = [];
+  let arrivee = instant(vols.at(-1).arrivee, PARIS);
+  for (let i = vols.length - 1; i >= 0; i--) {
+    const depart = arrivee !== null && vols[i].duree ? arrivee - vols[i].duree * MINUTE : null;
+    etapes.unshift({ depart, arrivee: depart === null ? null : arrivee });
+    const pause = correspondances?.[i - 1]?.duree;
+    arrivee = depart !== null && pause ? depart - pause * MINUTE : null;
+  }
+  return etapes;
 }
 
 // L'heure de la personne qui regarde, ou null si c'est la même que sur place.

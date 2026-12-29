@@ -313,7 +313,8 @@ test("les logements utilisent seulement ce que les vols n'utiliseront pas d'ici 
   const quartier = (id) => ({ id, nom: id, centre: [0, 0] });
   const c = {
     ...avecTokyo,
-    logement: { cle: 'CLE_TOKYO', personnes: 2 },
+    cleEnPlus: 'CLE_TOKYO',
+    logement: { personnes: 2 },
     destinations: avecTokyo.destinations.map((v) => ({
       ...v,
       quartiers: v.id === 'los-angeles' ? undefined : [quartier(`${v.id}-a`), quartier(`${v.id}-b`)],
@@ -357,7 +358,7 @@ test("les logements utilisent seulement ce que les vols n'utiliseront pas d'ici 
     { id: 'miami-b', nom: 'miami-b', hotel: trouve },
   ]);
   assert.deepEqual(un.donnees.destinations['los-angeles'].quartiers, []);
-  const quota = { villes: ['Tokyo', 'les logements'], reste: 88, renouvellement: '2027-02-01' };
+  const quota = { villes: ['Tokyo', 'les retours', 'les logements'], reste: 88, renouvellement: '2027-02-01' };
   assert.deepEqual(un.donnees.quotas[1], quota);
 
   const deux = await passer('2027-01-10T16:23:00Z', 200, un);

@@ -3,7 +3,7 @@ import { datesDe, ecart } from './dates.js';
 
 const PRIX_HEURE = 20; // ce que vaut une heure de voyage en moins, en euros
 const PRIX_HEURE_MAX = 100; // au-delà de ce prix, une heure gagnée ne vaut plus le coup
-const GAIN_MIN = 0.5; // un cran de la réglette doit faire gagner au moins une demi-heure
+export const GAIN_MIN = 0.5; // un vol plus cher doit faire gagner au moins une demi-heure pour être proposé
 
 export const compromis = (prix, minutes) => prix + (minutes / 60) * PRIX_HEURE;
 

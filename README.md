@@ -17,6 +17,7 @@
 - **Valise en soute** : le montant approximatif quand il est connu, et la page des tarifs de la compagnie.
 - **Courbe du prix** des meilleures dates, sur deux mois.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
+- **Le vol retour** : horaires, escales et durée du retour compris dans le prix, et les retours plus rapides qui valent leur prix. Filou prévient si le retour est bien plus long que l'aller.
 - **Lien direct vers l'offre** : Google Flights s'ouvre avec le vol aller déjà choisi, pour 1 à 9 voyageurs.
 - **Envoi d'un vol à quelqu'un** : le lien rouvre ce vol précis sur Filou.
 - **Alertes Discord** quand un prix passe sous le seuil choisi, et un point chaque dimanche.
@@ -27,15 +28,16 @@ Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le s
 
 1. Le scan lit le quota SerpApi restant (250 recherches gratuites par mois) et n'en dépense qu'une part, pour tenir jusqu'au renouvellement.
 2. Une fois par jour, il cherche les bons plans vers toutes les destinations.
-3. Le reste va aux villes suivies : d'abord les dates idéales et le meilleur prix connu, revérifiés tous les deux jours, puis les dates vérifiées il y a le plus longtemps.
+3. Le reste va aux villes suivies : d'abord les dates idéales et le meilleur prix connu, revérifiés tous les deux jours, puis les vols de la réglette dont le retour manque, puis les dates vérifiées il y a le plus longtemps.
 
    Miami et Los Angeles partagent la même recherche. Une ville bien plus chère doit être cherchée seule : groupée, Google cache ses vols les moins chers. C'est le cas de Tokyo, qui a sa propre clé SerpApi et donc son propre quota.
 
 4. Une fois par semaine, chaque ville est cherchée seule à ses meilleures dates : Google donne alors le prix habituel et deux mois d'historique.
-5. Une fois par semaine aussi, il relève le prix d'une nuit dans chaque quartier, aux dates idéales de la ville : hôtels 3 et 4 étoiles notés 4/5 ou plus, et logements Airbnb entiers notés 4,5/5 ou plus. Il garde un prix bas mais facile à trouver : un quart des logements sont moins chers. Ces recherches n'utilisent que ce que les vols n'utiliseront pas d'ici le renouvellement du quota.
-6. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
-7. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
-8. Le dimanche après-midi, un message résume la semaine : le meilleur vol de chaque ville, son évolution, l'avis de Filou, les bons plans ailleurs et les recherches restantes.
+5. Pour chaque vol de la réglette, il cherche les vols retour. Google ne les donne qu'à partir d'un aller trouvé à l'instant, avec une recherche de plus. Ils sont revérifiés si le prix change, ou après deux semaines.
+6. Une fois par semaine, il relève le prix d'une nuit dans chaque quartier, aux dates idéales de la ville : hôtels 3 et 4 étoiles notés 4/5 ou plus, et logements Airbnb entiers notés 4,5/5 ou plus. Il garde un prix bas mais facile à trouver : un quart des logements sont moins chers. Comme les retours, ces recherches n'utilisent que ce que les vols n'utiliseront pas d'ici le renouvellement du quota.
+7. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
+8. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
+9. Le dimanche après-midi, un message résume la semaine : le meilleur vol de chaque ville, son évolution, l'avis de Filou, les bons plans ailleurs et les recherches restantes.
 
 ### L'avis de Filou
 
@@ -56,7 +58,8 @@ Tout se change dans [`config.json`](config.json) :
 | `tour`                | Villes cherchées ensemble, et dans quel ordre, avec la clé principale                                                                   |
 | `cle`                 | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas                              |
 | `rechercheMaxParScan` | Recherches maximum par scan. Une ville avec sa propre clé peut avoir son propre maximum                                                 |
-| `logement`            | Clé SerpApi utilisée pour les logements, et nombre de personnes qui partagent la chambre                                                |
+| `cleEnPlus`           | Clé SerpApi dont les recherches en trop servent aux vols retour et aux logements                                                        |
+| `logement`            | Nombre de personnes qui partagent la chambre                                                                                            |
 | `quartiers`           | Dans une ville : quartiers où chercher un logement, avec la latitude et la longitude de leur centre (et un `rayon` en km, 2 par défaut) |
 | `fenetre`, `nuits`    | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations`                                          |
 | `ideal`               | Dates vérifiées en priorité. Une ville peut avoir les siennes                                                                           |

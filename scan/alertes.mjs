@@ -1,5 +1,6 @@
 // Choisit ce qui mérite une alerte, écrit les messages et les envoie sur Discord.
 import { cle, JOUR } from '../site/js/dates.js';
+import { alerteRetour } from '../site/js/retour.js';
 import { dateMoyenne, duree, escales, texteQuotas } from '../site/js/textes.js';
 
 const REPOS = 7 * JOUR; // pas deux fois la même alerte en une semaine...
@@ -41,7 +42,12 @@ function description(v) {
   const vol = [`${v.de} → ${v.vers}`, v.compagnie, escales(v.escales).toLowerCase(), duree(v.duree)];
   // Le moins cher a parfois une très longue escale : on rappelle toujours le prix du direct.
   const direct = v.escales && v.direct ? `. En direct : ${v.direct.prix} €, ${v.direct.compagnie}` : '';
-  return `${dateMoyenne(v.depart)} → ${dateMoyenne(v.retour)}\n${vol.filter(Boolean).join(' · ')}${direct}`;
+  const lignes = [
+    `${dateMoyenne(v.depart)} → ${dateMoyenne(v.retour)}`,
+    vol.filter(Boolean).join(' · ') + direct,
+    v.options?.[0] && alerteRetour(v.options[0]),
+  ];
+  return lignes.filter(Boolean).join('\n');
 }
 
 const liensDe = (v) =>

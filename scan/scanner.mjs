@@ -3,8 +3,9 @@ import { choisirAlertes, envoyer, messageAlerte, messageResume } from './alertes
 import * as logements from './logements.mjs';
 import { budget, choisirPaire, fenetresDeals, paires, surplus } from './plan.mjs';
 import * as serpapi from './serpapi.mjs';
+import { crans } from '../site/js/choix.js';
 import { ajouter, cle, datesDe, enMs, JOUR, jourAParis } from '../site/js/dates.js';
-import { adresseVol, lienOffre } from '../site/js/offre.js';
+import { adresseVol, codeVol, lienOffre } from '../site/js/offre.js';
 import { enumerer } from '../site/js/textes.js';
 import { prixHabituel, verdict } from '../site/js/verdict.js';
 
@@ -42,7 +43,8 @@ function compteur(reste) {
 }
 
 // Les comptes SerpApi à utiliser. Une ville avec sa propre "cle" (le nom d'un secret) a son propre quota,
-// et n'est suivie que si ce secret existe. "max" limite ses recherches de vols : le surplus peut servir au logement.
+// et n'est suivie que si ce secret existe. "max" limite ses recherches de vols. "enPlus" : ce qui reste sert aux
+// vols retour et aux logements de toutes les villes.
 function listerComptes(config, env) {
   const autres = config.destinations.filter((v) => v.cle && env[v.cle]);
   return [
@@ -51,7 +53,7 @@ function listerComptes(config, env) {
       cle: env[v.cle],
       tour: [[v.id]],
       max: v.rechercheMaxParScan ?? config.rechercheMaxParScan,
-      logement: v.cle === config.logement?.cle,
+      enPlus: v.cle === config.cleEnPlus,
     })),
   ];
 }
@@ -102,6 +104,7 @@ export async function scanner({
   const villes = config.destinations.filter((v) => !v.cle || env[v.cle]).map((v) => suivre(v, config, donnees));
   const suite = { ...etat };
   const aujourdhui = { ailleurs: [], suivies: [] }; // les prix trouvés par ce scan
+  const jetons = new Map(); // pour chaque vol aller trouvé par ce scan, de quoi demander ses retours
   const quotas = [];
   const erreurs = [];
   let reussies = 0;
@@ -109,7 +112,7 @@ export async function scanner({
   for (const compte of listerComptes(config, env)) {
     const groupes = compte.tour.map((ids) => ids.map((id) => villes.find((v) => v.id === id)));
     const sesVilles = [...new Set(groupes.flat())];
-    const usages = [...sesVilles.map((v) => v.nom), ...(compte.logement ? ['les logements'] : [])];
+    const usages = [...sesVilles.map((v) => v.nom), ...(compte.enPlus ? ['les retours', 'les logements'] : [])];
     const noms = enumerer(usages);
     let quota;
     try {
@@ -126,8 +129,9 @@ export async function scanner({
     );
     if (compte.principal) aujourdhui.ailleurs = await chercherAilleurs(compte.cle, recherches);
     await chercherSuivies(compte, groupes, sesVilles, recherches);
-    if (compte.logement) {
+    if (compte.enPlus) {
       recherches.reste = surplus(quota, reglages, jour, recherches.faites);
+      await chercherRetours(compte.cle, recherches);
       await chercherLogements(compte.cle, recherches);
     }
     quotas.push({
@@ -158,10 +162,45 @@ export async function scanner({
       .map((d) => ({ ...d, vu }));
   }
 
+  // Les vols que le site montre en premier pour une ville. "option" est le vol à compléter dans les données.
+  function volsDeLaReglette({ paires, ideal }) {
+    const vols = Object.entries(paires)
+      .filter(([dates]) => datesDe(dates)[0] > jour)
+      .flatMap(([dates, { options = [] }]) => options.map((option) => ({ ...option, cle: dates, option })));
+    return crans(vols, cle(ideal.depart, ideal.retour));
+  }
+
+  // Leurs dates, quand il manque le vol retour.
+  function sansRetour(ville) {
+    if (!env[config.cleEnPlus]) return [];
+    return volsDeLaReglette(ville).flatMap((v) => (v.retours ? [] : [v.cle]));
+  }
+
+  // Le vol retour de chaque vol de la réglette. Google ne le donne qu'à partir d'un aller trouvé à l'instant :
+  // on s'occupe donc seulement des vols trouvés par ce scan. Il est redemandé si le prix change, ou après deux semaines.
+  async function chercherRetours(apiKey, recherches) {
+    for (const ville of villes) {
+      for (const { option, cle: dates, prix, retours } of volsDeLaReglette(ville)) {
+        const jeton = jetons.get(option);
+        if (!jeton || (retours?.prix === prix && age(retours.vu, now) < 2 * SEMAINE)) continue;
+        if (recherches.reste <= 0) return;
+        const [depart, retour] = datesDe(dates);
+        const nom = `Retour de ${ville.nom}, ${option.compagnie}, ${depart} → ${retour}`;
+        const choix = await recherches.essayer(nom, () =>
+          api.chercherRetours(config, ville, { depart, retour }, jeton, apiKey),
+        );
+        if (!choix) return; // en panne : inutile d'insister pendant ce scan
+        option.retours = { prix, vu, choix };
+        log(`${nom} : ${choix.map((v) => `${v.prix} € en ${Math.round(v.duree / 60)} h`).join(', ') || 'aucun'}`);
+      }
+    }
+  }
+
   // Une fois par semaine, le prix d'une nuit dans chaque quartier, à l'hôtel et en Airbnb, aux dates idéales.
   async function chercherLogements(apiKey, recherches) {
-    const types = { hotel: api.chercherHotels, airbnb: api.chercherAirbnb };
+    if (!config.logement) return;
     const { personnes } = config.logement;
+    const types = { hotel: api.chercherHotels, airbnb: api.chercherAirbnb };
     for (const ville of villes.filter((v) => v.ideal.depart > jour)) {
       for (const quartier of ville.quartiers) {
         for (const [type, chercher] of Object.entries(types)) {
@@ -197,6 +236,7 @@ export async function scanner({
             groupe[0],
             jour,
             now.getTime(),
+            groupe.flatMap(sansRetour),
           );
       // Plus aucun départ possible, ou tout a déjà été vérifié par ce scan.
       if (!paire || groupe.every((v) => v.paires[paire.cle]?.vu === vu)) {
@@ -215,6 +255,12 @@ export async function scanner({
 
   function noter(ville, paire, { historique, ...vol }, cherchee, aSuivre) {
     const avant = ville.paires[paire.cle];
+    vol.options = vol.options?.map(({ jeton, ...option }) => {
+      const connu = avant?.options?.find((o) => codeVol(o.vols) === codeVol(option.vols));
+      if (connu?.retours) option.retours = connu.retours;
+      if (jeton) jetons.set(option, jeton);
+      return option;
+    });
     const etaitA = avant?.prix ? ` (avant : ${avant.prix} €)` : '';
     log(`${ville.nom}, ${paire.depart} → ${paire.retour} : ${vol.prix ? `${vol.prix} €` : 'aucun vol'}${etaitA}`);
     if (vol.prix == null) {

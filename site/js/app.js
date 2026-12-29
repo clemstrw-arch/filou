@@ -9,6 +9,7 @@ import {
   ouvrirVols,
 } from './calendrier.js';
 import { montrerCourbe } from './courbe.js';
+import { brancherDetails } from './detail.js';
 import { ouvrirDuelPartage, preparerDuel } from './duel.js';
 import { destination, etat, offres } from './etat.js';
 import { montrerEtapes } from './etapes.js';
@@ -90,6 +91,7 @@ async function demarrer() {
   brancherCalendrier();
   brancherFeuille();
   brancherAchats();
+  brancherDetails();
   new ResizeObserver(montrerCourbe).observe($('#histoire').parentElement);
   const ouvrirLien = () => ouvrirDuelPartage() || ouvrirVolPartage();
   ouvrirLien();

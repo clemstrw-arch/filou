@@ -105,3 +105,16 @@ test('les trois villes sont couvertes sans oublier de dates', () => {
     }
   assert.ok(!manque() && jours < 60, `${jours} jours`);
 });
+
+test('les dates attendues passent avant les autres, sauf si elles viennent d’être vérifiées', () => {
+  const reglages = { fenetre: { debut: '2027-07-15', fin: '2027-07-31' }, nuits: { min: 10, max: 10 } };
+  const toutes = paires(reglages);
+  const ideal = { depart: '2027-07-17', retour: '2027-07-27' };
+  const maintenant = Date.parse('2027-01-10T05:00:00Z');
+  const connus = Object.fromEntries(toutes.map(({ cle }) => [cle, { prix: 700, vu: '2027-01-08T05:00:00Z' }]));
+  connus['2027-07-17_2027-07-27'] = { prix: 600, vu: '2027-01-10T04:00:00Z' };
+  connus['2027-07-15_2027-07-25'].vu = '2027-01-01T05:00:00Z';
+  const choisir = (attendues) => choisirPaire(toutes, [connus], { ideal }, '2027-01-10', maintenant, attendues).cle;
+  assert.equal(choisir(['2027-07-20_2027-07-30']), '2027-07-20_2027-07-30');
+  assert.equal(choisir(['2027-07-17_2027-07-27']), '2027-07-15_2027-07-25');
+});

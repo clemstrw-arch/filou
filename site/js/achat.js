@@ -6,7 +6,8 @@ import { parOu } from './lieux.js';
 import { adresseVol, lienOffre } from './offre.js';
 import { $, $$, borner, memoire } from './page.js';
 import { adressePage, envoyer } from './partage.js';
-import { duree, euros, periode } from './textes.js';
+import { alerteRetour } from './retour.js';
+import { duree, echapper, euros, periode } from './textes.js';
 
 const VOYAGEURS_MAX = 9; // la limite de Google Flights
 
@@ -23,6 +24,7 @@ function lienVers(vol) {
 
 export function creerAchat(vol) {
   const { titre, raison } = avis(vol);
+  const attention = alerteRetour(vol);
   const bloc = document.createElement('div');
   bloc.className = 'achat';
   bloc.innerHTML = `
@@ -33,6 +35,7 @@ export function creerAchat(vol) {
     </div>
     <p class="total"></p>
     <p class="avis"><b>${titre}.</b> ${raison}</p>
+    ${attention && `<p class="attention">${echapper(attention)}</p>`}
     <div class="deux-boutons">
       <a class="bouton" target="_blank" rel="noopener noreferrer">Voir l'offre</a>
       <button type="button" class="bouton clair partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Envoyer</span></button>

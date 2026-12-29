@@ -1,9 +1,10 @@
 // Lecture de Google Flights par SerpApi. Doc : https://serpapi.com/google-flights-api
-import { utiles } from '../site/js/choix.js';
+import { GAIN_MIN, utiles } from '../site/js/choix.js';
 import { jourAParis } from '../site/js/dates.js';
 
 const BASE = 'https://serpapi.com';
 const OPTIONS_MAX = 5; // vols gardés par date
+const RETOURS_MAX = 3; // vols retour gardés par aller
 
 export class ErreurBloquante extends Error {}
 
@@ -45,16 +46,17 @@ const chercher = (moteur, config, params, apiKey) =>
 // Le quota du compte. Cette demande ne compte pas comme une recherche.
 export const compte = (apiKey) => lire('/account.json', {}, apiKey);
 
+const allerRetour = (villes, { depart, retour }) => ({
+  arrival_id: villes.flatMap((v) => v.arrivees).join(','),
+  outbound_date: depart,
+  return_date: retour,
+  sort_by: 2, // par prix
+});
+
 // Cherche une ou plusieurs villes d'un coup et renvoie { idVille: prix }.
 // Attention : groupée avec des villes moins chères, une ville lointaine perd ses vols les moins chers.
 export async function chercherVilles(config, villes, paire, apiKey) {
-  const params = {
-    arrival_id: villes.flatMap((v) => v.arrivees).join(','),
-    outbound_date: paire.depart,
-    return_date: paire.retour,
-    sort_by: 2, // par prix
-  };
-  const json = await chercher('google_flights', config, params, apiKey);
+  const json = await chercher('google_flights', config, allerRetour(villes, paire), apiKey);
   return Object.fromEntries(
     villes.map((ville) => {
       const vol = lireVols(json, ville.arrivees);
@@ -63,6 +65,12 @@ export async function chercherVilles(config, villes, paire, apiKey) {
       return [ville.id, vol];
     }),
   );
+}
+
+// Les vols retour possibles après un aller. "jeton" désigne cet aller : Google le donne avec chaque vol trouvé.
+export async function chercherRetours(config, ville, paire, jeton, apiKey) {
+  const params = { ...allerRetour([ville], paire), departure_token: jeton };
+  return lireRetours(await chercher('google_flights', config, params, apiKey), config.departs);
 }
 
 function lienVille(nom, { depart, retour }) {
@@ -112,7 +120,7 @@ function lireConditions(phrases = []) {
   return { valise, nonRemboursable: dit(/non-refundable/i) };
 }
 
-// Tout ce que Google sait du trajet aller. Le retour demanderait une deuxième recherche.
+// Tout ce que Google sait d'un trajet, dans un seul sens.
 function details(v) {
   return {
     ...resume(v),
@@ -143,15 +151,19 @@ function details(v) {
   };
 }
 
-// Les vols d'une recherche vers une ville : le moins cher, le direct le moins cher et ceux qui valent le coup.
-export function lireVols(json, arrivees) {
-  const vols = [...(json.best_flights ?? []), ...(json.other_flights ?? [])]
+// Les vols d'une recherche qui arrivent à l'un de ces aéroports, du moins cher au plus cher.
+const volsVers = (json, arrivees) =>
+  [...(json.best_flights ?? []), ...(json.other_flights ?? [])]
     .filter((v) => Number.isFinite(v.price) && v.price > 0 && v.flights?.length)
     .filter((v) => arrivees.includes(v.flights.at(-1).arrival_airport.id))
     .sort((a, b) => a.price - b.price || (a.total_duration ?? Infinity) - (b.total_duration ?? Infinity));
+
+// Les vols vers une ville : le moins cher, le direct le moins cher et ceux qui valent le coup.
+export function lireVols(json, arrivees) {
+  const vols = volsVers(json, arrivees);
   if (!vols.length) return { prix: null };
 
-  const options = vols.map(details);
+  const options = vols.map((v) => ({ ...details(v), jeton: v.departure_token ?? null }));
   const direct = options.findIndex((o) => o.escales === 0);
   const { typical_price_range: habituel, price_history: historique } = json.price_insights ?? {};
   return {
@@ -164,6 +176,10 @@ export function lireVols(json, arrivees) {
     lien: lienGoogle(json.search_metadata?.google_flights_url),
   };
 }
+
+// Le retour le moins cher, puis les plus rapides s'ils valent leur prix. Chaque prix est celui de tout l'aller-retour.
+export const lireRetours = (json, departs) =>
+  utiles(volsVers(json, departs).map(details), { gainMin: GAIN_MIN }).slice(0, RETOURS_MAX);
 
 export function lireDeals(json) {
   return (json.deals ?? [])

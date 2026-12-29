@@ -483,6 +483,48 @@ h1 svg {
 .entete p {
   color: var(--doux);
 }
+/* L'aller ou le retour */
+.sens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 22px;
+  border-radius: 99px;
+  background: var(--fond);
+}
+.sens button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.sens small {
+  font-size: 15px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+.sens [aria-pressed='true'] {
+  background: var(--encre);
+  color: #fff;
+}
+@media (max-width: 350px) {
+  .sens small {
+    margin-left: 0;
+    font-size: 13px;
+  }
+}
+.un-sens .offres {
+  margin: 0 0 24px;
+}
+.un-sens legend {
+  margin-bottom: 8px;
+  color: var(--doux);
+}
 .barres {
   display: flex;
   gap: 4px;
@@ -908,6 +950,12 @@ h1 svg {
 }
 .total b {
   font: 800 24px/1.2 var(--titre);
+}
+.attention {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #ffe6ed;
+  font-weight: 600;
 }
 .deux-boutons {
   display: grid;
@@ -1847,7 +1895,13 @@ footer #etat {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 0 56px;
   }
+  #vol .un-sens:not([hidden]),
+  #vol .un-retour:not([hidden]) {
+    display: contents;
+  }
   #vol .entete,
+  #vol .sens,
+  #vol .offres,
   #vol .barres,
   #vol .note {
     grid-column: 1/-1;

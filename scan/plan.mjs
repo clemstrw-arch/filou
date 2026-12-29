@@ -64,9 +64,9 @@ function etatDuCompte(compte, config, jour) {
 }
 
 // Choisit les prochaines dates à vérifier : les dates idéales et le meilleur prix connu de chaque ville
-// s'ils sont vieux, sinon les dates vérifiées il y a le plus longtemps.
+// s'ils sont vieux, puis les dates "attendues", sinon les dates vérifiées il y a le plus longtemps.
 // "villes" contient les prix connus de chaque ville cherchée.
-export function choisirPaire(toutes, villes, { ideal }, jour, maintenant) {
+export function choisirPaire(toutes, villes, { ideal }, jour, maintenant, attendues = []) {
   const futures = toutes.filter((p) => p.depart > jour);
   const vu = (cle) => villes.map((prix) => prix[cle]?.vu ?? '').sort()[0];
   const vieux = (cle) => !(maintenant - Date.parse(vu(cle)) < VIEUX);
@@ -75,7 +75,7 @@ export function choisirPaire(toutes, villes, { ideal }, jour, maintenant) {
       .filter((cle) => prix[cle].prix != null)
       .sort((a, b) => prix[a].prix - prix[b].prix)[0];
 
-  for (const prioritaire of [cle(ideal.depart, ideal.retour), ...villes.map(meilleur)]) {
+  for (const prioritaire of [cle(ideal.depart, ideal.retour), ...villes.map(meilleur), ...attendues]) {
     const paire = futures.find((p) => p.cle === prioritaire);
     if (paire && vieux(paire.cle)) return paire;
   }

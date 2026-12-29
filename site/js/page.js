@@ -1,6 +1,6 @@
 // Petits outils pour manipuler la page.
 export const $ = (selecteur) => document.querySelector(selecteur);
-export const $$ = (selecteur) => document.querySelectorAll(selecteur);
+export const $$ = (selecteur, dans = document) => dans.querySelectorAll(selecteur);
 
 export const borner = (x, min, max) => Math.min(max, Math.max(min, x));
 
