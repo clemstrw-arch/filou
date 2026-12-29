@@ -1244,16 +1244,12 @@ summary {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: filter 0.5s;
-}
-.perdant img {
-  filter: saturate(0.25);
 }
 .coin::after {
   content: '';
   position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(#2a061f00, #2a061fd1);
+  inset: 62% 0 0;
+  background: linear-gradient(#2a061f00, #2a061f94);
 }
 .coin > span {
   position: absolute;
@@ -1265,6 +1261,7 @@ summary {
   gap: 4px;
   font: 800 clamp(22px, 6.2vw, 40px)/1.1 var(--titre);
   letter-spacing: -0.02em;
+  text-shadow: 0 1px 12px #2a061fb3;
 }
 .coin svg {
   flex: none;

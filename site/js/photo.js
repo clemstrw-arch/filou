@@ -28,7 +28,7 @@ const PHOTOS = {
     alt: 'La pagode et la porte rouge du temple Senso-ji, éclairées la nuit',
     cadre: '3% 2%',
     fuseau: 'Asia/Tokyo',
-    auteur: 'DimiTalen',
+    auteur: 'DimiTalen', // photo éclaircie
     page: 'https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg',
     licence: 'CC0',
     texteLicence: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr',

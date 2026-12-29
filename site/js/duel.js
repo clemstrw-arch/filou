@@ -74,8 +74,8 @@ const LIGNES = [
 export function montrerDuel() {
   bouton('hotel').parentElement.hidden = !hotelsConnus();
   vols = villes.map(choisirVol);
-  const { gagnants, score, vainqueur } = comparer(...vols);
-  $$('#duel .coin').forEach((coin, cote) => montrerCoin(coin, villes[cote], vainqueur, cote));
+  const { gagnants, score } = comparer(...vols);
+  $$('#duel .coin').forEach((coin, cote) => montrerCoin(coin, villes[cote]));
   $('#score').innerHTML = `${score[0]}<i>à</i>${score[1]}`;
   $('#points').innerHTML = LIGNES.filter(({ si }) => !si || si())
     .map(({ nom, point, valeur, note }) => {
@@ -130,8 +130,7 @@ function montrerHotels() {
     `Prix par personne, vérifiés ${depuis(infos(villes[0]).logement.vu)}.`;
 }
 
-function montrerCoin(coin, id, vainqueur, cote) {
-  coin.classList.toggle('perdant', vainqueur === 1 - cote);
+function montrerCoin(coin, id) {
   coin.querySelector('.nom').textContent = infos(id).nom;
   coin.querySelector('select').value = id;
   const image = coin.querySelector('img');
