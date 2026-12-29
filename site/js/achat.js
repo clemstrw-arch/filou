@@ -6,8 +6,8 @@ import { parOu } from './lieux.js';
 import { adresseVol, lienOffre } from './offre.js';
 import { $, $$, borner, memoire } from './page.js';
 import { adressePage, envoyer } from './partage.js';
-import { alerteRetour } from './retour.js';
-import { duree, echapper, euros, periode } from './textes.js';
+import { alerteRetour, retourChoisi, texteTrajets } from './retour.js';
+import { echapper, euros, periode } from './textes.js';
 
 const VOYAGEURS_MAX = 9; // la limite de Google Flights
 
@@ -77,12 +77,12 @@ function changerVoyageurs(pas) {
 }
 
 function partager(vol, bouton) {
-  const page = adressePage(adresseVol(etat.ville, vol.cle, vol.vols));
+  const page = adressePage(adresseVol(etat.ville, vol.cle, vol.vols, retourChoisi(vol)?.vols));
   const offre = lienVers(vol);
   const trajet = parOu(vol);
   const texte = [
     `Paris → ${destination().nom} à ${euros(vol.prix)} aller-retour. ${periode(vol.cle)}. ` +
-      `${vol.compagnie}, ${trajet[0].toLowerCase()}${trajet.slice(1)}, ${duree(vol.duree)}.`,
+      `${vol.compagnie}, ${trajet[0].toLowerCase()}${trajet.slice(1)}. ${texteTrajets(vol)}.`,
     offre && `L'offre : ${offre}`,
     'Tous les détails :',
   ]

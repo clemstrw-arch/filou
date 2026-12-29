@@ -8,7 +8,8 @@ import { adresseVol } from './offre.js';
 import { $, $$, memoire, segment } from './page.js';
 import { adressePage, envoyer } from './partage.js';
 import { creditPhoto, photoDe } from './photo.js';
-import { dates, duree, echapper, enumerer, euros } from './textes.js';
+import { retourChoisi, texteTotal, texteTrajets } from './retour.js';
+import { dates, echapper, enumerer, euros } from './textes.js';
 
 let villes = []; // les identifiants des deux villes
 let vols = []; // le vol qui représente chacune
@@ -63,7 +64,12 @@ const LIGNES = [
     valeur: (vol, id) => euros(quartier(id)[logement].nuit),
     note: () => `en partageant à ${etat.donnees.reglages.parLogement}`,
   },
-  { nom: 'Trajet aller', point: 'trajet', valeur: (vol) => duree(vol.duree), note: parOu },
+  {
+    nom: 'Trajet aller-retour',
+    point: 'trajet',
+    valeur: texteTotal,
+    note: (vol) => `${parOu(vol)}. ${texteTrajets(vol)}`,
+  },
   {
     nom: "Vol comparé à d'habitude",
     point: 'affaire',
@@ -97,13 +103,14 @@ export function montrerDuel() {
       .join('');
   $('#voir-duel').innerHTML = villes
     .map((id, cote) => {
-      const { cle, vols: etapes } = vols[cote];
-      return `<a class="bouton clair" href="${echapper(adresseVol(id, cle, etapes))}">Voir ${echapper(infos(id).nom)}</a>`;
+      const vol = vols[cote];
+      const adresse = adresseVol(id, vol.cle, vol.vols, retourChoisi(vol)?.vols);
+      return `<a class="bouton clair" href="${echapper(adresse)}">Voir ${echapper(infos(id).nom)}</a>`;
     })
     .join('');
   montrerExemples();
   $('#note-duel').textContent = [
-    'Pour chaque ville, le meilleur compromis entre prix et temps de trajet.',
+    'Pour chaque ville, le meilleur compromis entre le prix et le temps de trajet, aller et retour.',
     avecValise() && 'Le prix de la valise est approximatif.',
     noteLogement(),
   ]
@@ -158,7 +165,7 @@ function partager(clique) {
     const ou = quartiers[cote] ? `, ${quartiers[cote].nom}` : '';
     return (
       `${cote + 1}. ${noms()[cote]}${ou} : ${euros(vol.total)} par personne (${composition(vol)}), ` +
-      `${duree(vol.duree)} de trajet, du ${dates(vol.cle)}`
+      `${texteTotal(vol)} de trajet aller-retour, du ${dates(vol.cle)}`
     );
   });
   const texte = [`${noms().join(' ou ')} ?`, lignes.join('\n'), 'Vote 1 ou 2.', 'Le duel complet :'].join('\n\n');

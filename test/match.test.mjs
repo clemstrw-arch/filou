@@ -41,7 +41,7 @@ test('à prix égal, le duel garde les dates les plus proches des dates idéales
   assert.equal(choisir(dates).cle, '2027-07-16_2027-07-27');
 });
 
-const fiche = (total, duree, ecartHabituel) => ({ total, duree, ecartHabituel });
+const fiche = (total, trajet, ecartHabituel) => ({ total, trajet, ecartHabituel });
 const noms = ['Miami', 'Tokyo'];
 
 test('le duel compte les points et explique le résultat', () => {
@@ -65,6 +65,11 @@ test('le duel compte les points et explique le résultat', () => {
 
 test("moins d'une heure gagnée s'écrit en minutes", () => {
   assert.match(resultat([fiche(900, 860, 0), fiche(1300, 905, 0)], noms).raison, /45\u00a0min de trajet en moins/);
+});
+
+test('sans connaître les deux retours, le duel ne donne pas de durée gagnée', () => {
+  const vols = [{ ...fiche(900, 860, 0), trajetSuppose: true }, fiche(1300, 905, 0)];
+  assert.match(resultat(vols, noms).raison, /400\u00a0€ de moins et sans doute moins de trajet/);
 });
 
 test('le duel signale un vol mis de côté seulement si la valise décide', () => {

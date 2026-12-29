@@ -165,11 +165,13 @@ export function lireVols(json, arrivees) {
 
   const options = vols.map((v) => ({ ...details(v), jeton: v.departure_token ?? null }));
   const direct = options.findIndex((o) => o.escales === 0);
+  const gardes = utiles(options, { toujours: options[direct] });
   const { typical_price_range: habituel, price_history: historique } = json.price_insights ?? {};
   return {
     ...resume(vols[0]),
     direct: direct < 0 ? null : resume(vols[direct]),
-    options: utiles(options, { toujours: options[direct] }).slice(0, OPTIONS_MAX),
+    // S'il y en a trop, le plus rapide reste toujours.
+    options: gardes.length > OPTIONS_MAX ? [...gardes.slice(0, OPTIONS_MAX - 1), gardes.at(-1)] : gardes,
     habituel: Array.isArray(habituel) && habituel.length === 2 ? habituel : null,
     // Le prix de ces dates, jour par jour, depuis deux mois. Google ne le donne que pour une ville cherchée seule.
     historique: (historique ?? []).map(([secondes, prix]) => ({ jour: jourAParis(secondes * 1000), prix })),
@@ -179,7 +181,10 @@ export function lireVols(json, arrivees) {
 
 // Le retour le moins cher, puis les plus rapides s'ils valent leur prix. Chaque prix est celui de tout l'aller-retour.
 export const lireRetours = (json, departs) =>
-  utiles(volsVers(json, departs).map(details), { gainMin: GAIN_MIN }).slice(0, RETOURS_MAX);
+  utiles(volsVers(json, departs).map(details), { gainMin: GAIN_MIN, temps: ({ duree }) => duree }).slice(
+    0,
+    RETOURS_MAX,
+  );
 
 export function lireDeals(json) {
   return (json.deals ?? [])

@@ -152,3 +152,56 @@ test('le scan cherche les retours des vols de la réglette, avec les recherches 
   assert.equal(panne.erreurs.length, 1);
   assert.ok(trois.donnees && panne.donnees, 'les prix sont gardés quand même');
 });
+
+test('un retour trop long fait chercher aussi celui du vol suivant', async () => {
+  const option = (prix, heures, numero) => ({
+    prix,
+    duree: heures * 60,
+    compagnie: 'Test',
+    escales: 0,
+    vols: [{ numero }],
+    jeton: numero,
+  });
+  const demandes = [];
+  const api = {
+    ...faux(700),
+    chercherVilles: async (_, villes) =>
+      Object.fromEntries(
+        villes.map((v) => [
+          v.id,
+          vol(1146, { options: v.id === 'tokyo' ? [option(1146, 15.1, 'SK 1'), option(1504, 13.9, 'JL 1')] : [] }),
+        ]),
+      ),
+    chercherRetours: async (_, ville, paire, jeton) => {
+      demandes.push(jeton);
+      return [
+        { prix: jeton === 'SK 1' ? 1146 : 1504, duree: jeton === 'SK 1' ? 1740 : 870, vols: [], correspondances: [] },
+      ];
+    },
+  };
+  const c = {
+    ...config,
+    cleEnPlus: 'CLE_TOKYO',
+    tour: [['miami', 'los-angeles']],
+    destinations: config.destinations.map((v) =>
+      v.id === 'tokyo' ? { ...v, cle: 'CLE_TOKYO', rechercheMaxParScan: 1 } : v,
+    ),
+  };
+  const env = { SERPAPI_KEY: 'moi', CLE_TOKYO: 'ami' };
+  const r = await scanner({
+    config: c,
+    donnees: null,
+    etat: {},
+    env,
+    now: new Date('2027-01-10T05:23:00Z'),
+    api,
+    envoi: async () => true,
+    log() {},
+  });
+  assert.deepEqual(demandes, ['SK 1', 'JL 1'], "à l'aller seul, le direct serait trop cher");
+  const [paire] = Object.values(r.donnees.destinations.tokyo.paires);
+  assert.deepEqual(
+    paire.options.map((o) => o.retours.prix),
+    [1146, 1504],
+  );
+});

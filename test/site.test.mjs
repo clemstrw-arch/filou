@@ -101,6 +101,8 @@ test("l'adresse d'un vol partagé se relit, et rien d'autre ne passe", () => {
   const a = adresseVol('los-angeles', '2027-07-17_2027-07-29', vols);
   assert.equal(a, '#vol=los-angeles.2027-07-17_2027-07-29.JU243-JU502');
   assert.deepEqual(lireAdresse(a), { ville: 'los-angeles', cle: '2027-07-17_2027-07-29', code: 'JU243-JU502' });
+  const b = adresseVol('los-angeles', '2027-07-17_2027-07-29', vols, [{ numero: 'BF 731' }]);
+  assert.deepEqual(lireAdresse(b), { ...lireAdresse(a), retour: 'BF731' });
   for (const x of [
     '',
     '#dates',

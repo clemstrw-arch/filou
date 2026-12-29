@@ -373,6 +373,10 @@ h1 svg {
 .durees .ici {
   opacity: 1;
 }
+/* Trop de vols pour écrire toutes les durées : les deux bouts et le vol choisi. */
+.serre span:not(:first-child, :last-child, .ici) {
+  opacity: 0;
+}
 .actions {
   position: relative;
   z-index: 2;

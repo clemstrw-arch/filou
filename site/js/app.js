@@ -18,6 +18,7 @@ import { codeVol, lireAdresse } from './offre.js';
 import { $, $$, memoire, segment } from './page.js';
 import { heureSurPlace, montrerPhoto } from './photo.js';
 import { allerAuCran, brancherReglette, preparerReglette } from './reglette.js';
+import { retourChoisi } from './retour.js';
 import { depuis, echapper, texteQuotas } from './textes.js';
 import { majRebours, montrerSeuil, preparerRebours } from './veille.js';
 import { demarrerGlobe } from './voyage.js';
@@ -55,11 +56,12 @@ function ouvrirVolPartage() {
   }
 
   const estLui = (vol) => vol.cle === recu.cle && codeVol(vol.vols) === recu.code;
-  const cran = etat.crans.findIndex(estLui);
+  const memeRetour = (vol) => !recu.retour || codeVol(retourChoisi(vol)?.vols) === recu.retour;
+  const cran = etat.crans.findIndex((vol) => estLui(vol) && memeRetour(vol));
   if (cran >= 0) allerAuCran(cran);
   etat.dates = recu.cle;
   montrerCalendrier();
-  const boite = ouvrirVols(recu.code);
+  const boite = ouvrirVols(recu);
   if (boite === $('#panneau')) $('#dates').scrollIntoView();
   if (vols.some(estLui)) return;
   boite.insertAdjacentHTML(

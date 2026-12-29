@@ -173,24 +173,27 @@ export async function scanner({
   // Leurs dates, quand il manque le vol retour.
   function sansRetour(ville) {
     if (!env[config.cleEnPlus]) return [];
-    return volsDeLaReglette(ville).flatMap((v) => (v.retours ? [] : [v.cle]));
+    return volsDeLaReglette(ville).flatMap(({ option, cle: dates }) => (option.retours ? [] : [dates]));
   }
 
   // Le vol retour de chaque vol de la réglette. Google ne le donne qu'à partir d'un aller trouvé à l'instant :
   // on s'occupe donc seulement des vols trouvés par ce scan. Il est redemandé si le prix change, ou après deux semaines.
+  // Un retour très long peut faire sortir un vol de la réglette et en faire entrer un autre : on recommence après chacun.
   async function chercherRetours(apiKey, recherches) {
+    const aChercher = ({ option: { prix, retours }, option }) =>
+      jetons.has(option) && !(retours?.prix === prix && age(retours.vu, now) < 2 * SEMAINE);
     for (const ville of villes) {
-      for (const { option, cle: dates, prix, retours } of volsDeLaReglette(ville)) {
-        const jeton = jetons.get(option);
-        if (!jeton || (retours?.prix === prix && age(retours.vu, now) < 2 * SEMAINE)) continue;
+      let vol;
+      while ((vol = volsDeLaReglette(ville).find(aChercher))) {
         if (recherches.reste <= 0) return;
+        const { option, cle: dates } = vol;
         const [depart, retour] = datesDe(dates);
         const nom = `Retour de ${ville.nom}, ${option.compagnie}, ${depart} → ${retour}`;
         const choix = await recherches.essayer(nom, () =>
-          api.chercherRetours(config, ville, { depart, retour }, jeton, apiKey),
+          api.chercherRetours(config, ville, { depart, retour }, jetons.get(option), apiKey),
         );
         if (!choix) return; // en panne : inutile d'insister pendant ce scan
-        option.retours = { prix, vu, choix };
+        option.retours = { prix: option.prix, vu, choix };
         log(`${nom} : ${choix.map((v) => `${v.prix} € en ${Math.round(v.duree / 60)} h`).join(', ') || 'aucun'}`);
       }
     }

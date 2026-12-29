@@ -2,7 +2,7 @@
 import { chezToi, instants, instantsRetour } from './heures.js';
 import { nomAeroport, nomVille } from './lieux.js';
 import { $$ } from './page.js';
-import { changeDeJour, retoursDe } from './retour.js';
+import { changeDeJour, retourChoisi, retoursDe } from './retour.js';
 import { dateCourte, depuis, duree, echapper, escales, euros, periode } from './textes.js';
 import { valise } from './valise.js';
 
@@ -38,20 +38,21 @@ function deuxSens(vol, retours) {
   const bouton = (sens, nom, minutes) =>
     `<button type="button" data-sens="${sens}" aria-pressed="${sens === 'aller'}">${nom} <small>${duree(minutes)}</small></button>`;
   const auMemePrix = retours.length === 1 && retours[0].prix === vol.prix;
+  const choisi = vol.retours.choisi ?? 0;
   return `<div class="sens" role="group" aria-label="Sens du voyage">
-      ${bouton('aller', 'Aller', vol.duree)}${bouton('retour', 'Retour', retours[0].duree)}
+      ${bouton('aller', 'Aller', vol.duree)}${bouton('retour', 'Retour', retourChoisi(vol).duree)}
     </div>
     <div class="un-sens" data-sens="aller">${aller(vol)}</div>
     <div class="un-sens" data-sens="retour" hidden>
-      ${auMemePrix ? '' : choixDuRetour(retours)}
-      ${retours.map((r, i) => `<div class="un-retour"${i ? ' hidden' : ''}>${retour(r)}</div>`).join('')}
+      ${auMemePrix ? '' : choixDuRetour(retours, choisi)}
+      ${retours.map((r, i) => `<div class="un-retour"${i === choisi ? '' : ' hidden'}>${retour(r)}</div>`).join('')}
     </div>`;
 }
 
-function choixDuRetour(retours) {
+function choixDuRetour(retours, choisi) {
   const nom = `retour-${++listes}`;
   const choix = (r, i) => `<label>
-      <input type="radio" name="${nom}" value="${i}" data-duree="${duree(r.duree)}"${i ? '' : ' checked'}>
+      <input type="radio" name="${nom}" value="${i}" data-duree="${duree(r.duree)}"${i === choisi ? ' checked' : ''}>
       <span>${echapper(r.compagnie)}</span><small>${escales(r.escales)}, ${duree(r.duree)}</small>
       <strong>${euros(r.prix)}</strong>
     </label>`;

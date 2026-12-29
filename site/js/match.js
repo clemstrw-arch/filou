@@ -1,6 +1,7 @@
 // Le duel entre deux villes : un vol pour chacune, comparé point par point.
 import { compromis, trier } from './choix.js';
 import { datesDe, ecart } from './dates.js';
+import { retourChoisi, tempsTotal } from './retour.js';
 import { duree, enumerer, euros } from './textes.js';
 import { prixValise } from './valise.js';
 
@@ -14,7 +15,7 @@ export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
   });
   if (!comptes.length) return null;
   const meilleur = (liste, prix) => {
-    const cout = (vol) => compromis(prix(vol), vol.duree);
+    const cout = (vol) => compromis(prix(vol), tempsTotal(vol));
     return liste.reduce((mieux, autre) => (cout(autre) < cout(mieux) ? autre : mieux));
   };
   // Un vol dont on ne connaît pas le prix de la valise semblerait moins cher qu'il ne l'est : on le met de côté, et
@@ -30,6 +31,8 @@ export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
     ...vol,
     nuits,
     logement,
+    trajet: tempsTotal(vol),
+    trajetSuppose: !retourChoisi(vol),
     total: vol.total + (logement ?? 0),
     ecarte: sansValise.soute === null && sansValise !== vol ? sansValise : null,
     habituel: fourchette,
@@ -43,12 +46,13 @@ function nuitsSurPlace({ cle, arrivee }) {
   return ecart(arrivee?.slice(0, 10) ?? depart, retour);
 }
 
-// Pour chaque point, le plus petit nombre gagne.
+// Pour chaque point, le plus petit nombre gagne. "suppose" : un des deux retours n'est pas connu.
 const POINTS = {
   prix: { valeur: (vol) => vol.total, gain: (n) => `${euros(n)} de moins` },
   trajet: {
-    valeur: (vol) => vol.duree,
-    gain: (n) => `${n < 60 ? `${n}\u00a0min` : duree(n)} de trajet en moins`,
+    valeur: (vol) => vol.trajet,
+    gain: (n, suppose) =>
+      suppose ? 'sans doute moins de trajet' : `${n < 60 ? `${n}\u00a0min` : duree(n)} de trajet en moins`,
   },
   affaire: { valeur: (vol) => vol.ecartHabituel, gain: () => 'une meilleure affaire' },
 };
@@ -67,9 +71,10 @@ export function comparer(a, b) {
 // Le résultat en une ou deux phrases.
 export function resultat(vols, noms) {
   const { gagnants, score, vainqueur } = comparer(...vols);
+  const suppose = vols.some((vol) => vol.trajetSuppose);
   const gains = [0, 1].map((cote) => {
     const gagnes = Object.entries(POINTS).filter(([nom]) => gagnants[nom] === cote);
-    return enumerer(gagnes.map(([, { valeur, gain }]) => gain(valeur(vols[1 - cote]) - valeur(vols[cote]))));
+    return enumerer(gagnes.map(([, { valeur, gain }]) => gain(valeur(vols[1 - cote]) - valeur(vols[cote]), suppose)));
   });
   if (vainqueur === null) {
     const detail = [0, 1].filter((cote) => gains[cote]).map((cote) => `${noms[cote]}\u00a0: ${gains[cote]}.`);

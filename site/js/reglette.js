@@ -5,20 +5,22 @@ import { detail } from './detail.js';
 import { datesIdeales, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
 import { $, $$, animer, retirerImagesCassees } from './page.js';
-import { duree, echapper, escales, euros, periode } from './textes.js';
+import { tempsTotal, texteTotal, texteTrajets } from './retour.js';
+import { echapper, escales, euros, periode } from './textes.js';
 import { montrerVerdict } from './veille.js';
 import { tracer } from './voyage.js';
 
 export function preparerReglette() {
   etat.crans = crans(toutesLesOffres(), datesIdeales());
-  const cout = (vol) => compromis(vol.prix, vol.duree);
+  const cout = (vol) => compromis(vol.prix, tempsTotal(vol));
   etat.cran = etat.crans.reduce((mieux, vol, i, tous) => (cout(vol) < cout(tous[mieux]) ? i : mieux), 0);
 
   const repere = (balise, texte) => (vol, i) =>
     `<${balise} style="left:${position(i) * 100}%">${texte(vol)}</${balise}>`;
   $('#reglage').hidden = etat.crans.length < 2;
   $('#crans').innerHTML = etat.crans.map(repere('i', () => '')).join('');
-  $('#durees').innerHTML = etat.crans.map(repere('span', (vol) => duree(vol.duree))).join('');
+  $('#durees').innerHTML = etat.crans.map(repere('span', texteTotal)).join('');
+  $('#durees').classList.toggle('serre', etat.crans.length > 4);
   allerAuCran(etat.cran);
 }
 
@@ -74,7 +76,7 @@ function montrerVol() {
   }
   montrerPrix(vol.prix);
   montrerPhrase(vol);
-  $('#curseur').setAttribute('aria-valuetext', `${euros(vol.prix)}, ${duree(vol.duree)}, ${escales(vol.escales)}`);
+  $('#curseur').setAttribute('aria-valuetext', `${euros(vol.prix)}. ${texteTrajets(vol)}. ${escales(vol.escales)}`);
   $$('#durees span').forEach((x, i) => x.classList.toggle('ici', i === etat.cran));
   $('#vol').innerHTML = detail(vol);
   $('#vol').append(creerAchat(vol));
@@ -98,5 +100,6 @@ function montrerPhrase(vol) {
   $('#phrase').innerHTML = `
     <span class="lu">${euros(vol.prix)} aller-retour. </span>
     <span class="une"><b>${echapper(parOu(vol))}</b>, ${echapper(compagnie)}</span>
-    <span class="lu"> ${duree(vol.duree)}. </span>${echapper(periode(vol.cle))}`;
+    <span class="une">${texteTrajets(vol)}</span>
+    ${echapper(periode(vol.cle))}`;
 }

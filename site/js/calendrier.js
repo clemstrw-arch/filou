@@ -6,6 +6,7 @@ import { datesIdeales, destination, etat, offres } from './etat.js';
 import { ouvrirFeuille } from './feuille.js';
 import { codeVol } from './offre.js';
 import { $, $$, retirerImagesCassees } from './page.js';
+import { avecRetour, retoursDe } from './retour.js';
 import { dateLongue, duree, echapper, escales, euros, jourCourt, periode } from './textes.js';
 
 const estDirect = (vol) => vol.escales === 0;
@@ -70,8 +71,8 @@ export function montrerCalendrier() {
     .join('');
 }
 
-// Remplit une boîte avec les vols des dates choisies. "code" désigne un vol précis à montrer en premier.
-function montrerVols(boite, code) {
+// Remplit une boîte avec les vols des dates choisies. "code" et "retour" désignent un vol précis à montrer en premier.
+function montrerVols(boite, { code, retour } = {}) {
   const vols = etat.dates ? offres(etat.dates) : [];
   if (!vols.length) {
     boite.innerHTML = '<p class="vide">Touche un prix du calendrier pour voir ses vols.</p>';
@@ -79,6 +80,10 @@ function montrerVols(boite, code) {
   }
   const voulu = (vol) => (code ? codeVol(vol.vols) === code : !directsSeulement() || estDirect(vol));
   const premier = Math.max(0, vols.findIndex(voulu));
+  if (retour) {
+    const i = retoursDe(vols[premier]).findIndex((r) => codeVol(r.vols) === retour);
+    vols[premier] = avecRetour(vols[premier], i);
+  }
   const choix = (vol, i) => `<label>
       <input type="radio" name="offre-${boite.id}" value="${i}"${i === premier ? ' checked' : ''}>
       <span>${echapper(vol.compagnie)}</span><small>${escales(vol.escales)}, ${duree(vol.duree)}</small>
@@ -99,14 +104,14 @@ function montrerVols(boite, code) {
   montrer(vols[premier]);
 }
 
-export const montrerPanneau = (code) => montrerVols($('#panneau'), code);
+export const montrerPanneau = (voulu) => montrerVols($('#panneau'), voulu);
 
 // Sur ordinateur, les vols sont dans le panneau à côté du calendrier. Sur téléphone, dans une feuille qui monte.
 // Renvoie la boîte où ils sont affichés.
-export function ouvrirVols(code) {
-  montrerPanneau(code);
+export function ouvrirVols(voulu) {
+  montrerPanneau(voulu);
   if (matchMedia('(min-width:900px)').matches) return $('#panneau');
-  montrerVols($('#contenu'), code);
+  montrerVols($('#contenu'), voulu);
   ouvrirFeuille();
   return $('#contenu');
 }
