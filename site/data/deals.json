@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29T19:26:07.780Z",
+ "maj": "2026-12-29T19:27:54.767Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -17,7 +17,7 @@
     "Miami",
     "Los Angeles"
    ],
-   "reste": 142,
+   "reste": 140,
    "renouvellement": "2027-01-28"
   },
   {
@@ -25,7 +25,7 @@
     "Tokyo",
     "les hôtels"
    ],
-   "reste": 244,
+   "reste": 241,
    "renouvellement": "2027-01-29"
   }
  ],
@@ -822,15 +822,13 @@
      "duree": 821,
      "de": "CDG",
      "vers": "FLL",
-     "heure": "12:00",
      "direct": {
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 590,
       "de": "CDG",
-      "vers": "MIA",
-      "heure": "16:45"
+      "vers": "MIA"
      },
      "options": [
       {
@@ -840,13 +838,14 @@
        "duree": 821,
        "de": "CDG",
        "vers": "FLL",
-       "heure": "12:00",
        "depart": "2027-07-16 12:00",
        "arrivee": "2027-07-16 19:41",
        "co2": {
         "kg": 711,
-        "ecart": 8
+        "ecart": 9
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -899,13 +898,14 @@
        "duree": 735,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "08:05",
        "depart": "2027-07-16 08:05",
        "arrivee": "2027-07-16 14:20",
        "co2": {
         "kg": 683,
-        "ecart": 4
+        "ecart": 5
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -958,13 +958,14 @@
        "duree": 590,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "16:45",
        "depart": "2027-07-16 16:45",
        "arrivee": "2027-07-16 20:35",
        "co2": {
         "kg": 453,
-        "ecart": -31
+        "ecart": -30
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -992,7 +993,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:27:54.767Z"
     },
     "2027-07-16_2027-07-27": {
      "prix": 831,
@@ -1179,15 +1180,13 @@
      "duree": 821,
      "de": "CDG",
      "vers": "FLL",
-     "heure": "12:00",
      "direct": {
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 590,
       "de": "CDG",
-      "vers": "MIA",
-      "heure": "16:45"
+      "vers": "MIA"
      },
      "options": [
       {
@@ -1197,13 +1196,14 @@
        "duree": 821,
        "de": "CDG",
        "vers": "FLL",
-       "heure": "12:00",
        "depart": "2027-07-16 12:00",
        "arrivee": "2027-07-16 19:41",
        "co2": {
         "kg": 711,
-        "ecart": 8
+        "ecart": 9
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -1256,13 +1256,14 @@
        "duree": 735,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "08:05",
        "depart": "2027-07-16 08:05",
        "arrivee": "2027-07-16 14:20",
        "co2": {
         "kg": 683,
-        "ecart": 4
+        "ecart": 5
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -1315,13 +1316,14 @@
        "duree": 590,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "16:45",
        "depart": "2027-07-16 16:45",
        "arrivee": "2027-07-16 20:35",
        "co2": {
         "kg": 453,
-        "ecart": -31
+        "ecart": -30
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -1349,7 +1351,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:27:54.767Z"
     },
     "2027-07-17_2027-07-26": {
      "prix": 708,
@@ -5729,15 +5731,13 @@
      "duree": 860,
      "de": "CDG",
      "vers": "LAX",
-     "heure": "13:15",
      "direct": {
       "prix": 1024,
       "compagnie": "French bee",
       "escales": 0,
       "duree": 700,
       "de": "ORY",
-      "vers": "LAX",
-      "heure": "14:50"
+      "vers": "LAX"
      },
      "options": [
       {
@@ -5747,13 +5747,14 @@
        "duree": 860,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "13:15",
        "depart": "2027-07-16 13:15",
        "arrivee": "2027-07-16 18:35",
        "co2": {
         "kg": 626,
-        "ecart": -5
+        "ecart": -4
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -5806,13 +5807,14 @@
        "duree": 700,
        "de": "ORY",
        "vers": "LAX",
-       "heure": "14:50",
        "depart": "2027-07-16 14:50",
        "arrivee": "2027-07-16 17:30",
        "co2": {
         "kg": 695,
-        "ecart": 6
+        "ecart": 7
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "ORY",
@@ -5838,7 +5840,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:27:54.767Z"
     },
     "2027-07-16_2027-07-27": {
      "prix": 871,
@@ -5965,15 +5967,13 @@
      "duree": 860,
      "de": "CDG",
      "vers": "LAX",
-     "heure": "13:15",
      "direct": {
-      "prix": 1014,
+      "prix": 1015,
       "compagnie": "French bee",
       "escales": 0,
       "duree": 700,
       "de": "ORY",
-      "vers": "LAX",
-      "heure": "14:50"
+      "vers": "LAX"
      },
      "options": [
       {
@@ -5983,13 +5983,14 @@
        "duree": 860,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "13:15",
        "depart": "2027-07-16 13:15",
        "arrivee": "2027-07-16 18:35",
        "co2": {
         "kg": 626,
-        "ecart": -5
+        "ecart": -4
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -6036,19 +6037,20 @@
        ]
       },
       {
-       "prix": 1014,
+       "prix": 1015,
        "compagnie": "French bee",
        "escales": 0,
        "duree": 700,
        "de": "ORY",
        "vers": "LAX",
-       "heure": "14:50",
        "depart": "2027-07-16 14:50",
        "arrivee": "2027-07-16 17:30",
        "co2": {
         "kg": 695,
-        "ecart": 6
+        "ecart": 7
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "ORY",
@@ -6074,7 +6076,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:27:54.767Z"
     },
     "2027-07-17_2027-07-26": {
      "prix": 815,
@@ -8685,183 +8687,6 @@
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzFqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
      "vu": "2026-12-29T18:38:10.813Z"
     },
-    "2027-07-17_2027-07-31": {
-     "prix": 1186,
-     "compagnie": "Scandinavian Airlines",
-     "escales": 1,
-     "duree": 1645,
-     "de": "CDG",
-     "vers": "HND",
-     "direct": {
-      "prix": 1512,
-      "compagnie": "JAL",
-      "escales": 0,
-      "duree": 835,
-      "de": "CDG",
-      "vers": "HND"
-     },
-     "options": [
-      {
-       "prix": 1186,
-       "compagnie": "Scandinavian Airlines",
-       "escales": 1,
-       "duree": 1645,
-       "de": "CDG",
-       "vers": "HND",
-       "depart": "2027-07-17 21:30",
-       "arrivee": "2027-07-19 07:55",
-       "co2": {
-        "kg": 919,
-        "ecart": 7
-       },
-       "valise": "payante",
-       "nonRemboursable": true,
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "CPH",
-         "depart": "2027-07-17 21:30",
-         "arrivee": "2027-07-17 23:20",
-         "duree": 110,
-         "compagnie": "Scandinavian Airlines",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
-         "numero": "SK 560",
-         "avion": "Canadair RJ 900",
-         "jambes": "79 cm",
-         "services": [],
-         "retards": false
-        },
-        {
-         "de": "CPH",
-         "vers": "HND",
-         "depart": "2027-07-18 12:45",
-         "arrivee": "2027-07-19 07:55",
-         "duree": 730,
-         "compagnie": "Scandinavian Airlines",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
-         "numero": "SK 983",
-         "avion": "Airbus A350",
-         "jambes": "79 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "CPH",
-         "nom": "Aéroport de Copenhague",
-         "duree": 805,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1226,
-       "compagnie": "Scandinavian Airlines",
-       "escales": 1,
-       "duree": 905,
-       "de": "CDG",
-       "vers": "HND",
-       "depart": "2027-07-17 09:50",
-       "arrivee": "2027-07-18 07:55",
-       "co2": {
-        "kg": 927,
-        "ecart": 8
-       },
-       "valise": "payante",
-       "nonRemboursable": true,
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "CPH",
-         "depart": "2027-07-17 09:50",
-         "arrivee": "2027-07-17 11:40",
-         "duree": 110,
-         "compagnie": "Scandinavian Airlines",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
-         "numero": "SK 564",
-         "avion": "Canadair RJ 900",
-         "jambes": "79 cm",
-         "services": [],
-         "retards": false
-        },
-        {
-         "de": "CPH",
-         "vers": "HND",
-         "depart": "2027-07-17 12:45",
-         "arrivee": "2027-07-18 07:55",
-         "duree": 730,
-         "compagnie": "Scandinavian Airlines",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
-         "numero": "SK 983",
-         "avion": "Airbus A350",
-         "jambes": "79 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "CPH",
-         "nom": "Aéroport de Copenhague",
-         "duree": 65,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1512,
-       "compagnie": "JAL",
-       "escales": 0,
-       "duree": 835,
-       "de": "CDG",
-       "vers": "HND",
-       "depart": "2027-07-17 20:25",
-       "arrivee": "2027-07-18 17:20",
-       "co2": {
-        "kg": 969,
-        "ecart": 13
-       },
-       "valise": "payante",
-       "nonRemboursable": true,
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "HND",
-         "depart": "2027-07-17 20:25",
-         "arrivee": "2027-07-18 17:20",
-         "duree": 835,
-         "compagnie": "JAL",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JL.png",
-         "numero": "JL 46",
-         "avion": "Airbus A350",
-         "jambes": "84 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": [
-      1100,
-      1350
-     ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzFqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-29T18:38:10.813Z"
-    },
     "2027-07-17_2027-07-30": {
      "prix": 1186,
      "compagnie": "Scandinavian Airlines",
@@ -9038,6 +8863,183 @@
      ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
      "vu": "2026-12-29T19:26:07.780Z"
+    },
+    "2027-07-17_2027-07-31": {
+     "prix": 1186,
+     "compagnie": "Scandinavian Airlines",
+     "escales": 1,
+     "duree": 1645,
+     "de": "CDG",
+     "vers": "HND",
+     "direct": {
+      "prix": 1512,
+      "compagnie": "JAL",
+      "escales": 0,
+      "duree": 835,
+      "de": "CDG",
+      "vers": "HND"
+     },
+     "options": [
+      {
+       "prix": 1186,
+       "compagnie": "Scandinavian Airlines",
+       "escales": 1,
+       "duree": 1645,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-17 21:30",
+       "arrivee": "2027-07-19 07:55",
+       "co2": {
+        "kg": 919,
+        "ecart": 7
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "CPH",
+         "depart": "2027-07-17 21:30",
+         "arrivee": "2027-07-17 23:20",
+         "duree": 110,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 560",
+         "avion": "Canadair RJ 900",
+         "jambes": "79 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "CPH",
+         "vers": "HND",
+         "depart": "2027-07-18 12:45",
+         "arrivee": "2027-07-19 07:55",
+         "duree": 730,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 983",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "CPH",
+         "nom": "Aéroport de Copenhague",
+         "duree": 805,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1226,
+       "compagnie": "Scandinavian Airlines",
+       "escales": 1,
+       "duree": 905,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-17 09:50",
+       "arrivee": "2027-07-18 07:55",
+       "co2": {
+        "kg": 927,
+        "ecart": 8
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "CPH",
+         "depart": "2027-07-17 09:50",
+         "arrivee": "2027-07-17 11:40",
+         "duree": 110,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 564",
+         "avion": "Canadair RJ 900",
+         "jambes": "79 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "CPH",
+         "vers": "HND",
+         "depart": "2027-07-17 12:45",
+         "arrivee": "2027-07-18 07:55",
+         "duree": 730,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 983",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "CPH",
+         "nom": "Aéroport de Copenhague",
+         "duree": 65,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1512,
+       "compagnie": "JAL",
+       "escales": 0,
+       "duree": 835,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-17 20:25",
+       "arrivee": "2027-07-18 17:20",
+       "co2": {
+        "kg": 969,
+        "ecart": 13
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-17 20:25",
+         "arrivee": "2027-07-18 17:20",
+         "duree": 835,
+         "compagnie": "JAL",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JL.png",
+         "numero": "JL 46",
+         "avion": "Airbus A350",
+         "jambes": "84 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": [
+      1100,
+      1350
+     ],
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzFqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T18:38:10.813Z"
     },
     "2027-07-18_2027-07-31": {
      "prix": 1283,
@@ -9344,265 +9346,274 @@
      ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzFqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
      "vu": "2026-12-29T19:26:07.780Z"
+    },
+    "2027-07-16_2027-07-30": {
+     "prix": 1186,
+     "compagnie": "Scandinavian Airlines",
+     "escales": 1,
+     "duree": 905,
+     "de": "CDG",
+     "vers": "HND",
+     "direct": {
+      "prix": 1563,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 790,
+      "de": "CDG",
+      "vers": "HND"
+     },
+     "options": [
+      {
+       "prix": 1186,
+       "compagnie": "Scandinavian Airlines",
+       "escales": 1,
+       "duree": 905,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-16 09:50",
+       "arrivee": "2027-07-17 07:55",
+       "co2": {
+        "kg": 927,
+        "ecart": 8
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "CPH",
+         "depart": "2027-07-16 09:50",
+         "arrivee": "2027-07-16 11:40",
+         "duree": 110,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 564",
+         "avion": "Canadair RJ 900",
+         "jambes": "79 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "CPH",
+         "vers": "HND",
+         "depart": "2027-07-16 12:45",
+         "arrivee": "2027-07-17 07:55",
+         "duree": 730,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 983",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "CPH",
+         "nom": "Aéroport de Copenhague",
+         "duree": 65,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1563,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 790,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-16 09:45",
+       "arrivee": "2027-07-17 05:55",
+       "co2": {
+        "kg": 728,
+        "ecart": -15
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-16 09:45",
+         "arrivee": "2027-07-17 05:55",
+         "duree": 790,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 186",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": [
+      1100,
+      1350
+     ],
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T19:27:54.767Z"
+    },
+    "2027-07-15_2027-07-30": {
+     "prix": 1089,
+     "compagnie": "Lufthansa + ANA",
+     "escales": 1,
+     "duree": 940,
+     "de": "CDG",
+     "vers": "HND",
+     "direct": {
+      "prix": 1563,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 790,
+      "de": "CDG",
+      "vers": "HND"
+     },
+     "options": [
+      {
+       "prix": 1089,
+       "compagnie": "Lufthansa + ANA",
+       "escales": 1,
+       "duree": 940,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 09:30",
+       "arrivee": "2027-07-16 08:10",
+       "co2": {
+        "kg": 827,
+        "ecart": -4
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "FRA",
+         "depart": "2027-07-15 09:30",
+         "arrivee": "2027-07-15 10:45",
+         "duree": 75,
+         "compagnie": "Lufthansa",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
+         "numero": "LH 1041",
+         "avion": "Airbus A320",
+         "jambes": "74 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "FRA",
+         "vers": "HND",
+         "depart": "2027-07-15 12:10",
+         "arrivee": "2027-07-16 08:10",
+         "duree": 780,
+         "compagnie": "ANA",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
+         "numero": "NH 204",
+         "avion": "Boeing 787",
+         "jambes": "86 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "FRA",
+         "nom": "Aéroport de Francfort",
+         "duree": 85,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1563,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 790,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 09:45",
+       "arrivee": "2027-07-16 05:55",
+       "co2": {
+        "kg": 728,
+        "ecart": -15
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-15 09:45",
+         "arrivee": "2027-07-16 05:55",
+         "duree": 790,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 186",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T19:27:54.767Z"
     }
    },
    "historique": [
     {
      "jour": "2026-12-29",
-     "prix": 1186
+     "prix": 1089
     }
    ],
    "suivi": {
-    "cle": "2027-07-16_2027-07-31",
-    "vu": "2026-12-29T18:38:10.813Z",
-    "prix": [
-     {
-      "jour": "2026-10-30",
-      "prix": 1265
-     },
-     {
-      "jour": "2026-10-31",
-      "prix": 1265
-     },
-     {
-      "jour": "2026-11-01",
-      "prix": 1185
-     },
-     {
-      "jour": "2026-11-02",
-      "prix": 1179
-     },
-     {
-      "jour": "2026-11-03",
-      "prix": 1234
-     },
-     {
-      "jour": "2026-11-04",
-      "prix": 1294
-     },
-     {
-      "jour": "2026-11-05",
-      "prix": 1234
-     },
-     {
-      "jour": "2026-11-06",
-      "prix": 1184
-     },
-     {
-      "jour": "2026-11-07",
-      "prix": 1244
-     },
-     {
-      "jour": "2026-11-08",
-      "prix": 1184
-     },
-     {
-      "jour": "2026-11-09",
-      "prix": 1184
-     },
-     {
-      "jour": "2026-11-10",
-      "prix": 1185
-     },
-     {
-      "jour": "2026-11-11",
-      "prix": 1181
-     },
-     {
-      "jour": "2026-11-12",
-      "prix": 1131
-     },
-     {
-      "jour": "2026-11-13",
-      "prix": 1131
-     },
-     {
-      "jour": "2026-11-14",
-      "prix": 1125
-     },
-     {
-      "jour": "2026-11-15",
-      "prix": 1125
-     },
-     {
-      "jour": "2026-11-16",
-      "prix": 1125
-     },
-     {
-      "jour": "2026-11-17",
-      "prix": 1125
-     },
-     {
-      "jour": "2026-11-18",
-      "prix": 1082
-     },
-     {
-      "jour": "2026-11-19",
-      "prix": 1082
-     },
-     {
-      "jour": "2026-11-20",
-      "prix": 1094
-     },
-     {
-      "jour": "2026-11-21",
-      "prix": 1082
-     },
-     {
-      "jour": "2026-11-22",
-      "prix": 1082
-     },
-     {
-      "jour": "2026-11-23",
-      "prix": 1082
-     },
-     {
-      "jour": "2026-11-24",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-11-25",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-11-26",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-11-27",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-11-28",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-11-29",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-11-30",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-12-01",
-      "prix": 1001
-     },
-     {
-      "jour": "2026-12-02",
-      "prix": 1001
-     },
-     {
-      "jour": "2026-12-03",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-12-04",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-12-05",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-12-06",
-      "prix": 1267
-     },
-     {
-      "jour": "2026-12-07",
-      "prix": 1217
-     },
-     {
-      "jour": "2026-12-08",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-12-09",
-      "prix": 1132
-     },
-     {
-      "jour": "2026-12-10",
-      "prix": 1285
-     },
-     {
-      "jour": "2026-12-11",
-      "prix": 1296
-     },
-     {
-      "jour": "2026-12-12",
-      "prix": 1225
-     },
-     {
-      "jour": "2026-12-13",
-      "prix": 1101
-     },
-     {
-      "jour": "2026-12-14",
-      "prix": 1225
-     },
-     {
-      "jour": "2026-12-15",
-      "prix": 1107
-     },
-     {
-      "jour": "2026-12-16",
-      "prix": 1120
-     },
-     {
-      "jour": "2026-12-17",
-      "prix": 1120
-     },
-     {
-      "jour": "2026-12-18",
-      "prix": 1052
-     },
-     {
-      "jour": "2026-12-19",
-      "prix": 1120
-     },
-     {
-      "jour": "2026-12-20",
-      "prix": 1052
-     },
-     {
-      "jour": "2026-12-21",
-      "prix": 1120
-     },
-     {
-      "jour": "2026-12-22",
-      "prix": 1288
-     },
-     {
-      "jour": "2026-12-23",
-      "prix": 1288
-     },
-     {
-      "jour": "2026-12-24",
-      "prix": 1186
-     },
-     {
-      "jour": "2026-12-25",
-      "prix": 1186
-     },
-     {
-      "jour": "2026-12-26",
-      "prix": 1186
-     },
-     {
-      "jour": "2026-12-27",
-      "prix": 1052
-     },
-     {
-      "jour": "2026-12-28",
-      "prix": 1186
-     },
-     {
-      "jour": "2026-12-29",
-      "prix": 1186
-     }
-    ]
+    "cle": "2027-07-15_2027-07-30",
+    "vu": "2026-12-29T19:27:54.767Z",
+    "prix": []
    },
-   "logement": null
+   "logement": {
+    "nuit": 32,
+    "parChambre": 2,
+    "hotels": [
+     {
+      "nom": "APA Hotel Asakusa Shin-Okachimachi Ekimae",
+      "note": 4.2,
+      "nuit": 32
+     },
+     {
+      "nom": "APA Hotel Asakusa Tawaramachi-Ekimae",
+      "note": 4.1,
+      "nuit": 32
+     },
+     {
+      "nom": "APA Hotel Asakusa Kuramae Kita",
+      "note": 4.3,
+      "nuit": 32
+     }
+    ],
+    "vu": "2026-12-29T19:27:54.767Z"
+   }
   }
  },
  "ailleurs": [
