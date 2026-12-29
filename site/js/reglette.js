@@ -1,6 +1,6 @@
 // Le haut de la page : le prix en grand et la réglette, où chaque cran coûte plus cher mais fait gagner du temps.
 import { creerAchat, majBoutonsDuHaut } from './achat.js';
-import { compromis, trier, utiles } from './choix.js';
+import { compromis, crans } from './choix.js';
 import { detail } from './detail.js';
 import { datesIdeales, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
@@ -9,12 +9,10 @@ import { duree, echapper, escales, euros, periode } from './textes.js';
 import { montrerVerdict } from './veille.js';
 import { tracer } from './voyage.js';
 
-const GAIN_MIN = 0.5; // un cran doit faire gagner au moins une demi-heure
-
 export function preparerReglette() {
-  etat.crans = utiles(trier(toutesLesOffres(), datesIdeales()), { gainMin: GAIN_MIN });
+  etat.crans = crans(toutesLesOffres(), datesIdeales());
   const cout = (vol) => compromis(vol.prix, vol.duree);
-  etat.cran = etat.crans.reduce((mieux, vol, i, crans) => (cout(vol) < cout(crans[mieux]) ? i : mieux), 0);
+  etat.cran = etat.crans.reduce((mieux, vol, i, tous) => (cout(vol) < cout(tous[mieux]) ? i : mieux), 0);
 
   const repere = (balise, texte) => (vol, i) =>
     `<${balise} style="left:${position(i) * 100}%">${texte(vol)}</${balise}>`;

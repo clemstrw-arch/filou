@@ -157,7 +157,7 @@ export function lireVols(json, arrivees) {
   return {
     ...resume(vols[0]),
     direct: direct < 0 ? null : resume(vols[direct]),
-    options: utiles(options, { toujours: options[direct] }).slice(0, OPTIONS_MAX),
+    options: utiles(options, { toujours: [options[direct]] }).slice(0, OPTIONS_MAX),
     habituel: Array.isArray(habituel) && habituel.length === 2 ? habituel : null,
     // Le prix de ces dates, jour par jour, depuis deux mois. Google ne le donne que pour une ville cherchée seule.
     historique: (historique ?? []).map(([secondes, prix]) => ({ jour: jourAParis(secondes * 1000), prix })),
