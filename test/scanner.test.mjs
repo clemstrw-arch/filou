@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { config, deal, faux, jour, now, vol } from './fixtures/aide.mjs';
+import { budget } from '../scan/plan.mjs';
 import { scanner } from '../scan/scanner.mjs';
 import { ErreurBloquante } from '../scan/serpapi.mjs';
 import { ecart } from '../site/js/dates.js';
@@ -236,7 +237,6 @@ const avecTokyo = {
           nuits: { min: 13, max: 15 },
           ideal: { depart: '2027-07-17', retour: '2027-07-31' },
           cle: 'CLE_TOKYO',
-          rechercheMaxParScan: 2,
         }
       : v,
   ),
@@ -262,14 +262,15 @@ test('une ville qui a sa propre clé ne touche pas au quota des autres', async (
   const { appels, api } = espion();
   const r = await lancer(api, { SERPAPI_KEY: 'moi', CLE_TOKYO: 'ami' });
   const deTokyo = appels.filter((a) => a.villes === 'tokyo');
-  assert.equal(deTokyo.length, 2, 'le maximum réglé pour cette ville');
+  const attendu = budget({ total_searches_left: 250, plan_renewal_date: '2027-02-01' }, avecTokyo, jour);
+  assert.equal(deTokyo.length, attendu, 'chaque clé a son propre budget');
   assert.ok(appels.every((a) => a.apiKey === (a.villes === 'tokyo' ? 'ami' : 'moi')));
   assert.equal(deTokyo[0].cle, '2027-07-17_2027-07-31', 'ses propres dates idéales en premier');
   assert.deepEqual(
     r.donnees.quotas.map((q) => [q.villes.join('+'), q.reste]),
     [
-      ['Miami+Los Angeles', 250 - 1 - appels.length + 2],
-      ['Tokyo', 248],
+      ['Miami+Los Angeles', 250 - 1 - appels.length + attendu],
+      ['Tokyo', 250 - attendu],
     ],
   );
   assert.deepEqual(r.donnees.destinations.tokyo.ideal, { depart: '2027-07-17', retour: '2027-07-31' });

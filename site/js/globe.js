@@ -43,7 +43,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
   let vue = { lat: 34, lon: -40 };
   let depuis = vue;
   let cible = vue;
-  let debutRotation = -Infinity;
+  let debutRotation = null; // null : pas de rotation en cours
   let elan = 0;
 
   let trajet = null;
@@ -233,12 +233,14 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
 
   // ---------- L'animation ----------
   function avancerVue(maintenant) {
-    const t = (maintenant - debutRotation) / ROTATION;
     if (calme) {
       vue = cible;
-    } else if (t < 1) {
+    } else if (debutRotation !== null) {
+      // Si le globe n'était pas à l'écran pendant la rotation, il arrive directement au bon endroit.
+      const t = Math.min(1, (maintenant - debutRotation) / ROTATION);
       const k = accelerer(t);
       vue = { lat: depuis.lat + (cible.lat - depuis.lat) * k, lon: depuis.lon + (cible.lon - depuis.lon) * k };
+      if (t === 1) debutRotation = null;
     } else if (Math.abs(elan) > 0.02) {
       vue = { ...vue, lon: vue.lon - elan };
       elan *= 0.94;
@@ -295,7 +297,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
   toile.addEventListener('pointerdown', (e) => {
     doigt = e.clientX;
     elan = 0;
-    debutRotation = -Infinity;
+    debutRotation = null;
     toile.setPointerCapture(e.pointerId);
   });
   toile.addEventListener('pointermove', (e) => {

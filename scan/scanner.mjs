@@ -44,12 +44,8 @@ function compteur(reste) {
 function listerComptes(config, env) {
   const autres = config.destinations.filter((v) => v.cle && env[v.cle]);
   return [
-    { cle: env.SERPAPI_KEY, tour: config.tour, max: config.rechercheMaxParScan, principal: true },
-    ...autres.map((v) => ({
-      cle: env[v.cle],
-      tour: [[v.id]],
-      max: v.rechercheMaxParScan ?? config.rechercheMaxParScan,
-    })),
+    { cle: env.SERPAPI_KEY, tour: config.tour, principal: true },
+    ...autres.map((v) => ({ cle: env[v.cle], tour: [[v.id]] })),
   ];
 }
 
@@ -113,8 +109,7 @@ export async function scanner({
       erreurs.push(`${noms} : ${e.message}`); // un compte en panne n'empêche pas l'autre de chercher
       continue;
     }
-    const reglages = { ...config, rechercheMaxParScan: compte.max };
-    const recherches = compteur(budget(quota, reglages, jour, Math.floor(Number(env.RECHERCHES)) || 0));
+    const recherches = compteur(budget(quota, config, jour, Math.floor(Number(env.RECHERCHES)) || 0));
     log(
       `${noms} : il reste ${quota.total_searches_left} recherches, renouvelées le ${quota.plan_renewal_date ?? '?'}. ` +
         `Déjà utilisées ce mois-ci : ${quota.this_month_usage ?? '?'}. Pour ce scan : ${recherches.reste}.`,

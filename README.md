@@ -52,7 +52,7 @@ Tout se change dans [`config.json`](config.json) :
 | `destinations` | Villes suivies, avec leurs aéroports et leur `seuil` d'alerte en euros |
 | `tour` | Villes cherchées ensemble, et dans quel ordre, avec la clé principale |
 | `cle` | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas |
-| `rechercheMaxParScan` | Recherches maximum par scan. Une ville avec sa propre clé peut avoir son propre maximum |
+| `rechercheMaxParScan` | Recherches maximum par scan, pour chaque clé |
 | `fenetre`, `nuits` | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations` |
 | `ideal` | Dates vérifiées en priorité. Une ville peut avoir les siennes |
 | `remiseMin` | Remise minimale, en %, pour les autres villes |

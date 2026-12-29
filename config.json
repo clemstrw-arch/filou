@@ -10,8 +10,7 @@
       "seuil": 950,
       "nuits": { "min": 13, "max": 15 },
       "ideal": { "depart": "2027-07-17", "retour": "2027-07-31" },
-      "cle": "SERPAPI_KEY_TOKYO",
-      "rechercheMaxParScan": 2
+      "cle": "SERPAPI_KEY_TOKYO"
     }
   ],
   "tour": [["miami", "los-angeles"]],
