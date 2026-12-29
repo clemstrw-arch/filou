@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29T06:44:41.291Z",
+ "maj": "2026-12-29T17:11:21.556Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -12,7 +12,7 @@
   "remiseMin": 40
  },
  "quota": {
-  "reste": 148,
+  "reste": 146,
   "renouvellement": "2027-01-28"
  },
  "destinations": {
@@ -984,15 +984,13 @@
      "duree": 875,
      "de": "ORY",
      "vers": "MIA",
-     "heure": "06:00",
      "direct": {
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 590,
       "de": "CDG",
-      "vers": "MIA",
-      "heure": "16:45"
+      "vers": "MIA"
      },
      "options": [
       {
@@ -1002,13 +1000,14 @@
        "duree": 875,
        "de": "ORY",
        "vers": "MIA",
-       "heure": "06:00",
        "depart": "2027-07-16 06:00",
        "arrivee": "2027-07-16 14:35",
        "co2": {
         "kg": 555,
         "ecart": -15
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "ORY",
@@ -1059,13 +1058,14 @@
        "duree": 735,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "08:05",
        "depart": "2027-07-16 08:05",
        "arrivee": "2027-07-16 14:20",
        "co2": {
         "kg": 683,
-        "ecart": 4
+        "ecart": 5
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -1118,13 +1118,14 @@
        "duree": 590,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "16:45",
        "depart": "2027-07-16 16:45",
        "arrivee": "2027-07-16 20:35",
        "co2": {
         "kg": 453,
-        "ecart": -31
+        "ecart": -30
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -1152,7 +1153,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T17:11:21.556Z"
     },
     "2027-07-16_2027-07-28": {
      "prix": 746,
@@ -1809,7 +1810,7 @@
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-29": {
-     "prix": 580,
+     "prix": 600,
      "compagnie": "Air Serbia",
      "escales": 1,
      "duree": 1615,
@@ -1825,7 +1826,7 @@
      },
      "options": [
       {
-       "prix": 580,
+       "prix": 600,
        "compagnie": "Air Serbia",
        "escales": 1,
        "duree": 1615,
@@ -1981,8 +1982,8 @@
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjlqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-29T06:44:41.291Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-17+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T17:11:21.556Z"
     },
     "2027-07-18_2027-07-27": {
      "prix": 785,
@@ -4818,7 +4819,7 @@
    "historique": [
     {
      "jour": "2026-12-29",
-     "prix": 580
+     "prix": 600
     }
    ],
    "suivi": {
@@ -5792,67 +5793,67 @@
      "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-27": {
-     "prix": 815,
-     "compagnie": "Aer Lingus",
+     "prix": 871,
+     "compagnie": "British Airways + American",
      "escales": 1,
-     "duree": 860,
+     "duree": 845,
      "de": "CDG",
      "vers": "LAX",
-     "heure": "13:15",
      "direct": {
       "prix": 1152,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 685,
       "de": "CDG",
-      "vers": "LAX",
-      "heure": "19:30"
+      "vers": "LAX"
      },
      "options": [
       {
-       "prix": 815,
-       "compagnie": "Aer Lingus",
+       "prix": 871,
+       "compagnie": "British Airways + American",
        "escales": 1,
-       "duree": 860,
+       "duree": 845,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "13:15",
-       "depart": "2027-07-16 13:15",
-       "arrivee": "2027-07-16 18:35",
+       "depart": "2027-07-16 14:30",
+       "arrivee": "2027-07-16 19:35",
        "co2": {
-        "kg": 626,
-        "ecart": -5
+        "kg": 721,
+        "ecart": 11
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
-         "vers": "DUB",
-         "depart": "2027-07-16 13:15",
-         "arrivee": "2027-07-16 14:10",
-         "duree": 115,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 525",
-         "avion": "Airbus A321neo",
-         "jambes": "79 cm",
+         "vers": "LHR",
+         "depart": "2027-07-16 14:30",
+         "arrivee": "2027-07-16 14:55",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 305",
+         "avion": "Airbus A320",
+         "jambes": "74 cm",
          "services": [
-          "In-seat power & USB outlets",
-          "On-demand video"
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
          ],
-         "retards": false
+         "retards": true
         },
         {
-         "de": "DUB",
+         "de": "LHR",
          "vers": "LAX",
-         "depart": "2027-07-16 15:25",
-         "arrivee": "2027-07-16 18:35",
+         "depart": "2027-07-16 16:25",
+         "arrivee": "2027-07-16 19:35",
          "duree": 670,
-         "compagnie": "Aer Lingus",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
-         "numero": "EI 69",
-         "avion": "Airbus A330",
+         "compagnie": "American",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AA.png",
+         "numero": "AA 135",
+         "avion": "Boeing 777",
          "jambes": "79 cm",
          "services": [
+          "Wi-Fi for a fee",
           "In-seat power & USB outlets",
           "On-demand video"
          ],
@@ -5861,9 +5862,9 @@
        ],
        "correspondances": [
         {
-         "id": "DUB",
-         "nom": "Aéroport international de Dublin",
-         "duree": 75,
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
          "nuit": false
         }
        ]
@@ -5875,13 +5876,14 @@
        "duree": 685,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "19:30",
        "depart": "2027-07-16 19:30",
        "arrivee": "2027-07-16 21:55",
        "co2": {
         "kg": 574,
-        "ecart": -13
+        "ecart": -12
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -5906,7 +5908,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T17:11:21.556Z"
     },
     "2027-07-16_2027-07-28": {
      "prix": 822,
@@ -6409,15 +6411,13 @@
      "duree": 860,
      "de": "CDG",
      "vers": "LAX",
-     "heure": "13:15",
      "direct": {
       "prix": 1152,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 695,
       "de": "CDG",
-      "vers": "LAX",
-      "heure": "09:05"
+      "vers": "LAX"
      },
      "options": [
       {
@@ -6427,13 +6427,14 @@
        "duree": 860,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "13:15",
        "depart": "2027-07-17 13:15",
        "arrivee": "2027-07-17 18:35",
        "co2": {
         "kg": 626,
-        "ecart": -5
+        "ecart": -4
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -6486,13 +6487,14 @@
        "duree": 695,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "09:05",
        "depart": "2027-07-17 09:05",
        "arrivee": "2027-07-17 11:40",
        "co2": {
         "kg": 675,
-        "ecart": 3
+        "ecart": 4
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -6513,82 +6515,11 @@
         }
        ],
        "correspondances": []
-      },
-      {
-       "prix": 1483,
-       "compagnie": "Air France",
-       "escales": 0,
-       "duree": 685,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "19:30",
-       "depart": "2027-07-17 19:30",
-       "arrivee": "2027-07-17 21:55",
-       "co2": {
-        "kg": 574,
-        "ecart": -13
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-17 19:30",
-         "arrivee": "2027-07-17 21:55",
-         "duree": 685,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 26",
-         "avion": "Airbus A350",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      },
-      {
-       "prix": 1908,
-       "compagnie": "Air Tahiti Nui",
-       "escales": 0,
-       "duree": 675,
-       "de": "CDG",
-       "vers": "LAX",
-       "heure": "12:05",
-       "depart": "2027-07-17 12:05",
-       "arrivee": "2027-07-17 14:20",
-       "co2": {
-        "kg": 492,
-        "ecart": -25
-       },
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "LAX",
-         "depart": "2027-07-17 12:05",
-         "arrivee": "2027-07-17 14:20",
-         "duree": 675,
-         "compagnie": "Air Tahiti Nui",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TN.png",
-         "numero": "TN 7",
-         "avion": "Boeing 787",
-         "jambes": "79 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
       }
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-17+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:15:36.582Z"
+     "vu": "2026-12-29T17:11:21.556Z"
     },
     "2027-07-18_2027-07-27": {
      "prix": 815,
