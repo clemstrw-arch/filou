@@ -39,14 +39,28 @@ const premierDuMoisSuivant = (jour) => `${ajouter(`${jour.slice(0, 8)}01`, 32).s
 // Combien de recherches ce scan peut dépenser sans vider le quota avant son renouvellement.
 // "demande" permet de lancer à la main un scan plus gros, par exemple pour remplir le calendrier.
 export function budget(compte, config, jour, demande = 0) {
-  const quota = compte.total_searches_left ?? compte.plan_searches_left ?? 0;
-  const cetteHeure = (compte.account_rate_limit_per_hour ?? Infinity) - (compte.this_hour_searches ?? 0);
+  const { quota, cetteHeure, scans } = etatDuCompte(compte, config, jour);
   const possible = Math.max(0, Math.min(quota, cetteHeure));
   if (demande > 0) return Math.min(demande, possible);
-  const jours = Math.max(1, ecart(jour, compte.plan_renewal_date || premierDuMoisSuivant(jour)));
-  const parScan = Math.floor(quota / (jours * config.scansParJour));
   // S'il reste peu de quota, on fait quand même une recherche tant qu'il y en a.
-  return Math.min(config.rechercheMaxParScan, possible, Math.max(1, parScan));
+  return Math.min(config.rechercheMaxParScan, possible, Math.max(1, Math.floor(quota / scans)));
+}
+
+// Ce qu'on peut dépenser pour les logements : le quota, moins les vols à chercher d'ici son renouvellement.
+// "faites" : les recherches déjà faites par ce scan.
+export function surplus(compte, config, jour, faites) {
+  const { quota, cetteHeure, scans } = etatDuCompte(compte, config, jour);
+  const libre = quota - scans * config.rechercheMaxParScan;
+  return Math.max(0, Math.min(libre, cetteHeure) - faites);
+}
+
+function etatDuCompte(compte, config, jour) {
+  const jours = Math.max(1, ecart(jour, compte.plan_renewal_date || premierDuMoisSuivant(jour)));
+  return {
+    quota: compte.total_searches_left ?? compte.plan_searches_left ?? 0,
+    cetteHeure: (compte.account_rate_limit_per_hour ?? Infinity) - (compte.this_hour_searches ?? 0),
+    scans: jours * config.scansParJour, // d'ici le renouvellement
+  };
 }
 
 // Choisit les prochaines dates à vérifier : les dates idéales et le meilleur prix connu de chaque ville

@@ -8,7 +8,7 @@ import { echapper } from './textes.js';
 const PHOTOS = {
   miami: {
     alt: 'Cabane de sauveteurs violette et orange sur la plage de Miami Beach',
-    cadre: '44%', // partie de la photo gardée sur un écran étroit
+    cadre: '44%', // partie de la photo gardée quand elle dépasse : en largeur, puis en hauteur
     fuseau: 'America/New_York',
     auteur: 'Radomianin',
     page: 'https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg',
@@ -24,7 +24,19 @@ const PHOTOS = {
     licence: 'CC BY-SA 3.0',
     texteLicence: 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr',
   },
+  tokyo: {
+    alt: 'La pagode et la porte rouge du temple Senso-ji, éclairées la nuit',
+    cadre: '3% 2%',
+    fuseau: 'Asia/Tokyo',
+    auteur: 'DimiTalen', // photo éclaircie
+    page: 'https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg',
+    licence: 'CC0',
+    texteLicence: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr',
+  },
 };
+
+// Ce qu'il faut pour montrer la photo d'une ville ailleurs dans la page. null si elle n'en a pas.
+export const photoDe = (ville) => PHOTOS[ville] && { ...PHOTOS[ville], petite: `photos/${ville}-900.webp` };
 
 function creerImage(ville, { alt, cadre }) {
   const image = new Image();
@@ -32,7 +44,7 @@ function creerImage(ville, { alt, cadre }) {
   image.alt = alt;
   image.loading = 'lazy';
   image.decoding = 'async';
-  image.style.objectPosition = `${cadre} 50%`;
+  image.style.objectPosition = cadre;
   image.addEventListener('load', () => image.classList.add('prete'));
   image.sizes = 'max(100vw, 117vh)';
   image.srcset = `photos/${ville}-900.webp 900w, photos/${ville}-1800.webp 1800w`;
@@ -42,6 +54,9 @@ function creerImage(ville, { alt, cadre }) {
 
 const lienExterne = (url, texte) =>
   `<a href="${echapper(url)}" target="_blank" rel="noopener noreferrer">${echapper(texte)}</a>`;
+
+export const creditPhoto = (photo) =>
+  `${lienExterne(photo.page, photo.auteur)}, ${lienExterne(photo.texteLicence, photo.licence)}`;
 
 export function montrerPhoto() {
   const photo = PHOTOS[etat.ville];
@@ -53,8 +68,7 @@ export function montrerPhoto() {
     image.classList.toggle('active', active);
     image.setAttribute('aria-hidden', !active);
   }
-  $('#credit').innerHTML =
-    `Photo : ${lienExterne(photo.page, photo.auteur)}, ${lienExterne(photo.texteLicence, photo.licence)}`;
+  $('#credit').innerHTML = `Photo : ${creditPhoto(photo)}`;
   heureSurPlace();
 }
 

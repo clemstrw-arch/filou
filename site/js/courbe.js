@@ -1,13 +1,28 @@
-// La courbe du meilleur prix, jour après jour. Le doigt ou les flèches du clavier montrent chaque valeur.
-import { enMs } from './dates.js';
+// La courbe du prix, jour après jour. Le doigt ou les flèches du clavier montrent chaque valeur.
+import { datesDe, enMs, jourAParis } from './dates.js';
 import { destination } from './etat.js';
 import { $, borner } from './page.js';
 import { dateCourte, euros } from './textes.js';
 
 const MARGES = { haut: 26, bas: 32, gauche: 8, droite: 58 };
 
+// Google connaît deux mois de prix pour les meilleures dates. Sinon, on montre ce que Filou a relevé lui-même.
+function choisirCourbe() {
+  const { historique, suivi, paires } = destination();
+  if (!(suivi?.prix.length > 1)) return { titre: 'Le meilleur prix, jour après jour', points: historique };
+  const [depart, retour] = datesDe(suivi.cle);
+  const titre = `Du ${dateCourte(depart)} au ${dateCourte(retour)} : le prix depuis deux mois`;
+  // Filou revérifie ces dates plus souvent que Google n'est interrogé sur leur historique.
+  const { prix, vu } = paires[suivi.cle] ?? {};
+  const releve = prix && { jour: jourAParis(Date.parse(vu)), prix };
+  if (!releve || releve.jour <= suivi.prix.at(-1).jour) return { titre, points: suivi.prix };
+  return { titre, points: [...suivi.prix, releve] };
+}
+
 export function montrerCourbe() {
-  const { historique: points, seuil } = destination();
+  const { seuil } = destination();
+  const { titre, points } = choisirCourbe();
+  $('#titre-courbe').textContent = titre;
   $('#histoire').hidden = points.length < 2;
   if (points.length < 2) return;
 
@@ -39,7 +54,7 @@ export function montrerCourbe() {
   const resume = (p) => `${dateCourte(p.jour)}, ${euros(p.prix)}`;
 
   boite.innerHTML = `
-    <svg role="img" aria-label="Meilleur prix du ${resume(premier)}, au ${resume(dernier)}">
+    <svg role="img" aria-label="Prix du ${resume(premier)}, au ${resume(dernier)}">
       ${reperes.map((p) => repere(p)).join('')}
       ${repere(seuil, 'fort')}
       <text x="${MARGES.gauche}" y="${y(seuil) + 20}">Ton seuil d'alerte</text>
@@ -50,7 +65,7 @@ export function montrerCourbe() {
     </svg>
     <div class="bulle" hidden></div>`;
   $('#chiffres').innerHTML = `<table>
-    <thead><tr><th>Jour</th><th>Meilleur prix</th></tr></thead>
+    <thead><tr><th>Jour</th><th>Prix</th></tr></thead>
     <tbody>${[...points]
       .reverse()
       .map((p) => `<tr><td>${dateCourte(p.jour)}</td><td>${euros(p.prix)}</td></tr>`)

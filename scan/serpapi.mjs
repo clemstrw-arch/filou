@@ -1,12 +1,13 @@
 // Lecture de Google Flights par SerpApi. Doc : https://serpapi.com/google-flights-api
 import { utiles } from '../site/js/choix.js';
+import { jourAParis } from '../site/js/dates.js';
 
 const BASE = 'https://serpapi.com';
 const OPTIONS_MAX = 5; // vols gardés par date
 
 export class ErreurBloquante extends Error {}
 
-async function lire(chemin, params, apiKey) {
+export async function lire(chemin, params, apiKey) {
   const url = `${BASE}${chemin}?${new URLSearchParams({ ...params, api_key: apiKey })}`;
   let reponse;
   try {
@@ -102,6 +103,15 @@ function lireCo2(emissions) {
   return { kg: Math.round(emissions.this_flight / 1000), ecart: emissions.difference_percent ?? null };
 }
 
+// Google décrit les conditions du billet en anglais. null : il n'en dit rien.
+// Il annonce parfois "Full refund" sur les tarifs les moins chers, ce qui paraît douteux : on ne l'affiche pas.
+function lireConditions(phrases = []) {
+  const dit = (regle) => phrases.some((p) => regle.test(p));
+  let valise = null;
+  if (dit(/checked bag/i)) valise = dit(/checked bag.*(fee|not )|no checked bag/i) ? 'payante' : 'comprise';
+  return { valise, nonRemboursable: dit(/non-refundable/i) };
+}
+
 // Tout ce que Google sait du trajet aller. Le retour demanderait une deuxième recherche.
 function details(v) {
   return {
@@ -109,6 +119,7 @@ function details(v) {
     depart: v.flights[0].departure_airport.time ?? null,
     arrivee: v.flights.at(-1).arrival_airport.time ?? null,
     co2: lireCo2(v.carbon_emissions),
+    ...lireConditions(v.extensions),
     vols: v.flights.map((x) => ({
       de: x.departure_airport.id,
       vers: x.arrival_airport.id,
@@ -142,12 +153,14 @@ export function lireVols(json, arrivees) {
 
   const options = vols.map(details);
   const direct = options.findIndex((o) => o.escales === 0);
-  const habituel = json.price_insights?.typical_price_range;
+  const { typical_price_range: habituel, price_history: historique } = json.price_insights ?? {};
   return {
     ...resume(vols[0]),
     direct: direct < 0 ? null : resume(vols[direct]),
     options: utiles(options, { toujours: options[direct] }).slice(0, OPTIONS_MAX),
     habituel: Array.isArray(habituel) && habituel.length === 2 ? habituel : null,
+    // Le prix de ces dates, jour par jour, depuis deux mois. Google ne le donne que pour une ville cherchée seule.
+    historique: (historique ?? []).map(([secondes, prix]) => ({ jour: jourAParis(secondes * 1000), prix })),
     lien: lienGoogle(json.search_metadata?.google_flights_url),
   };
 }

@@ -1,6 +1,6 @@
-// Choisit ce qui mérite une alerte, puis l'envoie sur Discord.
+// Choisit ce qui mérite une alerte, écrit les messages et les envoie sur Discord.
 import { cle, JOUR } from '../site/js/dates.js';
-import { dateMoyenne, duree, escales } from '../site/js/textes.js';
+import { dateMoyenne, duree, escales, texteQuotas } from '../site/js/textes.js';
 
 const REPOS = 7 * JOUR; // pas deux fois la même alerte en une semaine...
 const BAISSE = 10; // ...sauf si le prix a encore perdu 10 €
@@ -15,6 +15,7 @@ const CARTE_SANS_LIENS = 400;
 
 const ROSE = 0xff4f8b;
 const VERT = 0x007f86;
+const JAUNE = 0xffe04a;
 
 export function choisirAlertes({ suivies, ailleurs }, deja, { remiseMin }, maintenant) {
   const nouvelle = ({ id, prix }) => {
@@ -43,13 +44,16 @@ function description(v) {
   return `${dateMoyenne(v.depart)} → ${dateMoyenne(v.retour)}\n${vol.filter(Boolean).join(' · ')}${direct}`;
 }
 
-export function messageDiscord({ suivies, ailleurs }) {
+const liensDe = (v) =>
+  [v.lien && `[Voir l'offre](${v.lien})`, v.page && `[Voir sur Filou](${v.page})`].filter(Boolean).join(' · ');
+
+const message = (content, embeds) => ({ username: 'Filou', content, embeds, allowed_mentions: { parse: [] } });
+
+export function messageAlerte({ suivies, ailleurs }) {
   let place = PLACE;
   // Le titre d'une carte mène toujours à l'offre. Les liens écrits en dessous s'ajoutent s'il reste de la place.
   const liens = (v) => {
-    const texte = [v.lien && `[Voir l'offre](${v.lien})`, v.page && `[Voir sur Filou](${v.page})`]
-      .filter(Boolean)
-      .join(' · ');
+    const texte = liensDe(v);
     if (!texte || texte.length + CARTE_SANS_LIENS > place) return '';
     place -= texte.length;
     return `\n${texte}`;
@@ -60,23 +64,47 @@ export function messageDiscord({ suivies, ailleurs }) {
     description: description(v).slice(0, 300) + liens(v),
     color: couleur,
   });
-  return {
-    username: 'Filou',
-    content: `**${resume(suivies[0] ?? ailleurs[0])}** · vérifie vite, les prix bougent.`,
-    embeds: [...suivies.map(carte(ROSE)), ...ailleurs.map(carte(VERT))],
-    allowed_mentions: { parse: [] },
+  return message(`**${resume(suivies[0] ?? ailleurs[0])}** · vérifie vite, les prix bougent.`, [
+    ...suivies.map(carte(ROSE)),
+    ...ailleurs.map(carte(VERT)),
+  ]);
+}
+
+// Le point de la semaine : le meilleur vol de chaque ville avec l'avis de Filou, puis les meilleurs plans ailleurs.
+// "avant" est le prix du même vol il y a une semaine, s'il est connu.
+export function messageResume({ villes, ailleurs, quotas }) {
+  const evolution = ({ prix, avant }) => {
+    if (avant == null) return '';
+    if (prix === avant) return '\nMême prix que la semaine dernière.';
+    return `\n${Math.abs(prix - avant)} € de ${prix < avant ? 'moins' : 'plus'} que la semaine dernière.`;
   };
+  const cartes = villes.map((v) => ({
+    title: `${v.ville} à ${v.prix} € : ${v.avis.titre.toLowerCase()}`,
+    url: v.lien ?? undefined,
+    description: `${v.avis.raison}${evolution(v)}\n\n${description(v)}\n${liensDe(v)}`,
+    color: v.avis.acheter ? VERT : ROSE,
+  }));
+  if (ailleurs.length) {
+    const plans = ailleurs.slice(0, 3).map((v) => {
+      const nom = v.lien ? `[${v.ville}](${v.lien})` : v.ville;
+      return `${nom} à ${v.prix} €${v.remise ? ` (−${v.remise} %)` : ''}, ${dateMoyenne(v.depart)} → ${dateMoyenne(v.retour)}`;
+    });
+    cartes.push({ title: 'Ailleurs, aux mêmes dates', description: plans.join('\n'), color: JAUNE });
+  }
+  const reste = texteQuotas(quotas);
+  if (reste) cartes.at(-1).footer = { text: reste };
+  return message('**Le point de la semaine**', cartes);
 }
 
 // Renvoie false si Discord n'est pas configuré. L'adresse du webhook est secrète : jamais dans un message d'erreur.
-export async function envoyer(choix, webhook) {
+export async function envoyer(message, webhook) {
   if (!webhook) return false;
   let reponse;
   try {
     reponse = await fetch(webhook, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(messageDiscord(choix)),
+      body: JSON.stringify(message),
       signal: AbortSignal.timeout(20000),
     });
   } catch (e) {

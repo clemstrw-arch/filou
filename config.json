@@ -1,10 +1,48 @@
 {
   "departs": ["CDG", "ORY"],
   "destinations": [
-    { "id": "miami", "nom": "Miami", "arrivees": ["MIA", "FLL"], "seuil": 650, "nuits": { "min": 9, "max": 12 } },
-    { "id": "los-angeles", "nom": "Los Angeles", "arrivees": ["LAX"], "seuil": 680, "nuits": { "min": 9, "max": 12 } }
+    {
+      "id": "miami",
+      "nom": "Miami",
+      "arrivees": ["MIA", "FLL"],
+      "seuil": 650,
+      "nuits": { "min": 9, "max": 12 },
+      "quartiers": [
+        { "id": "south-beach", "nom": "South Beach", "centre": [25.7826, -80.1341] },
+        { "id": "brickell", "nom": "Brickell", "centre": [25.7602, -80.1959], "rayon": 1 },
+        { "id": "downtown", "nom": "Downtown", "centre": [25.7743, -80.1937], "rayon": 1 }
+      ]
+    },
+    {
+      "id": "los-angeles",
+      "nom": "Los Angeles",
+      "arrivees": ["LAX"],
+      "seuil": 680,
+      "nuits": { "min": 9, "max": 12 },
+      "quartiers": [
+        { "id": "hollywood", "nom": "Hollywood", "centre": [34.1016, -118.3267] },
+        { "id": "west-hollywood", "nom": "West Hollywood", "centre": [34.09, -118.3617] },
+        { "id": "santa-monica", "nom": "Santa Monica", "centre": [34.0195, -118.4912] }
+      ]
+    },
+    {
+      "id": "tokyo",
+      "nom": "Tokyo",
+      "arrivees": ["HND", "NRT"],
+      "seuil": 1060,
+      "nuits": { "min": 13, "max": 15 },
+      "ideal": { "depart": "2027-07-17", "retour": "2027-07-31" },
+      "cle": "SERPAPI_KEY_TOKYO",
+      "rechercheMaxParScan": 2,
+      "quartiers": [
+        { "id": "shinjuku", "nom": "Shinjuku", "centre": [35.6896, 139.7006] },
+        { "id": "shibuya", "nom": "Shibuya", "centre": [35.658, 139.7016] },
+        { "id": "asakusa", "nom": "Asakusa", "centre": [35.7148, 139.7967] }
+      ]
+    }
   ],
   "tour": [["miami", "los-angeles"]],
+  "logement": { "cle": "SERPAPI_KEY_TOKYO", "personnes": 2 },
   "fenetre": { "debut": "2027-07-15", "fin": "2027-07-31" },
   "nuits": { "min": 7, "max": 14 },
   "ideal": { "depart": "2027-07-17", "retour": "2027-07-27" },

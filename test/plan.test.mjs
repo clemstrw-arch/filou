@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { config, jour, lire, now } from './fixtures/aide.mjs';
 import { budget, choisirPaire, fenetresDeals, paires } from '../scan/plan.mjs';
 import { ajouter, ecart } from '../site/js/dates.js';
@@ -8,8 +9,11 @@ test('les réglages du site sont cohérents', () => {
   const c = lire('../../config.json');
   assert.deepEqual(
     [...new Set(c.tour.flat())].sort(),
-    c.destinations.map((v) => v.id).sort(),
-    'chaque ville doit être dans "tour"',
+    c.destinations
+      .filter((v) => !v.cle)
+      .map((v) => v.id)
+      .sort(),
+    'chaque ville sans clé à elle doit être dans "tour"',
   );
   for (const v of c.destinations)
     assert.ok(v.nom && v.seuil > 0 && v.arrivees.every((a) => /^[A-Z]{3}$/.test(a)), v.id);
@@ -17,10 +21,14 @@ test('les réglages du site sont cohérents', () => {
     const durees = groupe.map((id) => JSON.stringify(c.destinations.find((v) => v.id === id).nuits ?? c.nuits));
     assert.equal(new Set(durees).size, 1, 'des villes cherchées ensemble doivent avoir la même durée');
   }
-  assert.ok(
-    paires(c).some((p) => p.cle === `${c.ideal.depart}_${c.ideal.retour}`),
-    'les dates idéales doivent tenir dans la fenêtre',
-  );
+  const workflow = readFileSync(new URL('../.github/workflows/filou.yml', import.meta.url), 'utf8');
+  for (const { id, nuits = c.nuits, ideal = c.ideal, cle } of c.destinations) {
+    assert.ok(
+      paires({ fenetre: c.fenetre, nuits }).some((p) => p.cle === `${ideal.depart}_${ideal.retour}`),
+      `${id} : les dates idéales doivent tenir dans la fenêtre`,
+    );
+    if (cle) assert.ok(workflow.includes(`${cle}: \${{ secrets.${cle} }}`), `${cle} doit être transmis au scan`);
+  }
 });
 
 test('toutes les paires tiennent dans la fenêtre et la durée', () => {

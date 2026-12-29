@@ -12,14 +12,16 @@ export const etat = {
 export const destination = () => etat.donnees.destinations[etat.ville];
 export const volAffiche = () => etat.crans[etat.cran];
 
-export function datesIdeales() {
-  const { depart, retour } = etat.donnees.reglages.ideal;
+// Les fonctions suivantes parlent de la ville affichée, sauf si on leur en donne une autre.
+export function datesIdeales(ville = destination()) {
+  const { depart, retour } = ville.ideal ?? etat.donnees.reglages.ideal;
   return cle(depart, retour);
 }
 
 // Les vols connus pour des dates, du moins cher au plus cher.
-export function offres(cle) {
-  const { options = [], lien, vu, habituel } = destination().paires[cle] ?? {};
+export function offres(cle, ville = destination()) {
+  const { options = [], lien, vu, habituel } = ville.paires[cle] ?? {};
   return options.map((vol) => ({ ...vol, cle, lien, vu, habituel }));
 }
-export const toutesLesOffres = () => Object.keys(destination().paires).flatMap(offres);
+export const toutesLesOffres = (ville = destination()) =>
+  Object.keys(ville.paires).flatMap((cle) => offres(cle, ville));

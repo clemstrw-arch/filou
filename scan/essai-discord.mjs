@@ -1,5 +1,5 @@
 // Envoie une fausse alerte, signalée comme telle, pour vérifier le salon Discord.
-import { envoyer } from './alertes.mjs';
+import { envoyer, messageAlerte } from './alertes.mjs';
 
 const essai = {
   ville: 'Test, Miami',
@@ -15,7 +15,7 @@ const essai = {
 };
 
 try {
-  const envoye = await envoyer({ suivies: [essai], ailleurs: [] }, process.env.DISCORD_WEBHOOK);
+  const envoye = await envoyer(messageAlerte({ suivies: [essai], ailleurs: [] }), process.env.DISCORD_WEBHOOK);
   console.log(envoye ? 'Alerte de test envoyée sur Discord.' : '::warning::DISCORD_WEBHOOK manque. Voir le README.');
 } catch (e) {
   console.log(`::error::${e.message}`);

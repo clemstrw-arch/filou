@@ -9,6 +9,7 @@ import {
   ouvrirVols,
 } from './calendrier.js';
 import { montrerCourbe } from './courbe.js';
+import { ouvrirDuelPartage, preparerDuel } from './duel.js';
 import { destination, etat, offres } from './etat.js';
 import { montrerEtapes } from './etapes.js';
 import { brancherFeuille } from './feuille.js';
@@ -16,7 +17,7 @@ import { codeVol, lireAdresse } from './offre.js';
 import { $, $$, memoire, segment } from './page.js';
 import { heureSurPlace, montrerPhoto } from './photo.js';
 import { allerAuCran, brancherReglette, preparerReglette } from './reglette.js';
-import { depuis, echapper } from './textes.js';
+import { depuis, echapper, texteQuotas } from './textes.js';
 import { majRebours, montrerSeuil, preparerRebours } from './veille.js';
 import { demarrerGlobe } from './voyage.js';
 
@@ -68,15 +69,16 @@ function ouvrirVolPartage() {
 
 async function demarrer() {
   etat.donnees = await chargerPrix();
-  const { destinations, maj } = etat.donnees;
+  const { destinations, maj, quotas } = etat.donnees;
   $('#villes').innerHTML = Object.entries(destinations)
     .map(([id, ville]) => `<button type="button" data-v="${echapper(id)}">${echapper(ville.nom)}</button>`)
     .join('');
-  $('#etat').textContent = `Dernier scan ${depuis(maj)}.`;
+  $('#etat').textContent = [`Dernier scan ${depuis(maj)}.`, texteQuotas(quotas)].join(' ');
 
   const derniere = memoire.lire('ville');
   segment($('#villes'), derniere in destinations ? derniere : Object.keys(destinations)[0], choisirVille);
   segment($('#tri'), 'remise', montrerAilleurs);
+  preparerDuel();
   montrerEtapes();
   preparerRebours();
   setInterval(() => {
@@ -89,8 +91,9 @@ async function demarrer() {
   brancherFeuille();
   brancherAchats();
   new ResizeObserver(montrerCourbe).observe($('#histoire').parentElement);
-  ouvrirVolPartage();
-  addEventListener('hashchange', ouvrirVolPartage);
+  const ouvrirLien = () => ouvrirDuelPartage() || ouvrirVolPartage();
+  ouvrirLien();
+  addEventListener('hashchange', ouvrirLien);
 }
 
 // Une vieille version du site gardée en mémoire par le navigateur ne sait pas toujours lire les prix récents.

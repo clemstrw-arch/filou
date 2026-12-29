@@ -208,11 +208,11 @@ input {
   position: relative;
   border: 0;
   background: none;
-  padding: 0 clamp(13px, 3.8vw, 20px);
+  padding: 0 clamp(8px, 3.4vw, 20px);
   min-height: 44px;
   border-radius: 99px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: clamp(14px, 4.1vw, 16px); /* trois villes doivent tenir sur un petit téléphone */
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.25s;
@@ -622,6 +622,12 @@ h1 svg {
 .faits dd {
   font: 700 22px/1.25 var(--titre);
 }
+.faits .voir {
+  font:
+    400 15px/1.6 Figtree,
+    system-ui,
+    sans-serif;
+}
 .note {
   color: var(--doux);
   font-size: 15px;
@@ -897,6 +903,9 @@ h1 svg {
 .total:empty {
   display: none;
 }
+.avis b {
+  font: 800 20px/1.2 var(--titre);
+}
 .total b {
   font: 800 24px/1.2 var(--titre);
 }
@@ -1064,8 +1073,20 @@ h1 svg {
   background: var(--soleil);
 }
 .vert-fond {
+  container-type: inline-size;
   background: var(--vert);
   color: #fff;
+}
+.vert-fond strong {
+  font-size: min(26cqi, clamp(38px, 6vw, 64px)); /* "10:44:29" doit tenir dans la tuile */
+}
+.reponse {
+  margin-top: 10px;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.reponse strong {
+  margin-bottom: 8px;
 }
 .echelle {
   position: relative;
@@ -1200,8 +1221,280 @@ summary {
   border-bottom: 1px solid var(--trait);
 }
 
+/* ---------- Le duel ---------- */
+.duel {
+  padding: 0;
+  overflow: hidden;
+}
+.coins {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.coin {
+  position: relative;
+  height: clamp(190px, 27vw, 320px);
+  overflow: hidden;
+  background: var(--vert);
+  color: #fff;
+  cursor: pointer;
+}
+.coin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coin::after {
+  content: '';
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(#2a061f00, #2a061f94);
+}
+.coin > span {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: 800 clamp(22px, 6.2vw, 40px)/1.1 var(--titre);
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 12px #2a061fb3;
+}
+.coin svg {
+  flex: none;
+  width: 0.8em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* La vraie liste est invisible et couvre la photo : toucher n'importe où ouvre le choix du téléphone. */
+.coin select {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.coin:has(:focus-visible) {
+  outline: 4px solid var(--soleil);
+  outline-offset: -8px;
+}
+.score {
+  position: absolute;
+  z-index: 3;
+  top: 32%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 84px;
+  height: 84px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: var(--soleil);
+  font: 800 28px/1 var(--titre);
+  pointer-events: none;
+}
+.score i {
+  font: 700 14px/1 var(--titre);
+}
+.points {
+  margin: 0;
+  padding: 10px clamp(12px, 3vw, 32px) 0;
+  list-style: none;
+}
+.points li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--trait);
+  text-align: center;
+}
+.points h3 {
+  grid-column: 1/-1;
+  font:
+    600 15px/1.3 Figtree,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--doux);
+}
+.points b {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 99px;
+  font: 800 clamp(20px, 5.6vw, 28px)/1.15 var(--titre);
+  letter-spacing: -0.02em;
+}
+.points .gagne b {
+  background: var(--soleil);
+}
+.points small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--doux);
+  text-wrap: balance;
+}
+.points small:empty {
+  display: none;
+}
+.resultat {
+  padding: 24px clamp(20px, 3vw, 32px) 20px;
+  text-align: center;
+  text-wrap: balance;
+}
+.resultat strong {
+  display: block;
+  margin-bottom: 6px;
+  font: 800 clamp(28px, 6vw, 44px)/1.05 var(--titre);
+  letter-spacing: -0.02em;
+}
+.resultat small {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--doux);
+}
+.reglages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(8px, 2vw, 22px);
+}
+.reglages .bascule {
+  gap: 6px;
+}
+.quartier {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0 auto 8px;
+  padding: 4px 10px 4px 14px;
+  border-radius: 99px;
+  background: var(--fond);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.quartier span {
+  min-width: 0;
+}
+.quartier svg {
+  flex: none;
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.quartier select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.quartier:has(:focus-visible) {
+  outline: 3px solid var(--vif);
+  outline-offset: 2px;
+}
+#logements {
+  margin: 0 clamp(12px, 3vw, 32px) 22px;
+}
+.exemples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+.exemples h4 {
+  margin: 0 0 8px;
+  font: 700 18px/1.2 var(--titre);
+}
+.exemples ul {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.exemples li {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+/* Certains noms d'Airbnb sont interminables. */
+.exemples li a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.exemples small {
+  display: block;
+  font-size: 14px;
+  color: var(--doux);
+}
+.exemples p {
+  margin: 0;
+  font-size: 15px;
+}
+.exemples p a {
+  display: inline-block;
+  padding: 8px 0;
+}
+.duel .deux-boutons,
+.duel > .partage {
+  width: min(100% - 40px, 520px);
+  margin: 0 auto 10px;
+}
+.duel .deux-boutons {
+  grid-template-columns: 1fr 1fr;
+}
+.duel .deux-boutons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 6px 12px;
+  background: var(--fond);
+  line-height: 1.2;
+}
+.duel > .partage {
+  display: flex;
+  max-width: none;
+}
+.duel .note {
+  max-width: 60ch;
+  margin: 12px auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+.duel .note:last-child {
+  padding-bottom: 24px;
+}
+
 /* ---------- Ailleurs ---------- */
-#tri {
+#tri,
+#logement {
   background: #fff;
   border-radius: 99px;
 }

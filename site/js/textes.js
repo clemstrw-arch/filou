@@ -30,6 +30,7 @@ function format(options) {
 }
 export const dateLongue = format({ weekday: 'long', day: 'numeric', month: 'long' }); // samedi 17 juillet
 export const dateMoyenne = format({ weekday: 'short', day: 'numeric', month: 'short' }); // sam. 17 juil.
+export const dateSimple = format({ day: 'numeric', month: 'long' }); // 17 juillet
 export const dateCourte = format({ day: 'numeric', month: 'short' }); // 17 juil.
 const jourLong = format({ weekday: 'long', day: 'numeric' }); // samedi 17
 export const jourCourt = format({ weekday: 'short', day: 'numeric' }); // sam. 17
@@ -37,4 +38,23 @@ export const jourCourt = format({ weekday: 'short', day: 'numeric' }); // sam. 1
 export function periode(cle) {
   const [depart, retour] = datesDe(cle);
   return `Du ${jourLong(depart)} au ${dateLongue(retour)}`;
+}
+
+// "15 au 27 juillet"
+export function dates(cle) {
+  const [depart, retour] = datesDe(cle);
+  const memeMois = depart.slice(0, 7) === retour.slice(0, 7);
+  return `${memeMois ? Number(depart.slice(8)) : dateSimple(depart)} au ${dateSimple(retour)}`;
+}
+
+// "Miami, Los Angeles et Tokyo"
+export const enumerer = (mots) => (mots.length > 1 ? `${mots.slice(0, -1).join(', ')} et ${mots.at(-1)}` : mots[0]);
+
+// Les recherches qu'il reste. Une ville qui a sa propre clé a son propre quota.
+export function texteQuotas(quotas) {
+  if (!quotas?.length) return '';
+  const texte = ({ villes, reste, renouvellement }) =>
+    `${reste}${quotas.length > 1 ? ` pour ${enumerer(villes)}` : ''}` +
+    (renouvellement ? ` jusqu'au ${dateSimple(renouvellement)}` : '');
+  return `Recherches restantes : ${quotas.map(texte).join(', ')}.`;
 }
