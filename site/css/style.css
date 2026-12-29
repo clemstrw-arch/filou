@@ -1376,12 +1376,6 @@ summary::after {
 }
 
 /* ---------- Le duel ---------- */
-.reglages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px clamp(8px, 2vw, 22px);
-  align-items: center;
-}
 .duel {
   padding: 0;
   overflow: hidden;
@@ -1422,7 +1416,7 @@ summary::after {
   letter-spacing: -0.02em;
 }
 .coin svg,
-.quartier svg {
+.pastille-liste svg {
   flex: none;
   width: 0.8em;
   fill: none;
@@ -1433,7 +1427,7 @@ summary::after {
 }
 /* La vraie liste est invisible et couvre la photo ou le bouton : toucher n'importe où ouvre le choix du téléphone. */
 .coin select,
-.quartier select {
+.pastille-liste select {
   position: absolute;
   z-index: 2;
   inset: 0;
@@ -1531,7 +1525,7 @@ summary::after {
 .points small:empty {
   display: none;
 }
-.quartier {
+.pastille-liste {
   position: relative;
   display: flex;
   gap: 5px;
@@ -1548,10 +1542,10 @@ summary::after {
   font-weight: 700;
   line-height: 1.15;
 }
-.quartier svg {
+.pastille-liste svg {
   width: 17px;
 }
-.quartier:has(:focus-visible) {
+.pastille-liste:has(:focus-visible) {
   outline: 3px solid var(--vif);
   outline-offset: 2px;
 }

@@ -27,16 +27,6 @@ export function quartierRetenu(ville, type, choisi) {
   return connus.find(({ id }) => id === choisi) ?? (connus.length ? connus.reduce(moinsCher) : null);
 }
 
-// La liste des quartiers d'une ville, avec le prix d'une nuit dans chacun.
-export function listeQuartiers(ville, type, retenu) {
-  const options = quartiersConnus(ville, type).map(
-    (q) =>
-      `<option value="${echapper(q.id)}"${q.id === retenu.id ? ' selected' : ''}>${echapper(q.nom)}, ${euros(q[type].nuit)}</option>`,
-  );
-  return `<label class="quartier"><span>${echapper(retenu.nom)}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-    <select aria-label="Quartier de ${echapper(ville.nom)}">${options.join('')}</select></label>`;
-}
-
 const lienExterne = (url, texte) =>
   url ? `<a href="${echapper(url)}" target="_blank" rel="noopener noreferrer">${echapper(texte)}</a>` : echapper(texte);
 

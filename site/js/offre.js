@@ -63,8 +63,8 @@ export function lienOffre({ vols, depart, retour, departs, arrivees, voyageurs =
 // ---------- L'adresse d'un vol sur Filou : "#vol=miami.2027-07-17_2027-07-29.JU243-JU502" ----------
 // Le code du vol retour s'ajoute au bout s'il est connu.
 export const codeVol = (vols) => (vols ?? []).map((v) => (v.numero ?? '').replace(/[^A-Z0-9]/g, '')).join('-');
-export const adresseVol = (ville, cle, vols, retour) =>
-  `#vol=${[ville, cle, codeVol(vols), ...(retour ? [codeVol(retour)] : [])].join('.')}`;
+export const reference = (cle, vols, retour) => [cle, codeVol(vols), ...(retour ? [codeVol(retour)] : [])].join('.');
+export const adresseVol = (ville, ...vol) => `#vol=${ville}.${reference(...vol)}`;
 
 export function lireAdresse(hash) {
   const trouve = /^#vol=([a-z-]+)\.(\d{4}-\d\d-\d\d_\d{4}-\d\d-\d\d)\.([A-Z0-9-]*)(?:\.([A-Z0-9-]*))?$/.exec(hash);

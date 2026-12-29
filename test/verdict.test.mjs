@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prixValise, valise } from '../site/js/valise.js';
+import { valise } from '../site/js/valise.js';
 import { prixHabituel, verdict } from '../site/js/verdict.js';
 
 const base = { depart: '2027-07-17', seuil: 650, habituel: [710, 870], valise: 'payante', jour: '2026-12-29' };
@@ -45,18 +45,12 @@ test('le prix habituel vient de ces dates, sinon des plus proches', () => {
   assert.equal(prixHabituel({}, '2027-07-16_2027-07-26'), null);
 });
 
-test("la valise : un montant s'il est connu, sinon ce que dit Google, sinon rien", () => {
+test('la valise : ce que dit Google et la page des tarifs, jamais un prix', () => {
   const de = (compagnie, etat) => valise({ valise: etat, vols: [{ compagnie }] });
-  assert.equal(de('French bee', 'payante').texte, 'Environ 140\u00a0€ en plus');
+  assert.equal(de('French bee', 'payante').texte, 'En supplément');
   assert.ok(de('French bee', 'payante').lien.url.startsWith('https://www.frenchbee.com/'));
   assert.deepEqual(de('French bee', 'comprise'), { texte: 'Comprise' });
-  assert.equal(de('Tap Air Portugal', 'payante').texte, 'En supplément');
   assert.deepEqual(de('LOT', 'payante'), { texte: 'En supplément' });
   assert.deepEqual(de('LOT', null), { texte: null });
   assert.equal(de('Air Serbia', null).texte, 'À vérifier');
-
-  const prix = (compagnie, etat) => prixValise({ valise: etat, vols: [{ compagnie }] });
-  assert.equal(prix('French bee', null), 140);
-  assert.equal(prix('French bee', 'comprise'), 0);
-  assert.equal(prix('Tap Air Portugal', 'payante'), null, 'inconnu ne veut pas dire gratuit');
 });

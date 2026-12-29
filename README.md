@@ -13,8 +13,8 @@
 - **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **« J'achète ou j'attends ? »** : un avis pour chaque vol, selon ton seuil, le prix habituel et le temps qu'il reste.
-- **Un duel entre deux villes**, au vol le moins cher ou au direct le moins cher : budget par personne (vol, valise, et hôtel ou Airbnb dans le quartier choisi), temps de trajet à l'aller ou au retour, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
-- **Valise en soute** : le montant approximatif quand il est connu, et la page des tarifs de la compagnie.
+- **Un duel entre deux villes**, avec le vol de ton choix ou le moins cher : budget par personne (vol, et hôtel ou Airbnb dans le quartier choisi), temps de trajet à l'aller ou au retour, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
+- **Valise en soute** : comprise ou non d'après Google, et la page des tarifs de la compagnie.
 - **Courbe du prix** des meilleures dates, sur deux mois.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
 - **Le vol retour** : horaires, escales et durée du retour compris dans le prix, et les retours plus rapides qui valent leur prix. Filou prévient si le retour est bien plus long que l'aller.
@@ -107,7 +107,7 @@ Le scan et le site partagent `dates`, `textes`, `choix`, `offre` et `verdict`, d
 - Un prix peut disparaître entre deux scans, surtout une erreur tarifaire.
 - Le lien direct suit un format que Google n'a pas documenté. S'il change, il faudra corriger `site/js/offre.js`.
 - GitHub lance parfois les scans avec du retard.
-- La valise en soute n'est presque jamais comprise, et Google ne donne pas son prix sur ces vols. Les montants affichés ont été relevés en décembre 2026, dans `site/js/valise.js`.
-- Les détails concernent le vol aller. Le retour se choisit sur Google Flights : le lire demanderait deux fois plus de recherches.
+- La valise en soute n'est presque jamais comprise, et Google ne donne pas son prix sur ces vols. Elle n'est donc jamais comptée.
+- Le retour n'est connu que pour les vols de la réglette : le chercher pour tous demanderait deux fois plus de recherches.
 
 Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Carte : Natural Earth. Aéroports : OurAirports. Les deux sont dans le domaine public. Photos, redimensionnées : [Miami](https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg) par Radomianin (CC BY-SA 4.0), [Los Angeles](https://commons.wikimedia.org/wiki/File:Hollywood_Sign.jpg) par Thomas Wolf, www.foto-tw.de (CC BY-SA 3.0) et [Tokyo](https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg) par DimiTalen (CC0). Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.

@@ -1,5 +1,6 @@
 // Acheter un vol ou l'envoyer à quelqu'un : prix pour tous, lien vers l'offre, partage.
 import { datesDe } from './dates.js';
+import { mettreAuDuel } from './duel.js';
 import { destination, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
 import { adresseVol, lienOffre } from './offre.js';
@@ -38,6 +39,7 @@ export function creerAchat(vol) {
       <a class="bouton" target="_blank" rel="noopener noreferrer">Voir l'offre</a>
       <button type="button" class="bouton clair partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Envoyer</span></button>
     </div>
+    <button type="button" class="bouton clair au-duel">Comparer dans le duel</button>
     <p class="note">Google Flights s'ouvre avec cet aller déjà choisi. Il te reste à prendre le retour.</p>`;
   volDuBloc.set(bloc, vol);
   remplir(bloc);
@@ -93,6 +95,8 @@ export function brancherAchats() {
   document.addEventListener('click', (e) => {
     const compteur = e.target.closest('.achat [data-pas]');
     if (compteur) changerVoyageurs(Number(compteur.dataset.pas));
+    const duel = e.target.closest('.au-duel');
+    if (duel) mettreAuDuel(etat.ville, volDuBloc.get(duel.closest('.achat')));
     const envoi = e.target.closest('.achat .partage, #envoyer');
     if (envoi) partager(volDuBloc.get(envoi.closest('.achat')) ?? volAffiche(), envoi);
   });
