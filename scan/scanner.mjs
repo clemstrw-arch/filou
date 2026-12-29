@@ -1,6 +1,7 @@
 // Un scan : lire le quota, chercher les prix, mettre à jour les données du site, prévenir.
 import { choisirAlertes, envoyer, messageAlerte, messageResume } from './alertes.mjs';
-import { budget, choisirPaire, fenetresDeals, paires } from './plan.mjs';
+import * as logements from './logements.mjs';
+import { budget, choisirPaire, fenetresDeals, paires, surplus } from './plan.mjs';
 import * as serpapi from './serpapi.mjs';
 import { ajouter, cle, datesDe, enMs, JOUR, jourAParis } from '../site/js/dates.js';
 import { adresseVol, lienOffre } from '../site/js/offre.js';
@@ -41,15 +42,15 @@ function compteur(reste) {
 }
 
 // Les comptes SerpApi à utiliser. Une ville avec sa propre "cle" (le nom d'un secret) a son propre quota,
-// et n'est suivie que si ce secret existe. "max" limite ses recherches de vols : ce qu'il laisse peut servir au logement.
+// et n'est suivie que si ce secret existe. "max" limite ses recherches de vols : le surplus peut servir au logement.
 function listerComptes(config, env) {
   const autres = config.destinations.filter((v) => v.cle && env[v.cle]);
   return [
-    { cle: env.SERPAPI_KEY, tour: config.tour, principal: true },
+    { cle: env.SERPAPI_KEY, tour: config.tour, max: config.rechercheMaxParScan, principal: true },
     ...autres.map((v) => ({
       cle: env[v.cle],
       tour: [[v.id]],
-      max: v.rechercheMaxParScan,
+      max: v.rechercheMaxParScan ?? config.rechercheMaxParScan,
       logement: v.cle === config.logement?.cle,
     })),
   ];
@@ -71,7 +72,7 @@ function suivre(ville, config, donnees) {
     paires: prix,
     historique: connue?.historique ?? [],
     suivi: connue?.suivi ?? null,
-    logement: connue?.logement ?? null,
+    quartiers: (ville.quartiers ?? []).map((q) => ({ ...connue?.quartiers?.find(({ id }) => id === q.id), ...q })),
   };
 }
 
@@ -87,7 +88,7 @@ export async function scanner({
   etat,
   env,
   now = new Date(),
-  api = serpapi,
+  api = { ...serpapi, ...logements },
   envoi = envoyer,
   log = console.log,
 }) {
@@ -108,7 +109,7 @@ export async function scanner({
   for (const compte of listerComptes(config, env)) {
     const groupes = compte.tour.map((ids) => ids.map((id) => villes.find((v) => v.id === id)));
     const sesVilles = [...new Set(groupes.flat())];
-    const usages = [...sesVilles.map((v) => v.nom), ...(compte.logement ? ['les hôtels'] : [])];
+    const usages = [...sesVilles.map((v) => v.nom), ...(compte.logement ? ['les logements'] : [])];
     const noms = enumerer(usages);
     let quota;
     try {
@@ -117,16 +118,18 @@ export async function scanner({
       erreurs.push(`${noms} : ${e.message}`); // un compte en panne n'empêche pas l'autre de chercher
       continue;
     }
-    const demande = Math.floor(Number(env.RECHERCHES)) || 0;
-    const recherches = compteur(budget(quota, config, jour, demande));
+    const reglages = { ...config, rechercheMaxParScan: compte.max };
+    const recherches = compteur(budget(quota, reglages, jour, Math.floor(Number(env.RECHERCHES)) || 0));
     log(
       `${noms} : il reste ${quota.total_searches_left} recherches, renouvelées le ${quota.plan_renewal_date ?? '?'}. ` +
         `Déjà utilisées ce mois-ci : ${quota.this_month_usage ?? '?'}. Pour ce scan : ${recherches.reste}.`,
     );
     if (compte.principal) aujourdhui.ailleurs = await chercherAilleurs(compte.cle, recherches);
-    if (compte.logement) await chercherLogements(compte, recherches);
-    if (!demande) recherches.reste = Math.min(recherches.reste, compte.max ?? Infinity);
     await chercherSuivies(compte, groupes, sesVilles, recherches);
+    if (compte.logement) {
+      recherches.reste = surplus(quota, reglages, jour, recherches.faites);
+      await chercherLogements(compte.cle, recherches);
+    }
     quotas.push({
       villes: usages,
       reste: quota.total_searches_left - recherches.faites,
@@ -155,23 +158,26 @@ export async function scanner({
       .map((d) => ({ ...d, vu }));
   }
 
-  // Une fois par semaine, le prix des hôtels de chaque ville, aux dates idéales. Ces recherches n'utilisent que
-  // ce que les vols laissent de côté.
-  async function chercherLogements({ cle: apiKey, max }, recherches) {
-    const aVoir = villes.filter((v) => !(age(v.logement?.vu, now) < SEMAINE) && v.ideal.depart > jour);
-    for (const ville of aVoir) {
-      if (recherches.reste <= max) return;
-      const trouve = await recherches.essayer(`Hôtels à ${ville.nom}`, () =>
-        api.chercherHotels(config, ville, ville.ideal, apiKey),
-      );
-      if (!trouve) continue;
-      const { parChambre } = config.logement;
-      const parPersonne = (prix) => prix && Math.round(prix / parChambre);
-      const hotels = trouve.hotels.map((h) => ({ ...h, nuit: parPersonne(h.nuit) }));
-      const nuit = parPersonne(trouve.nuit);
-      ville.logement = { nuit, parChambre, hotels, vu };
-      const liste = hotels.map((h) => `${h.nom} ${h.nuit} €`).join(', ');
-      log(`Hôtels à ${ville.nom} : ${nuit ? `${nuit} € par personne et par nuit (${liste})` : 'trop peu de réponses'}`);
+  // Une fois par semaine, le prix d'une nuit dans chaque quartier, à l'hôtel et en Airbnb, aux dates idéales.
+  async function chercherLogements(apiKey, recherches) {
+    const types = { hotel: api.chercherHotels, airbnb: api.chercherAirbnb };
+    const { personnes } = config.logement;
+    for (const ville of villes.filter((v) => v.ideal.depart > jour)) {
+      for (const quartier of ville.quartiers) {
+        for (const [type, chercher] of Object.entries(types)) {
+          if (recherches.reste <= 0) return;
+          if (age(quartier[type]?.vu, now) < SEMAINE) continue;
+          const nom = `${type}, ${quartier.nom}`;
+          const voyage = { quartier, ville, sejour: ville.ideal, personnes };
+          const trouve = await recherches.essayer(nom, () => chercher(voyage, apiKey));
+          if (!trouve) {
+            delete types[type]; // en panne : inutile d'insister pendant ce scan
+            continue;
+          }
+          quartier[type] = { ...trouve, vu };
+          log(`${nom} : ${trouve.nuit ?? '?'} € par personne et par nuit, sur ${trouve.nombre} logements`);
+        }
+      }
     }
   }
 
@@ -224,10 +230,10 @@ export async function scanner({
 
   if (!reussies) return { donnees, etat: suite, erreurs };
 
-  const { fenetre, ideal, remiseMin } = config;
+  const { fenetre, ideal, remiseMin, logement } = config;
   const nouvelles = {
     maj: vu,
-    reglages: { fenetre, ideal, remiseMin },
+    reglages: { fenetre, ideal, remiseMin, parLogement: logement?.personnes },
     quotas,
     destinations: Object.fromEntries(villes.map((v) => [v.id, resumer(v, jour)])),
     ailleurs: fusionner(donnees?.ailleurs ?? [], aujourdhui.ailleurs, jour, now),
@@ -313,8 +319,9 @@ function resumer(ville, jour) {
     .filter((x) => x != null);
   const historique = ville.historique.filter((h) => h.jour !== jour);
   if (prix.length) historique.push({ jour, prix: Math.min(...prix) });
-  const { nom, seuil, nuits, ideal, suivi, logement } = ville;
-  return { nom, seuil, nuits, ideal, paires: futures, historique, suivi, logement };
+  const { nom, seuil, nuits, ideal, suivi } = ville;
+  const quartiers = ville.quartiers.map(({ centre, ...q }) => q);
+  return { nom, seuil, nuits, ideal, paires: futures, historique, suivi, quartiers };
 }
 
 // Les bons plans du jour remplacent les anciens pour les mêmes dates. Les trop vieux disparaissent.

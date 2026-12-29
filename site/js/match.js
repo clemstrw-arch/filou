@@ -5,8 +5,8 @@ import { duree, enumerer, euros } from './textes.js';
 import { prixValise } from './valise.js';
 
 // Le vol qui représente une ville : le meilleur compromis entre le prix et le temps de trajet.
-// "habituel" donne la fourchette de prix habituelle d'un vol, ou null. "nuitee" est le prix d'une nuit d'hôtel par
-// personne, ou null pour ne pas compter l'hôtel.
+// "habituel" donne la fourchette de prix habituelle d'un vol, ou null. "nuitee" est le prix d'une nuit sur place
+// par personne, ou null pour ne pas compter le logement.
 export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
   const comptes = trier(vols, ideal).map((vol) => {
     const soute = avecValise ? prixValise(vol) : 0;
@@ -25,12 +25,12 @@ export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
   const fourchette = habituel(vol);
   const moyenne = fourchette && (fourchette[0] + fourchette[1]) / 2;
   const nuits = nuitsSurPlace(vol);
-  const hotel = nuitee && nuitee * nuits;
+  const logement = nuitee && nuitee * nuits;
   return {
     ...vol,
     nuits,
-    hotel,
-    total: vol.total + (hotel ?? 0),
+    logement,
+    total: vol.total + (logement ?? 0),
     ecarte: sansValise.soute === null && sansValise !== vol ? sansValise : null,
     habituel: fourchette,
     ecartHabituel: moyenne ? Math.round((vol.prix / moyenne - 1) * 100) : null,
@@ -83,11 +83,21 @@ export function resultat(vols, noms) {
   };
 }
 
-// ---------- L'adresse d'un duel sur Filou : "#duel=miami.tokyo", ou "#duel=miami.tokyo.sans-valise.sans-hotel" ----------
-export const adresseDuel = (villes, { valise, hotel }) =>
-  `#duel=${villes.join('.')}${valise ? '' : '.sans-valise'}${hotel ? '' : '.sans-hotel'}`;
+// ---------- L'adresse d'un duel sur Filou ----------
+// "#duel=miami.tokyo", ou avec tous les choix : "#duel=miami_brickell.tokyo_shinjuku.sans-valise.airbnb"
+// "quartiers" donne le quartier de chaque ville, ou rien. "logement" vaut "hotel", "airbnb" ou "aucun".
+const LOGEMENTS = { hotel: '', airbnb: '.airbnb', aucun: '.sans-hotel' };
+
+export function adresseDuel(villes, { valise, logement, quartiers = [] }) {
+  const cotes = villes.map((ville, cote) => (quartiers[cote] ? `${ville}_${quartiers[cote]}` : ville));
+  return `#duel=${cotes.join('.')}${valise ? '' : '.sans-valise'}${LOGEMENTS[logement]}`;
+}
 
 export function lireDuel(hash) {
-  const trouve = /^#duel=([a-z-]+)\.([a-z-]+)(\.sans-valise)?(\.sans-hotel)?$/.exec(hash);
-  return trouve && { villes: [trouve[1], trouve[2]], valise: !trouve[3], hotel: !trouve[4] };
+  const cote = '([a-z-]+)(?:_([a-z-]+))?';
+  const trouve = new RegExp(`^#duel=${cote}\\.${cote}(\\.sans-valise)?(\\.airbnb|\\.sans-hotel)?$`).exec(hash);
+  if (!trouve) return null;
+  const [, ville1, quartier1, ville2, quartier2, sansValise, fin = ''] = trouve;
+  const logement = Object.keys(LOGEMENTS).find((type) => LOGEMENTS[type] === fin);
+  return { villes: [ville1, ville2], quartiers: [quartier1, quartier2], valise: !sansValise, logement };
 }

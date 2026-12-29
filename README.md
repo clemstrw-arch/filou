@@ -13,7 +13,7 @@
 - **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **« J'achète ou j'attends ? »** : un avis pour chaque vol, selon ton seuil, le prix habituel et le temps qu'il reste.
-- **Un duel entre deux villes** : budget par personne (vol, valise et hôtel), temps de trajet, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
+- **Un duel entre deux villes** : budget par personne (vol, valise, et hôtel ou Airbnb dans le quartier choisi), temps de trajet, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
 - **Valise en soute** : le montant approximatif quand il est connu, et la page des tarifs de la compagnie.
 - **Courbe du prix** des meilleures dates, sur deux mois.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
@@ -32,7 +32,7 @@ Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le s
    Miami et Los Angeles partagent la même recherche. Une ville bien plus chère doit être cherchée seule : groupée, Google cache ses vols les moins chers. C'est le cas de Tokyo, qui a sa propre clé SerpApi et donc son propre quota.
 
 4. Une fois par semaine, chaque ville est cherchée seule à ses meilleures dates : Google donne alors le prix habituel et deux mois d'historique.
-5. Une fois par semaine aussi, il relève le prix des hôtels 3 et 4 étoiles notés 4/5 ou plus, aux dates idéales de chaque ville. Il garde le prix du milieu parmi les moins chers. Ces recherches n'utilisent que ce que les vols laissent de côté.
+5. Une fois par semaine aussi, il relève le prix d'une nuit dans chaque quartier, aux dates idéales de la ville : hôtels 3 et 4 étoiles notés 4/5 ou plus, et logements Airbnb entiers notés 4,5/5 ou plus. Il garde un prix bas mais facile à trouver : un quart des logements sont moins chers. Ces recherches n'utilisent que ce que les vols n'utiliseront pas d'ici le renouvellement du quota.
 6. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
 7. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
 8. Le dimanche après-midi, un message résume la semaine : le meilleur vol de chaque ville, son évolution, l'avis de Filou, les bons plans ailleurs et les recherches restantes.
@@ -56,7 +56,8 @@ Tout se change dans [`config.json`](config.json) :
 | `tour`                | Villes cherchées ensemble, et dans quel ordre, avec la clé principale                                      |
 | `cle`                 | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas |
 | `rechercheMaxParScan` | Recherches maximum par scan. Une ville avec sa propre clé peut avoir son propre maximum                    |
-| `logement`            | Clé SerpApi utilisée pour les hôtels, et nombre de personnes par chambre                                   |
+| `logement`            | Clé SerpApi utilisée pour les logements, et nombre de personnes qui partagent la chambre                   |
+| `quartiers`           | Dans une ville : quartiers où chercher un logement, avec la latitude et la longitude de leur centre        |
 | `fenetre`, `nuits`    | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations`             |
 | `ideal`               | Dates vérifiées en priorité. Une ville peut avoir les siennes                                              |
 | `remiseMin`           | Remise minimale, en %, pour les autres villes                                                              |

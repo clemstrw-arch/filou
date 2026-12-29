@@ -1367,43 +1367,92 @@ summary {
   font-size: 15px;
   color: var(--doux);
 }
-.bascules {
+.reglages {
   display: flex;
-  gap: 8px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(8px, 2vw, 22px);
 }
-#hotels {
+.reglages .bascule {
+  gap: 6px;
+}
+.quartier {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0 auto 8px;
+  padding: 4px 10px 4px 14px;
+  border-radius: 99px;
+  background: var(--fond);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.quartier span {
+  min-width: 0;
+}
+.quartier svg {
+  flex: none;
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.quartier select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.quartier:has(:focus-visible) {
+  outline: 3px solid var(--vif);
+  outline-offset: 2px;
+}
+#logements {
   margin: 0 clamp(12px, 3vw, 32px) 22px;
 }
-.hotels {
+.exemples {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-top: 14px;
 }
-.hotels h4 {
+.exemples h4 {
   margin: 0 0 8px;
   font: 700 18px/1.2 var(--titre);
 }
-.hotels ul {
+.exemples ul {
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
   font-size: 15px;
   line-height: 1.35;
 }
-.hotels li {
+.exemples li {
   margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
-.hotels small {
+.exemples small {
   display: block;
   font-size: 14px;
   color: var(--doux);
 }
-.hotels a {
+.exemples p {
+  margin: 0;
+  font-size: 15px;
+}
+.exemples p a {
   display: inline-block;
   padding: 8px 0;
-  font-size: 15px;
 }
 .duel .deux-boutons,
 .duel > .partage {
@@ -1437,7 +1486,8 @@ summary {
 }
 
 /* ---------- Ailleurs ---------- */
-#tri {
+#tri,
+#logement {
   background: #fff;
   border-radius: 99px;
 }

@@ -82,11 +82,11 @@ test("l'hôtel compte les vraies nuits sur place : un vol pour Tokyo arrive le l
   const cle = '2027-07-16_2027-07-31';
   const tokyo = vol(1186, 15, 'Scandinavian Airlines', { cle, arrivee: '2027-07-17 07:55' });
   const avec = choisir([tokyo], { nuitee: 50 });
-  assert.deepEqual([avec.nuits, avec.hotel, avec.total], [14, 700, 1186 + 140 + 700]);
+  assert.deepEqual([avec.nuits, avec.logement, avec.total], [14, 700, 1186 + 140 + 700]);
   const memeJour = vol(752, 10, 'French bee', { cle, arrivee: '2027-07-16 20:50' });
   assert.equal(choisir([memeJour], { nuitee: 50 }).nuits, 15);
   const sans = choisir([tokyo]);
-  assert.deepEqual([sans.nuits, sans.hotel, sans.total], [14, null, 1326]);
+  assert.deepEqual([sans.nuits, sans.logement, sans.total], [14, null, 1326]);
 });
 
 test('le duel accepte une égalité et un prix habituel inconnu', () => {
@@ -100,8 +100,15 @@ test('le duel accepte une égalité et un prix habituel inconnu', () => {
 test("le lien d'un duel rouvre les deux mêmes villes", () => {
   const villes = ['miami', 'los-angeles'];
   for (const valise of [true, false]) {
-    for (const hotel of [true, false]) {
-      assert.deepEqual(lireDuel(adresseDuel(villes, { valise, hotel })), { villes, valise, hotel });
+    for (const logement of ['hotel', 'airbnb', 'aucun']) {
+      for (const quartiers of [
+        ['south-beach', 'shinjuku'],
+        [undefined, 'shinjuku'],
+        [undefined, undefined],
+      ]) {
+        const choix = { valise, logement, quartiers };
+        assert.deepEqual(lireDuel(adresseDuel(villes, choix)), { villes, ...choix });
+      }
     }
   }
   for (const faux of ['', '#duel=miami', '#duel=miami.<b>', '#vol=miami.tokyo']) assert.equal(lireDuel(faux), null);

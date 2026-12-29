@@ -309,54 +309,84 @@ test("une clé refusée n'empêche pas l'autre de marcher", async () => {
   assert.deepEqual(sansMoi.donnees.destinations.miami.paires, sansAmi.donnees.destinations.miami.paires);
 });
 
-test('les hôtels utilisent seulement ce que les vols de la ville laissent de côté', async () => {
-  const c = { ...avecTokyo, logement: { cle: 'CLE_TOKYO', parChambre: 2 } };
+test("les logements utilisent seulement ce que les vols n'utiliseront pas d'ici le renouvellement", async () => {
+  const quartier = (id) => ({ id, nom: id, centre: [0, 0] });
+  const c = {
+    ...avecTokyo,
+    logement: { cle: 'CLE_TOKYO', personnes: 2 },
+    destinations: avecTokyo.destinations.map((v) => ({
+      ...v,
+      quartiers: v.id === 'los-angeles' ? undefined : [quartier(`${v.id}-a`), quartier(`${v.id}-b`)],
+    })),
+  };
   const env = { SERPAPI_KEY: 'moi', CLE_TOKYO: 'ami' };
-  const demandes = [];
-  const passer = async (quand, avant, reste = 180) => {
+  let demandes;
+  const passer = async (quand, reste, avant, plus = {}) => {
+    demandes = [];
+    const chercher =
+      (type) =>
+      async ({ quartier, ville, sejour, personnes }, apiKey) => {
+        demandes.push([type, ville.id, quartier.id, sejour.retour, personnes, apiKey].join(' '));
+        return { nuit: 60, nombre: 12, exemples: [], page: null };
+      };
     const { appels, api } = espion({
       compte: async () => ({ total_searches_left: reste, plan_renewal_date: '2027-02-01' }),
-      chercherHotels: async (_, ville, { depart, retour }, apiKey) => {
-        demandes.push([ville.id, `${depart}_${retour}`, apiKey]);
-        return { nuit: 121, hotels: [{ nom: 'Hôtel test', note: 4.1, nuit: 121 }] };
-      },
+      chercherHotels: chercher('hotel'),
+      chercherAirbnb: chercher('airbnb'),
+      ...plus,
     });
     const { donnees = null, etat = {} } = avant ?? {};
-    const r = await scanner({
-      config: c,
-      donnees,
-      etat,
-      env,
-      now: new Date(quand),
-      api,
-      envoi: async () => true,
-      log() {},
-    });
-    assert.deepEqual(r.erreurs, []);
+    const options = { config: c, donnees, etat, env, now: new Date(quand), api, envoi: async () => true, log() {} };
+    const r = await scanner(options);
     return { ...r, vols: appels.filter((a) => a.villes === 'tokyo').length };
   };
+  const quartiers = (r) => r.donnees.destinations.miami.quartiers;
 
-  // 180 recherches pour 22 jours : 4 par scan, dont 2 pour les vols de Tokyo.
-  const un = await passer('2027-01-10T05:23:00Z');
+  // 22 jours : 88 recherches sont réservées aux vols de Tokyo, et ce scan en fait déjà 2.
+  const un = await passer('2027-01-10T05:23:00Z', 93);
   assert.deepEqual(demandes, [
-    ['miami', '2027-07-17_2027-07-27', 'ami'],
-    ['los-angeles', '2027-07-17_2027-07-27', 'ami'],
+    'hotel miami miami-a 2027-07-27 2 ami',
+    'airbnb miami miami-a 2027-07-27 2 ami',
+    'hotel miami miami-b 2027-07-27 2 ami',
   ]);
   assert.equal(un.vols, 2, 'les vols de Tokyo ne perdent rien');
-  assert.deepEqual(un.donnees.destinations.miami.logement, {
-    nuit: 61,
-    parChambre: 2,
-    hotels: [{ nom: 'Hôtel test', note: 4.1, nuit: 61 }],
-    vu: '2027-01-10T05:23:00.000Z',
-  });
-  assert.deepEqual(un.donnees.quotas[1], { villes: ['Tokyo', 'les hôtels'], reste: 176, renouvellement: '2027-02-01' });
+  assert.deepEqual(un.erreurs, []);
+  const trouve = { nuit: 60, nombre: 12, exemples: [], page: null, vu: '2027-01-10T05:23:00.000Z' };
+  assert.deepEqual(quartiers(un), [
+    { id: 'miami-a', nom: 'miami-a', hotel: trouve, airbnb: trouve },
+    { id: 'miami-b', nom: 'miami-b', hotel: trouve },
+  ]);
+  assert.deepEqual(un.donnees.destinations['los-angeles'].quartiers, []);
+  const quota = { villes: ['Tokyo', 'les logements'], reste: 88, renouvellement: '2027-02-01' };
+  assert.deepEqual(un.donnees.quotas[1], quota);
 
-  const deux = await passer('2027-01-10T16:23:00Z', un);
-  assert.deepEqual(demandes.slice(2), [['tokyo', '2027-07-17_2027-07-31', 'ami']]);
-  const trois = await passer('2027-01-12T05:23:00Z', deux);
-  assert.equal(demandes.length, 3, 'pas deux fois dans la semaine');
-  assert.equal(trois.donnees.destinations.miami.logement.nuit, 61, 'le prix connu est gardé');
-  const juste = await passer('2027-01-18T05:23:00Z', trois, 60);
-  assert.equal(demandes.length, 3, 'quota trop juste : les vols passent avant');
+  const deux = await passer('2027-01-10T16:23:00Z', 200, un);
+  assert.deepEqual(
+    demandes.map((d) => d.split(' ').slice(0, 4).join(' ')),
+    [
+      'airbnb miami miami-b 2027-07-27',
+      'hotel tokyo tokyo-a 2027-07-31',
+      'airbnb tokyo tokyo-a 2027-07-31',
+      'hotel tokyo tokyo-b 2027-07-31',
+      'airbnb tokyo tokyo-b 2027-07-31',
+    ],
+  );
+  const trois = await passer('2027-01-12T05:23:00Z', 200, deux);
+  assert.equal(demandes.length, 0, 'pas deux fois dans la semaine');
+  assert.deepEqual(quartiers(trois), quartiers(deux), 'les prix connus sont gardés');
+
+  const panne = await passer('2027-01-18T05:23:00Z', 200, trois, {
+    chercherAirbnb: async () => {
+      demandes.push('airbnb');
+      throw new Error('panne');
+    },
+  });
+  assert.equal(demandes.filter((d) => d === 'airbnb').length, 1, "en panne : on n'insiste pas");
+  assert.equal(demandes.length, 5, 'les hôtels continuent');
+  assert.equal(quartiers(panne)[0].airbnb.nuit, 60, "l'ancien prix reste");
+  assert.deepEqual(panne.erreurs, ['airbnb, miami-a : panne']);
+
+  const juste = await passer('2027-01-26T05:23:00Z', 24, trois);
+  assert.equal(demandes.length, 0, 'quota trop juste : les vols passent avant');
   assert.equal(juste.vols, 2);
 });

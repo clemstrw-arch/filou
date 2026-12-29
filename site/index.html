@@ -31,6 +31,7 @@
 <link rel="modulepreload" href="js/globe.js">
 <link rel="modulepreload" href="js/heures.js">
 <link rel="modulepreload" href="js/lieux.js">
+<link rel="modulepreload" href="js/logement.js">
 <link rel="modulepreload" href="js/match.js">
 <link rel="modulepreload" href="js/monde.js">
 <link rel="modulepreload" href="js/offre.js">
@@ -124,9 +125,13 @@
 <section id="duel" class="bloc" hidden>
   <div class="titre">
     <h2>Le duel</h2>
-    <div class="bascules">
+    <div class="reglages">
+      <div class="choix" id="logement" role="group" aria-label="Logement compté dans le prix" hidden>
+        <button type="button" data-v="aucun">Vol seul</button>
+        <button type="button" data-v="hotel">Hôtel</button>
+        <button type="button" data-v="airbnb">Airbnb</button>
+      </div>
       <label class="bascule"><input type="checkbox" id="avec-valise" checked><span></span>Valise</label>
-      <label class="bascule" hidden><input type="checkbox" id="avec-hotel" checked><span></span>Hôtel</label>
     </div>
   </div>
   <div class="tuile duel">
@@ -145,7 +150,7 @@
     </div>
     <ul id="points" class="points"></ul>
     <p id="resultat" class="resultat" role="status"></p>
-    <details id="hotels" hidden><summary>Quels hôtels ?</summary><div class="hotels"></div><p class="note"></p></details>
+    <details id="logements" hidden><summary></summary><div class="exemples"></div><p class="note"></p></details>
     <div id="voir-duel" class="deux-boutons"></div>
     <button type="button" id="envoyer-duel" class="bouton partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Faire voter tes potes</span></button>
     <p id="note-duel" class="note"></p>
