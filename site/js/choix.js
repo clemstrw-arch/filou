@@ -6,9 +6,9 @@ const PRIX_HEURE = 20; // ce que vaut une heure de voyage en moins, en euros
 const PRIX_HEURE_MAX = 100; // au-delà de ce prix, une heure gagnée ne vaut plus le coup
 export const GAIN_MIN = 0.5; // un vol plus cher doit faire gagner au moins une demi-heure par trajet
 
-// Le meilleur compromis entre le prix et le temps de tout le voyage. "prix" donne le prix à compter pour un vol.
-export function meilleurCompromis(vols, prix = (vol) => vol.prix) {
-  const cout = (vol) => prix(vol) + (tempsTotal(vol) / 60) * PRIX_HEURE;
+// Le meilleur compromis entre le prix et le temps de tout le voyage.
+function meilleurCompromis(vols) {
+  const cout = (vol) => vol.prix + (tempsTotal(vol) / 60) * PRIX_HEURE;
   return vols.reduce((mieux, autre) => (cout(autre) < cout(mieux) ? autre : mieux));
 }
 

@@ -4,7 +4,7 @@ import { boutonsSens, ecouterDetail } from './detail.js';
 import { datesIdeales, etat, toutesLesOffres } from './etat.js';
 import { parOu } from './lieux.js';
 import { exemples, listeQuartiers, methode, quartierRetenu, quartiersConnus, TYPES } from './logement.js';
-import { adresseDuel, champion, comparer, lireDuel, resultat } from './match.js';
+import { adresseDuel, champion, changement, comparer, lireDuel, resultat, texteEcart } from './match.js';
 import { adresseVol } from './offre.js';
 import { $, $$, garderFocus, memoire, segment } from './page.js';
 import { adressePage, envoyer } from './partage.js';
@@ -14,6 +14,7 @@ import { dates, echapper, enumerer, euros } from './textes.js';
 
 let villes = []; // les identifiants des deux villes
 let vols = []; // le vol qui représente chacune
+let direct = false; // comparer les vols directs, ou les moins chers
 let sens = 'aller'; // le trajet comparé, à l'aller ou au retour
 
 const infos = (id) => etat.donnees.destinations[id];
@@ -27,14 +28,18 @@ const connu = (type) => type in TYPES && villes.every((id) => quartiersConnus(in
 const compte = () => (connu(logement) ? logement : null);
 const quartier = (id) => compte() && quartierRetenu(infos(id), logement, choisis[id]);
 
-const choisirVol = (id) =>
-  champion(toutesLesOffres(infos(id)), {
+// Le vol d'une ville. "autre" dit ce que changerait l'autre choix, entre le moins cher et le direct.
+function choisirVol(id) {
+  const reglages = {
     avecValise: avecValise(),
     ideal: datesIdeales(infos(id)),
     habituel: (vol) => habituelDe(vol, infos(id)),
     nuitee: quartier(id)?.[logement].nuit ?? null,
     sens,
-  });
+  };
+  const [vol, autre] = [direct, !direct].map((d) => champion(toutesLesOffres(infos(id)), { ...reglages, direct: d }));
+  return { ...vol, autre: changement(vol, autre) };
+}
 
 // ---------- Ce qu'on compare ----------
 // "vol 752 €, valise 140 € et hôtel 720 €"
@@ -47,14 +52,26 @@ function composition(vol) {
   return `${enumerer(parts)}${vol.soute === 0 ? ', valise comprise' : ''}`;
 }
 
-const volEcarte = ({ prix, vols: [{ compagnie }], cle }, ville) =>
-  `${ville} a aussi un vol à ${euros(prix)} avec ${compagnie}, du ${dates(cle)}. ` +
-  'Il ne compte pas ici, car Filou ne connaît pas le prix de sa valise.';
+const volEcarte = ({ prix, marge, vols: [{ compagnie }], cle, ...vol }, ville) =>
+  `${ville} à ${euros(prix)} avec ${compagnie} (aller ${texteDuree(vol, 'aller')}, du ${dates(cle)}) : ` +
+  `moins cher si sa valise coûte moins de ${euros(marge)} aller-retour, un prix que Filou ne connaît pas.`;
+
+const avecSigne = (n, texte) => `${n < 0 ? '−' : '+'}${texte(Math.abs(n))}`;
 
 function texteHabituel(ecart) {
   if (ecart === null) return 'Inconnu';
   if (ecart === 0) return 'Pareil';
-  return `${ecart < 0 ? '−' : '+'}${Math.abs(ecart)}\u00a0%`;
+  return avecSigne(ecart, (n) => `${n}\u00a0%`);
+}
+
+// "17 h 05 de moins à l'aller, du 15 au 27 juillet"
+function noteAutre({ autre, cle, sansEscale }) {
+  if (!autre) {
+    if (!sansEscale) return 'aucun vol direct connu';
+    return direct ? "c'est déjà le moins cher" : "c'est déjà un direct";
+  }
+  const temps = autre.minutes === null ? 'retour pas encore cherché' : texteEcart(autre.minutes, sens);
+  return autre.cle === cle ? temps : `${temps}, du ${dates(autre.cle)}`;
 }
 
 // "62 € la nuit, en partageant à 2, du 15 au 27 juillet"
@@ -62,6 +79,13 @@ function surPlace(vol, id) {
   const nuit =
     compte() && `${euros(quartier(id)[logement].nuit)} la nuit, en partageant à ${etat.donnees.reglages.parLogement}`;
   return [nuit, `du ${dates(vol.cle)}`].filter(Boolean).join(', ');
+}
+
+// "1 escale à Copenhague, retour 29 h 00" : un aller court peut cacher un très long retour.
+function noteTrajet(vol) {
+  const trajet = trajetDe(vol, sens);
+  const autreSens = sens === 'aller' ? 'retour' : 'aller';
+  return `${trajet ? parOu(trajet) : 'pas encore cherché'}, ${autreSens} ${texteDuree(vol, autreSens)}`;
 }
 
 // Pour chaque ligne : son nom, le point en jeu s'il y en a un, la valeur et sa précision.
@@ -73,7 +97,14 @@ const LIGNES = [
     point: 'trajet',
     choix: () => boutonsSens(sens),
     valeur: (vol) => texteDuree(vol, sens),
-    note: (vol) => (trajetDe(vol, sens) ? parOu(trajetDe(vol, sens)) : 'retour pas encore cherché'),
+    note: noteTrajet,
+  },
+  {
+    get nom() {
+      return direct ? 'Et avec une escale ?' : 'Et en direct ?';
+    },
+    valeur: ({ autre }) => (autre ? avecSigne(autre.prix, euros) : 'Pareil'),
+    note: noteAutre,
   },
   {
     nom: "Vol comparé à d'habitude",
@@ -118,8 +149,7 @@ function montrerDuel() {
     .join('');
   montrerExemples();
   $('#note-duel').textContent = [
-    'Pour chaque ville, le meilleur compromis entre le prix et le temps de trajet, aller et retour.',
-    avecValise() && 'Le prix de la valise est approximatif.',
+    `Pour chaque ville, le vol ${direct ? 'direct ' : ''}le moins cher${avecValise() ? ', valise comprise. Le prix de la valise est approximatif' : ''}.`,
     noteLogement(),
   ]
     .filter(Boolean)
@@ -176,8 +206,19 @@ function partager(clique) {
       `${texteTrajets(vol).toLowerCase()}, du ${dates(vol.cle)}`
     );
   });
-  const texte = [`${noms().join(' ou ')} ?`, lignes.join('\n'), 'Vote 1 ou 2.', 'Le duel complet :'].join('\n\n');
-  const choix = { valise: avecValise(), logement: compte() ?? 'aucun', quartiers: quartiers.map((q) => q?.id), sens };
+  const texte = [
+    `${noms().join(' ou ')}${direct ? ', en direct' : ''} ?`,
+    lignes.join('\n'),
+    'Vote 1 ou 2.',
+    'Le duel complet :',
+  ].join('\n\n');
+  const choix = {
+    valise: avecValise(),
+    logement: compte() ?? 'aucun',
+    quartiers: quartiers.map((q) => q?.id),
+    sens,
+    direct,
+  };
   envoyer(texte, adressePage(adresseDuel(villes, choix)), clique);
 }
 
@@ -224,6 +265,11 @@ export function preparerDuel() {
   } catch {
     /* mémoire abîmée : les quartiers les moins chers */
   }
+  segment($('#type-vol'), memoire.lire('vol') === 'direct' ? 'direct' : 'prix', (type) => {
+    direct = type === 'direct';
+    memoire.ecrire('vol', type);
+    montrerDuel();
+  });
   const dernier = memoire.lire('logement');
   segment($('#logement'), dernier === 'aucun' || TYPES[dernier] ? dernier : 'hotel', (type) => {
     logement = type;
@@ -243,6 +289,7 @@ export function ouvrirDuelPartage() {
     sens = recu.sens;
     choisirQuartiers(Object.fromEntries(recu.villes.map((id, cote) => [id, recu.quartiers[cote]])));
     choisirVilles(recu.villes);
+    $(`#type-vol [data-v="${recu.direct ? 'direct' : 'prix'}"]`).click();
     $(`#logement [data-v="${recu.logement}"]`).click();
     $('#duel').scrollIntoView();
   }
