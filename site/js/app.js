@@ -1,6 +1,7 @@
 // Affiche les prix écrits par le scanner dans data/deals.json.
 import { aeroports, pays, terre } from './monde.js';
 import { creerGlobe } from './globe.js';
+import { chezToi, instants } from './heures.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -137,6 +138,7 @@ const horloge = (m) => {
 const SERVICES = [[/free wi-?fi/i, 'Wi-Fi gratuit'], [/wi-?fi/i, 'Wi-Fi payant'], [/power.*usb/i, 'Prise et USB'], [/power/i, 'Prise'], [/usb/i, 'Port USB'], [/on-demand video|live tv/i, 'Écran avec films'], [/stream/i, 'Films sur ton téléphone']];
 const service = (s) => SERVICES.find(([r]) => r.test(s))?.[1];
 const heure = (t) => t?.slice(11) ?? '';
+const FUSEAU = Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').at(-1).replaceAll('_', ' ') ?? 'local';
 const LOGO = /^https:\/\/www\.gstatic\.com\/flights\//;
 
 function fiche(o) {
@@ -154,9 +156,13 @@ function fiche(o) {
     ['Prix vérifié', depuis(o.vu)],
   ].filter(([, x]) => x);
   const part = (m) => (m || 1) / (o.duree || 1);
-  const lieu = (id, t, premier) => {
+  const reels = instants(vols, o.correspondances);
+  let ailleurs = false; // au moins une heure est différente chez la personne qui regarde
+  const lieu = (id, t, premier, ms) => {
+    const ici = chezToi(ms, t);
+    if (ici) ailleurs = true;
     const autreJour = t && premier && t.slice(0, 10) !== premier.slice(0, 10);
-    return `<li class="lieu"><time>${heure(t)}${autreJour ? `<small>${ech(jourMois(t.slice(0, 10)))}</small>` : ''}</time><span class="fil"></span><b>${ech(LIEUX[id] ?? nomVille(id))} (${ech(id)})</b></li>`;
+    return `<li class="lieu"><time>${heure(t)}${autreJour ? `<small>${ech(jourMois(t.slice(0, 10)))}</small>` : ''}</time><span class="fil"></span><div><b>${ech(LIEUX[id] ?? nomVille(id))} (${ech(id)})</b>${ici ? `<p class="ici">${heure(ici)} chez toi${ici.slice(0, 10) !== t.slice(0, 10) ? `, le ${ech(jourMois(ici.slice(0, 10)))}` : ''}</p>` : ''}</div></li>`;
   };
   const jambe = (x) => {
     const p = [parseInt(x.jambes, 10) ? `${parseInt(x.jambes, 10)} cm pour les jambes` : null, ...new Set((x.services ?? []).map(service).filter(Boolean))].filter(Boolean);
@@ -165,13 +171,13 @@ function fiche(o) {
   };
   const etapes = vols.map((x, i) => {
     const l = pauses[i];
-    return `${lieu(x.de, x.depart, vols[0].depart)}${jambe(x)}${lieu(x.vers, x.arrivee, vols[0].depart)}${l ? `<li class="attente"><span></span><span class="fil"></span><div><b>${duree(l.duree)} d'escale</b>${l.nuit ? ', avec une nuit sur place' : ''}</div></li>` : ''}`;
+    return `${lieu(x.de, x.depart, vols[0].depart, reels[i]?.depart)}${jambe(x)}${lieu(x.vers, x.arrivee, vols[0].depart, reels[i]?.arrivee)}${l ? `<li class="attente"><span></span><span class="fil"></span><div><b>${duree(l.duree)} d'escale</b>${l.nuit ? ', avec une nuit sur place' : ''}</div></li>` : ''}`;
   }).join('');
   return `<div class="entete"><div class="compagnie">${logos.map((u) => `<img src="${ech(u)}" alt="" width="38" height="38" referrerpolicy="no-referrer">`).join('')}<span>${ech(o.compagnie)}</span></div><p>${escales(o.escales)}, ${duree(o.duree)}. ${ech(periode(o.cle))}.</p></div>
     ${vols.length ? `<div class="barres" aria-hidden="true"${vols.length < 2 ? ' hidden' : ''}>${vols.map((x, i) => `<div class="air" style="flex:${part(x.duree)}">${part(x.duree) > 0.18 ? duree(x.duree) : ''}</div>${pauses[i] ? `<div class="sol" style="flex:${part(pauses[i].duree)}">${part(pauses[i].duree) > 0.3 ? `${duree(pauses[i].duree)}<br>à ${ech(nomVille(pauses[i].id))}` : ''}</div>` : ''}`).join('')}</div>
     <ol class="heures">${etapes}</ol>` : `<p class="note" style="margin:0 0 22px">Décollage à ${ech(o.heure ?? '?')} de ${ech(LIEUX[o.de] ?? o.de)}. Les horaires complets arrivent au prochain scan de cette date.</p>`}
     <dl class="faits">${faits.map(([a, b]) => `<div><dt>${a}</dt><dd>${ech(b)}</dd></div>`).join('')}</dl>
-    <p class="note" style="grid-column:1/-1">Heures locales. Le vol retour se choisit ensuite sur Google Flights, au même prix ou plus cher.${o.vers === 'FLL' ? ' Fort Lauderdale est au nord de Miami, compte le trajet en plus.' : ''}</p>`;
+    <p class="note" style="grid-column:1/-1">${ailleurs ? `Les heures en gras sont celles sur place. «\u00a0Chez toi\u00a0» suit le fuseau de ton appareil (${ech(FUSEAU)}). ` : 'Heures locales. '}Le vol retour se choisit ensuite sur Google Flights, au même prix ou plus cher.${o.vers === 'FLL' ? ' Fort Lauderdale est au nord de Miami, compte le trajet en plus.' : ''}</p>`;
 }
 const images = (boite) => { for (const im of boite.querySelectorAll('img')) im.addEventListener('error', () => im.remove()); };
 

@@ -9,7 +9,7 @@
 - **Deux villes suivies de près** : Miami et Los Angeles.
 - **Une réglette du moins cher au plus rapide** : le prix, les dates et le trajet changent sous le doigt.
 - **Un globe interactif** qui montre le vrai trajet, à l'échelle : 1 seconde pour 3 heures de voyage, escales comprises.
-- **Le détail de chaque vol** : horaires, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
+- **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **Courbe du meilleur prix**, jour après jour.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.

@@ -81,6 +81,7 @@ h1 svg{width:34px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:
 .heures .lieu:first-child .fil::before{top:10px}.heures .lieu:last-child .fil::before{bottom:auto;height:10px}
 .heures .attente .fil::before{border-left:4px dotted var(--rose)}
 .heures b{font-size:18px;line-height:1.45}
+.heures .ici{color:var(--vif);font-weight:600;font-size:16px;line-height:1.35}.heures .lieu:last-child .ici{padding-bottom:4px}
 .heures .leg,.heures .attente div{padding:8px 0 22px;color:var(--doux)}
 .heures .attente{color:var(--encre)}.heures .attente div{color:var(--encre)}
 .pastilles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}

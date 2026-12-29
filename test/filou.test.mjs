@@ -6,6 +6,7 @@ import { ErreurBloquante, lireDeals, lireVols } from '../scan/serpapi.mjs';
 import { choisirAlertes, envoyer, messageDiscord } from '../scan/alertes.mjs';
 import { scanner } from '../scan/scan.mjs';
 import { ajouter, ecart } from '../scan/dates.mjs';
+import { chezToi, instant, instants } from '../site/js/heures.js';
 
 const lire = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const config = lire('fixtures/config.json'); // figée : changer un réglage ne doit pas casser les tests
@@ -207,4 +208,20 @@ test('le message Discord est lisible et respecte ses limites', async () => {
   assert.match(messageDiscord({ suivies: [long], ailleurs: [] }).embeds[0].description, /1 escale · 23 h 20\. En direct : 787 €, Direct Air/);
   assert.equal(await envoyer(choix, undefined), false);
   await assert.rejects(envoyer(choix, 'http://127.0.0.1:1/secret'), (e) => !e.message.includes('secret'));
+});
+
+test("l'heure de la personne qui regarde est exacte, date comprise", () => {
+  const direct = [{ depart: '2027-07-15 17:00', arrivee: '2027-07-15 20:50', duree: 590 }];
+  const [v] = instants(direct, []);
+  assert.equal(new Date(v.depart).toISOString(), '2027-07-15T15:00:00.000Z');
+  assert.equal(chezToi(v.depart, direct[0].depart, 'Europe/Paris'), null, 'même heure : rien à ajouter');
+  assert.equal(chezToi(v.arrivee, direct[0].arrivee, 'Europe/Paris'), '2027-07-16 02:50', 'le lendemain en France');
+  assert.equal(chezToi(v.arrivee, direct[0].arrivee, 'America/New_York'), null);
+  assert.equal(chezToi(v.depart, direct[0].depart, 'America/New_York'), '2027-07-15 11:00');
+  assert.equal(chezToi(v.depart, direct[0].depart, 'Asia/Kolkata'), '2027-07-15 20:30');
+  assert.equal(chezToi(v.arrivee + 7 * 60000, direct[0].arrivee, 'Europe/Paris'), null, 'durée fausse : rien plutôt que faux');
+  assert.equal(new Date(instant('2027-01-15 17:00', 'Europe/Paris')).toISOString(), '2027-01-15T16:00:00.000Z', 'heure d\'hiver');
+  assert.deepEqual(instants([], []), []);
+  const troue = instants([{ depart: '2027-07-15 10:00', duree: 60 }, { duree: 60 }], [{}]);
+  assert.equal(troue[1].depart, null, 'escale inconnue : on ne devine pas');
 });
