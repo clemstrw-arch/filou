@@ -4,9 +4,12 @@
 
 [Voir le site](https://clemstrw-arch.github.io/filou/)
 
-![Le site Filou : choix de la ville, meilleur prix et décor de plage](docs/apercu.png)
+![Le site Filou : prix en grand, réglette et globe avec le trajet de l'avion](docs/apercu.png)
 
 - **Deux villes suivies de près** : Miami et Los Angeles.
+- **Une réglette du moins cher au plus rapide** : le prix, les dates et le trajet changent sous le doigt.
+- **Un globe interactif** qui montre le vrai trajet, à l'échelle : 1 seconde pour 3 heures de voyage, escales comprises.
+- **Le détail de chaque vol** : horaires, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **Courbe du meilleur prix**, jour après jour.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
@@ -68,5 +71,6 @@ python3 -m http.server -d site
 - Un prix peut disparaître entre deux scans, surtout une erreur tarifaire.
 - GitHub lance parfois les scans avec du retard.
 - Le bagage en soute n'est pas toujours compris dans le prix.
+- Les détails concernent le vol aller. Le retour se choisit sur Google Flights : le lire demanderait deux fois plus de recherches.
 
-Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.
+Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Carte : Natural Earth. Aéroports : OurAirports. Les deux sont dans le domaine public. Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.

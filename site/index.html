@@ -3,138 +3,109 @@
 <head>
 <meta charset="utf-8">
 <title>Filou, vols de fin juillet</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Filou surveille les vols de Paris vers Miami et Los Angeles fin juillet, et prévient quand un prix chute.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ff86ac">
+<meta name="theme-color" content="#ffa9c2">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="saut" href="#prix">Aller aux prix</a>
+<a class="saut" href="#dates">Aller aux prix</a>
 
 <header class="barre">
-  <a class="marque" href="#haut" aria-label="Filou, retour en haut"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#flamant"/></svg>Filou</a>
-  <nav aria-label="Principal">
-    <a href="#ailleurs">Ailleurs</a>
-    <a class="bouton" href="#prix">Voir les prix</a>
-  </nav>
+  <a href="#haut" aria-label="Filou, retour en haut"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#flamant"/></svg></a>
+  <div class="choix" id="villes" role="group" aria-label="Choisir la destination"></div>
 </header>
 
 <main id="haut">
 <section class="hero">
-  <svg class="decor" viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1fb3b4"/><stop offset="1" stop-color="#007f86"/></linearGradient>
-      <linearGradient id="sable" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9c9"/><stop offset="1" stop-color="#ffd59c"/></linearGradient>
-    </defs>
-    <circle cx="700" cy="330" r="150" fill="#ffe04a"/>
-    <g fill="#ffb1c8"><path d="M330 356v-70h44v-34h40v104zM420 356V230h34v-26h20v26h20v126zM506 356v-90h54v90zM900 356V236h30v-20h36v140zM972 356v-84h50v84z"/></g>
-    <path fill="url(#mer)" d="M0 352h1200v120H0z"/>
-    <g stroke="#bff0ec" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M610 372h170M640 390h104M664 408h60M120 384h70M300 402h90M470 380h50M900 398h80M1050 378h60"/></g>
-    <path fill="#fff" d="M0 440c90-20 170 12 270 2s190-24 310-6 210 14 330-2 200-12 290 2v40H0z"/>
-    <path fill="url(#sable)" d="M0 452c90-18 170 12 270 2s190-22 310-4 210 12 330-2 200-10 290 2v110H0z"/>
-    <!-- poste de secours de Miami Beach -->
-    <g>
-      <path fill="#d99a58" opacity=".5" d="M770 520h270l60 22H810z"/>
-      <g fill="#c2386c"><path d="M806 430h12v96h-12zM880 430h12v96h-12zM956 430h12v96h-12z"/></g>
-      <path stroke="#c2386c" stroke-width="7" d="M812 520l74-84M886 520l76-84" fill="none"/>
-      <path fill="#ffe04a" d="M776 418h222v18H776z"/><path fill="#e0b91f" d="M776 430h222v6H776z"/>
-      <path fill="#fff" d="M812 318h140v100H812z"/><path fill="#ffd3e1" d="M916 318h36v100h-36z"/>
-      <g fill="#00a3a6"><path d="M812 318h14v100h-14zM840 318h14v100h-14zM868 318h14v100h-14z"/></g>
-      <path fill="#3a0d2b" d="M896 344h38v40h-38z"/><path fill="#74c6c6" d="M900 348h30v18h-30z"/>
-      <path fill="#ff4f8b" d="M790 318l40-46h104l40 46z"/><path fill="#d92f6c" d="M920 272h14l40 46h-24z"/>
-      <path fill="#3a0d2b" d="M880 212h5v62h-5z"/><path fill="#ffe04a" d="M885 214c20-8 30 8 52 0v26c-22 8-32-8-52 0z"/>
-      <path stroke="#fff" stroke-width="5" fill="none" d="M780 418v-34h32M994 418v-34h-42"/>
-      <path fill="#fff" d="M998 422l62 100h-12l-60-96z"/><path stroke="#fff" stroke-width="5" d="M1010 446h-16M1024 470h-16M1040 496h-16"/>
-    </g>
-    <!-- palmiers -->
-    <g id="palmier">
-      <path fill="#8b3a4e" d="M1096 540c-4-100 2-190 26-280l14 4c-22 90-26 176-18 276z"/>
-      <path fill="#6d2740" d="M1112 540c-6-100 0-190 18-277l6 1c-22 90-26 176-18 276z"/>
-      <g fill="#00666c"><path d="M1130 262c-40-44-92-46-124-14 44-10 84-6 124 14zM1130 262c-52-10-96 14-108 58 34-34 68-50 108-58zM1130 262c8-52 44-78 90-68-38 14-66 34-90 68zM1130 262c46-26 92-14 108 28-34-24-68-32-108-28z"/></g>
-      <g fill="#00868a"><path d="M1130 262c-30-54-10-100 30-112-18 38-24 72-30 112zM1130 262c36 10 58 44 48 88-10-40-24-64-48-88zM1130 262c-24 20-36 54-24 90 2-36 10-62 24-90z"/></g>
-      <circle cx="1126" cy="270" r="9" fill="#ffb35c"/><circle cx="1138" cy="272" r="8" fill="#e58a35"/>
-    </g>
-    <!-- avion -->
-    <g class="avion"><path d="M560 214C640 160 710 134 790 112" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 18"/>
-    <g transform="translate(850 92) rotate(-13)">
-      <path fill="#ffd3e1" d="M-6-4 34-46h16L30-4z"/>
-      <path fill="#fff" d="M-48-10c30-6 86-8 112 0 12 4 12 14 0 18-30 8-88 6-116 0l-22-32h16z"/>
-      <path fill="#ffd3e1" d="M-52 8c28 6 86 8 116 0 6-2 9-5 9-9-34 8-84 8-128 2z"/>
-      <path fill="#ff4f8b" d="M-74-24h16l12 16-14 4z"/>
-      <path fill="#f3a5bf" d="M-10 4 26 4-14 48h-16z"/>
-      <g fill="#007f86"><circle cx="-24" cy="-4" r="3"/><circle cx="-12" cy="-5" r="3"/><circle cx="0" cy="-5" r="3"/><circle cx="12" cy="-5" r="3"/><circle cx="24" cy="-5" r="3"/><path d="M48-8c8 0 14 2 17 5H48z"/></g>
-    </g></g>
-  </svg>
-  <div class="cadre">
-    <h1>Miami ou LA fin juillet</h1>
-    <div class="choix villes" role="group" aria-label="Choisir la destination"></div>
-    <div id="meilleur" class="billet" aria-live="polite"><p class="attente">Chargement des prix</p></div>
+  <div class="ciel" aria-hidden="true">
+    <i class="soleil"></i>
+    <svg class="nuage n1" viewBox="0 -24 200 106"><use href="#nuage" x="0" y="-24" width="200" height="106"/></svg>
+    <svg class="nuage n2" viewBox="0 -24 200 106"><use href="#nuage" x="0" y="-24" width="200" height="106"/></svg>
+    <svg class="nuage n3" viewBox="0 -24 200 106"><use href="#nuage" x="0" y="-24" width="200" height="106"/></svg>
+  </div>
+  <div class="mot">
+    <h1>Paris <svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 8h36l-6-6M42 16H6l6 6"/></svg><span class="lu">vers</span> <span class="ville">Miami</span></h1>
+    <p id="prix" class="geant" aria-hidden="true">&nbsp;</p>
+    <p id="phrase" class="phrase" role="status">Chargement des prix</p>
+    <div id="reglage" class="reglage" hidden>
+      <div class="bouts" aria-hidden="true"><span>Moins cher</span><span>Plus rapide</span></div>
+      <div class="rail"><div id="crans" class="crans" aria-hidden="true"></div>
+      <input id="curseur" type="range" min="0" max="1" step="any" aria-label="Du vol le moins cher au plus rapide"></div>
+      <div id="durees" class="durees" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="monde" aria-hidden="true"><canvas id="globe"></canvas><p id="horloge" class="horloge"></p></div>
+  <div class="actions"><a id="reserver" class="bouton" target="_blank" rel="noopener noreferrer" hidden>Voir ce vol</a><a class="bouton clair" href="#trajet">Les détails</a></div>
+</section>
+
+<section id="trajet" class="bloc">
+  <h2 id="titre-trajet">Le trajet, heure par heure</h2>
+  <div id="vol" class="tuile"></div>
+</section>
+
+<section id="dates" class="bloc">
+  <div class="titre">
+    <h2>Quel jour partir à <span class="ville"></span></h2>
+    <label class="bascule"><input type="checkbox" id="direct"><span></span>Vols directs</label>
+  </div>
+  <div class="deux">
+    <div class="tuile">
+      <table id="calendrier" class="calendrier"></table>
+      <div id="legende" class="legende"></div>
+    </div>
+    <aside id="panneau" class="tuile" aria-live="polite"></aside>
   </div>
 </section>
 
-<section id="prix" class="bande blanc">
-  <div class="cadre">
-    <div class="titre">
-      <h2>Quel jour partir à <span class="ville"></span></h2>
-      <div class="choix villes" role="group" aria-label="Choisir la destination"></div>
-      <label class="bascule"><input type="checkbox" id="direct"><span></span>Vols directs seulement</label>
-    </div>
-    <div class="deux">
-      <div>
-        <table id="calendrier" class="calendrier"></table>
-        <div id="legende" class="legende"></div>
-      </div>
-      <aside id="detail" class="detail" aria-live="polite"></aside>
+<section class="bloc">
+  <h2>Filou garde l'œil ouvert</h2>
+  <div class="bento">
+    <div id="jauge" class="tuile large"></div>
+    <div id="alerte" class="tuile soleil-fond"></div>
+    <div id="rebours" class="tuile vert-fond"></div>
+    <div id="histoire" class="tuile large" hidden>
+      <h3 id="titre-courbe">Le meilleur prix, jour après jour</h3>
+      <div id="courbe" class="courbe" tabindex="0" role="group" aria-labelledby="titre-courbe"></div>
+      <details class="chiffres"><summary>Voir les chiffres</summary><div id="chiffres"></div></details>
     </div>
   </div>
 </section>
 
-<section class="bande pale">
-  <div class="cadre">
-    <h2 id="titre-courbe">Le meilleur prix pour <span class="ville"></span>, jour après jour</h2>
-    <div id="courbe" class="courbe" tabindex="0" role="group" aria-labelledby="titre-courbe"></div>
-    <details id="chiffres" class="chiffres"><summary>Voir les chiffres</summary><div></div></details>
-  </div>
-</section>
-
-<section id="ailleurs" class="bande vert">
-  <div class="cadre">
-    <div class="titre">
-      <h2>Ailleurs, aux mêmes dates</h2>
-      <div class="choix tri" role="group" aria-label="Trier les destinations">
-        <button type="button" data-tri="remise" aria-pressed="true">Plus grosse remise</button>
-        <button type="button" data-tri="prix" aria-pressed="false">Moins cher</button>
-      </div>
-    </div>
-    <div id="cartes" class="cartes" tabindex="0" role="group" aria-label="Destinations"></div>
-    <div class="fleches">
-      <button type="button" data-sens="-1" aria-label="Destinations précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" data-sens="1" aria-label="Destinations suivantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<section id="ailleurs" class="bloc">
+  <div class="titre">
+    <h2>Ailleurs, aux mêmes dates</h2>
+    <div class="choix" id="tri" role="group" aria-label="Trier les destinations">
+      <button type="button" data-v="remise">Grosse remise</button>
+      <button type="button" data-v="prix">Moins cher</button>
     </div>
   </div>
+  <div id="cartes" class="cartes" tabindex="0" role="group" aria-label="Destinations"></div>
 </section>
 
-<section class="bande blanc">
-  <div class="cadre">
-    <h2>Comment ça marche</h2>
-    <ol class="etapes" id="etapes"></ol>
-  </div>
+<section class="bloc">
+  <h2>Comment ça marche</h2>
+  <ol class="etapes" id="etapes"></ol>
 </section>
 </main>
 
-<footer class="bande prune">
-  <div class="cadre">
-    <p class="marque"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#flamant"/></svg>Filou</p>
-    <p id="etat"></p>
-    <p>Prix aller-retour par personne, relevés sur Google Flights. Ils peuvent changer avant ta réservation, et le bagage en soute n'est pas toujours compris. Filou ne vend rien : tu réserves chez la compagnie.</p>
-  </div>
+<footer class="bloc">
+  <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#flamant"/></svg>
+  <p id="etat"></p>
+  <p>Prix aller-retour par personne, relevés sur Google Flights. Ils peuvent changer avant ta réservation, et le bagage en soute n'est pas toujours compris. Filou ne vend rien : tu réserves chez la compagnie.</p>
 </footer>
 
+<dialog id="fiche" class="fiche" aria-label="Détails du vol">
+  <div class="poignee"><i></i><button type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="contenu"></div>
+</dialog>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nuage" viewBox="0 -24 200 106"><path d="M28 80a26 26 0 01-3-52 24 24 0 0130-13 38 38 0 0170 4 27 27 0 0136 14 24 24 0 0112 47z"/></symbol>
   <symbol id="flamant" viewBox="-6 0 540 540"><circle cx="264" cy="270" r="270" fill="#ffe04a"/><path d="M268 360v112M322 352l22 52-46 24" fill="none" stroke="#3a0d2b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path fill="#ff4f8b" d="M146 296c0-58 66-84 142-80 78 4 138 34 162 76-42 56-112 86-184 84-70-2-120-32-120-80z"/><path fill="none" stroke="#ff4f8b" stroke-width="50" stroke-linecap="round" d="M176 290c0-70 118-74 118-152 0-44-42-62-76-46"/><ellipse cx="208" cy="112" rx="46" ry="39" fill="#ff4f8b"/><path fill="#ffd3e1" d="M176 84c-36 6-62 28-68 60l66 6c6-8 12-14 20-18-14-12-20-28-18-48z"/><path fill="#3a0d2b" d="M110 136c-8 28-2 52 18 70 6-26 24-46 52-60-22-10-46-14-70-10z"/><path fill="#d92f6c" d="M256 284c50-32 122-28 194 8-54 52-136 56-194-8z"/><circle cx="212" cy="104" r="10" fill="#3a0d2b"/><circle cx="215.500" cy="100.500" r="3.400" fill="#fff"/></symbol>
 </svg>
 <script type="module" src="js/app.js"></script>

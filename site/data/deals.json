@@ -5601,7 +5601,10 @@
        "correspondances": []
       }
      ],
-     "habituel": null,
+     "habituel": [
+      740,
+      970
+     ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-17+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
      "vu": "2026-12-29T00:15:36.582Z"
     },
