@@ -1,63 +1,69 @@
 // Choisit ce qui mérite une alerte, puis l'envoie sur Discord.
-import { lisible } from './dates.mjs';
+import { cle, JOUR } from '../site/js/dates.js';
+import { dateMoyenne, duree, escales } from '../site/js/textes.js';
 
-const REPOS = 7 * 86400000; // pas deux fois la même alerte en une semaine...
+const REPOS = 7 * JOUR; // pas deux fois la même alerte en une semaine...
 const BAISSE = 10; // ...sauf si le prix a encore perdu 10 €
 
-export function choisirAlertes({ suivies, ailleurs }, deja, config, now) {
-  const nouveau = ({ id, prix }) => {
-    const a = deja[id];
-    return !a || now - Date.parse(a.quand) > REPOS || prix <= a.prix - BAISSE;
+// Discord accepte 10 cartes par message.
+const SUIVIES_MAX = 6;
+const AILLEURS_MAX = 4;
+
+// Il refuse aussi un message de plus de 6 000 caractères, les liens étant ce qui prend le plus de place.
+const PLACE = 5200;
+const CARTE_SANS_LIENS = 400;
+
+const ROSE = 0xff4f8b;
+const VERT = 0x007f86;
+
+export function choisirAlertes({ suivies, ailleurs }, deja, { remiseMin }, maintenant) {
+  const nouvelle = ({ id, prix }) => {
+    const avant = deja[id];
+    return !avant || maintenant - Date.parse(avant.quand) > REPOS || prix <= avant.prix - BAISSE;
   };
-  // Discord accepte 10 cartes par message : 6 pour les villes suivies, 4 pour les autres.
   return {
     suivies: suivies
-      .filter((v) => v.prix != null && v.prix < v.seuil && nouveau(v))
-      .sort((x, y) => x.prix / x.seuil - y.prix / y.seuil)
-      .slice(0, 6),
+      .filter((v) => v.prix < v.seuil && nouvelle(v))
+      .sort((a, b) => a.prix / a.seuil - b.prix / b.seuil)
+      .slice(0, SUIVIES_MAX),
     ailleurs: ailleurs
-      .map((v) => ({ ...v, id: `${v.vers}_${v.depart}_${v.retour}` }))
-      .filter((v) => v.remise != null && v.remise >= config.remiseMin && nouveau(v))
-      .sort((x, y) => y.remise - x.remise)
-      .slice(0, 4),
+      .map((v) => ({ ...v, id: `${v.vers}_${cle(v.depart, v.retour)}` }))
+      .filter((v) => v.remise != null && v.remise >= remiseMin && nouvelle(v))
+      .sort((a, b) => b.remise - a.remise)
+      .slice(0, AILLEURS_MAX),
   };
 }
 
-const escales = (n) => (n == null ? '' : n === 0 ? 'direct' : n === 1 ? '1 escale' : `${n} escales`);
-const duree = (m) => (m ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : '');
-// Le moins cher a parfois une très longue escale : on rappelle toujours le prix du direct.
-const detail = (v) => [`${v.de} → ${v.vers}`, v.compagnie, escales(v.escales), duree(v.duree)].filter(Boolean).join(' · ')
-  + (v.escales && v.direct ? `. En direct : ${v.direct.prix} €, ${v.direct.compagnie}` : '');
-const dates = (v) => `${lisible(v.depart)} → ${lisible(v.retour)}`;
+const resume = (v) => `${v.ville} à ${v.prix} € aller-retour${v.remise ? ` (−${v.remise} %)` : ''}`;
 
-export function titre({ suivies, ailleurs }) {
-  if (suivies.length) return `${suivies[0].ville} à ${suivies[0].prix} € aller-retour`;
-  const v = ailleurs[0];
-  return `${v.ville} à ${v.prix} € aller-retour (−${v.remise} %)`;
+function description(v) {
+  const vol = [`${v.de} → ${v.vers}`, v.compagnie, escales(v.escales).toLowerCase(), duree(v.duree)];
+  // Le moins cher a parfois une très longue escale : on rappelle toujours le prix du direct.
+  const direct = v.escales && v.direct ? `. En direct : ${v.direct.prix} €, ${v.direct.compagnie}` : '';
+  return `${dateMoyenne(v.depart)} → ${dateMoyenne(v.retour)}\n${vol.filter(Boolean).join(' · ')}${direct}`;
 }
 
-export function messageDiscord(choix) {
-  // Discord refuse un message de plus de 6 000 caractères : le titre mène toujours à l'offre, les liens écrits s'ajoutent s'il y a la place.
-  let reste = 5200;
+export function messageDiscord({ suivies, ailleurs }) {
+  let place = PLACE;
+  // Le titre d'une carte mène toujours à l'offre. Les liens écrits en dessous s'ajoutent s'il reste de la place.
   const liens = (v) => {
-    const l = [v.lien && `[Voir l'offre](${v.lien})`, v.page && `[Voir sur Filou](${v.page})`].filter(Boolean).join(' · ');
-    if (!l || l.length + 400 > reste) return '';
-    reste -= l.length;
-    return `\n${l}`;
+    const texte = [v.lien && `[Voir l'offre](${v.lien})`, v.page && `[Voir sur Filou](${v.page})`]
+      .filter(Boolean)
+      .join(' · ');
+    if (!texte || texte.length + CARTE_SANS_LIENS > place) return '';
+    place -= texte.length;
+    return `\n${texte}`;
   };
-  const carte = (v, couleur) => ({
-    title: `${v.ville} · ${v.prix} € aller-retour${v.remise ? ` (−${v.remise} %)` : ''}`.slice(0, 250),
+  const carte = (couleur) => (v) => ({
+    title: resume(v).slice(0, 250),
     url: v.lien ?? undefined,
-    description: `${dates(v)}\n${detail(v)}`.slice(0, 300) + liens(v),
+    description: description(v).slice(0, 300) + liens(v),
     color: couleur,
   });
   return {
     username: 'Filou',
-    content: `**${titre(choix)}** · vérifie vite, les prix bougent.`,
-    embeds: [
-      ...choix.suivies.map((v) => carte(v, 0xff4f8b)),
-      ...choix.ailleurs.map((v) => carte(v, 0x007f86)),
-    ],
+    content: `**${resume(suivies[0] ?? ailleurs[0])}** · vérifie vite, les prix bougent.`,
+    embeds: [...suivies.map(carte(ROSE)), ...ailleurs.map(carte(VERT))],
     allowed_mentions: { parse: [] },
   };
 }

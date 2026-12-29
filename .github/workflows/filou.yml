@@ -73,14 +73,11 @@ jobs:
       # Une adresse par version : sans ça, un navigateur peut mélanger la nouvelle page et l'ancien code.
       - name: Marquer la version du code
         run: |
-          for f in monde globe heures offre; do
-            sed -i "s|'./$f.js'|'./$f.js?v=$(sha1sum "site/js/$f.js" | cut -c1-8)'|" site/js/app.js
-            grep -F "./$f.js?v=" site/js/app.js
-          done
-          for f in css/style.css js/app.js; do
-            sed -i "s|\"$f\"|\"$f?v=$(sha1sum "site/$f" | cut -c1-8)\"|" site/index.html
-            grep -F "$f?v=" site/index.html
-          done
+          version=$(cat site/js/*.js site/css/*.css | sha1sum | cut -c1-8)
+          sed -i -E "s#(from '\./[a-z]+\.js)'#\1?v=$version'#" site/js/*.js
+          sed -i -E "s#\"((js|css)/[a-z]+\.(js|css))\"#\"\1?v=$version\"#" site/index.html
+          if grep -nE "from '\./[^?]+'|\"(js|css)/[^?]+\"" site/js/*.js site/index.html; then exit 1; fi
+          echo "Version $version"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

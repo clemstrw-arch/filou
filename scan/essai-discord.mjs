@@ -2,9 +2,16 @@
 import { envoyer } from './alertes.mjs';
 
 const essai = {
-  ville: 'Test, Miami', prix: 499, depart: '2027-07-17', retour: '2027-07-27',
-  de: 'CDG', vers: 'MIA', compagnie: 'Compagnie exemple', escales: 0,
-  lien: 'https://www.google.com/travel/flights', page: null,
+  ville: 'Test, Miami',
+  prix: 499,
+  depart: '2027-07-17',
+  retour: '2027-07-27',
+  de: 'CDG',
+  vers: 'MIA',
+  compagnie: 'Compagnie exemple',
+  escales: 0,
+  lien: 'https://www.google.com/travel/flights',
+  page: null,
 };
 
 try {

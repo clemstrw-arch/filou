@@ -62,12 +62,23 @@ npm test
 python3 -m http.server -d site
 ```
 
-| Dossier | Contenu |
+`npm run format` remet tout le code en forme avec Prettier.
+
+| Où | Contenu |
 |---|---|
-| `scan/` | Recherche des prix, gestion du quota, alertes |
-| `site/` | Le site, en HTML, CSS et JavaScript |
+| `scan/scan.mjs` | Point de départ : lit les fichiers, lance le scan, enregistre |
+| `scan/scanner.mjs` | Le déroulé d'un scan |
+| `scan/plan.mjs` | Quelles dates chercher, et combien de recherches dépenser |
+| `scan/serpapi.mjs` | Lecture de Google Flights |
+| `scan/alertes.mjs` | Messages Discord |
+| `site/js/app.js` | Point de départ du site : charge les prix et met la page en route |
+| `site/js/etat.js` | Ce que la page affiche en ce moment (ville, vol, dates) |
+| `site/js/` | Un fichier par morceau de page : `reglette`, `detail`, `calendrier`, `achat`, `courbe`, `globe`... |
+| `site/data/` | Les prix, écrits par le scan |
 | `donnees/` | Alertes déjà envoyées |
 | `test/` | Tests, avec les réponses d'exemple de la documentation SerpApi |
+
+Le scan et le site partagent `dates`, `textes`, `choix` et `offre`, dans `site/js/`.
 
 ## Limites
 

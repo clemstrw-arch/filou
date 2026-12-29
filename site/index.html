@@ -15,6 +15,29 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+<link rel="modulepreload" href="js/achat.js">
+<link rel="modulepreload" href="js/ailleurs.js">
+<link rel="modulepreload" href="js/calendrier.js">
+<link rel="modulepreload" href="js/choix.js">
+<link rel="modulepreload" href="js/courbe.js">
+<link rel="modulepreload" href="js/dates.js">
+<link rel="modulepreload" href="js/detail.js">
+<link rel="modulepreload" href="js/etapes.js">
+<link rel="modulepreload" href="js/etat.js">
+<link rel="modulepreload" href="js/feuille.js">
+<link rel="modulepreload" href="js/globe.js">
+<link rel="modulepreload" href="js/heures.js">
+<link rel="modulepreload" href="js/lieux.js">
+<link rel="modulepreload" href="js/monde.js">
+<link rel="modulepreload" href="js/offre.js">
+<link rel="modulepreload" href="js/page.js">
+<link rel="modulepreload" href="js/photo.js">
+<link rel="modulepreload" href="js/reglette.js">
+<link rel="modulepreload" href="js/sphere.js">
+<link rel="modulepreload" href="js/textes.js">
+<link rel="modulepreload" href="js/veille.js">
+<link rel="modulepreload" href="js/voyage.js">
 </head>
 <body>
 <a class="saut" href="#dates">Aller aux prix</a>
@@ -38,13 +61,19 @@
     <p id="phrase" class="phrase" role="status">Chargement des prix</p>
     <div id="reglage" class="reglage" hidden>
       <div class="bouts" aria-hidden="true"><span>Moins cher</span><span>Plus rapide</span></div>
-      <div class="rail"><div id="crans" class="crans" aria-hidden="true"></div>
-      <input id="curseur" type="range" min="0" max="1" step="any" aria-label="Du vol le moins cher au plus rapide"></div>
+      <div class="rail">
+        <div id="crans" class="crans" aria-hidden="true"></div>
+        <input id="curseur" type="range" min="0" max="1" step="any" aria-label="Du vol le moins cher au plus rapide">
+      </div>
       <div id="durees" class="durees" aria-hidden="true"></div>
     </div>
   </div>
   <div class="monde" aria-hidden="true"><canvas id="globe"></canvas><p id="horloge" class="horloge"></p></div>
-  <div class="actions"><a id="reserver" class="bouton" target="_blank" rel="noopener noreferrer" hidden>Voir l'offre</a><a class="bouton clair" href="#trajet">Les détails</a><button type="button" id="envoyer" class="bouton clair partage rond" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M6 11H5v10h14V11h-1"/></svg><span>Envoyer</span></button></div>
+  <div class="actions">
+    <a id="reserver" class="bouton" target="_blank" rel="noopener noreferrer" hidden>Voir l'offre</a>
+    <a class="bouton clair" href="#trajet">Les détails</a>
+    <button type="button" id="envoyer" class="bouton clair partage rond" hidden><svg aria-hidden="true"><use href="#envoi"/></svg><span>Envoyer</span></button>
+  </div>
 </section>
 
 <section id="photo" class="photo" hidden>
@@ -54,7 +83,7 @@
 </section>
 
 <section id="trajet" class="bloc">
-  <h2 id="titre-trajet">Le trajet, heure par heure</h2>
+  <h2>Le trajet, heure par heure</h2>
   <div id="vol" class="tuile"></div>
 </section>
 
@@ -110,14 +139,18 @@
 </footer>
 
 <dialog id="fiche" class="fiche" aria-label="Détails du vol">
-  <div class="poignee"><i></i><button type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="poignee">
+    <i></i>
+    <button type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <div id="contenu"></div>
 </dialog>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Dessins réutilisés dans la page avec <use> -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
   <symbol id="nuage" viewBox="0 -24 200 106"><path d="M28 80a26 26 0 01-3-52 24 24 0 0130-13 38 38 0 0170 4 27 27 0 0136 14 24 24 0 0112 47z"/></symbol>
-  <symbol id="flamant" viewBox="-6 0 540 540"><circle cx="264" cy="270" r="270" fill="#ffe04a"/><path d="M268 360v112M322 352l22 52-46 24" fill="none" stroke="#3a0d2b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path fill="#ff4f8b" d="M146 296c0-58 66-84 142-80 78 4 138 34 162 76-42 56-112 86-184 84-70-2-120-32-120-80z"/><path fill="none" stroke="#ff4f8b" stroke-width="50" stroke-linecap="round" d="M176 290c0-70 118-74 118-152 0-44-42-62-76-46"/><ellipse cx="208" cy="112" rx="46" ry="39" fill="#ff4f8b"/><path fill="#ffd3e1" d="M176 84c-36 6-62 28-68 60l66 6c6-8 12-14 20-18-14-12-20-28-18-48z"/><path fill="#3a0d2b" d="M110 136c-8 28-2 52 18 70 6-26 24-46 52-60-22-10-46-14-70-10z"/><path fill="#d92f6c" d="M256 284c50-32 122-28 194 8-54 52-136 56-194-8z"/><circle cx="212" cy="104" r="10" fill="#3a0d2b"/><circle cx="215.500" cy="100.500" r="3.400" fill="#fff"/></symbol>
+  <symbol id="envoi" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M6 11H5v10h14V11h-1"/></symbol>
+  <symbol id="flamant" viewBox="-6 0 540 540"><circle cx="264" cy="270" r="270" fill="#ffe04a"/><path d="M268 360v112M322 352l22 52-46 24" fill="none" stroke="#3a0d2b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path fill="#ff4f8b" d="M146 296c0-58 66-84 142-80 78 4 138 34 162 76-42 56-112 86-184 84-70-2-120-32-120-80z"/><path fill="none" stroke="#ff4f8b" stroke-width="50" stroke-linecap="round" d="M176 290c0-70 118-74 118-152 0-44-42-62-76-46"/><ellipse cx="208" cy="112" rx="46" ry="39" fill="#ff4f8b"/><path fill="#ffd3e1" d="M176 84c-36 6-62 28-68 60l66 6c6-8 12-14 20-18-14-12-20-28-18-48z"/><path fill="#3a0d2b" d="M110 136c-8 28-2 52 18 70 6-26 24-46 52-60-22-10-46-14-70-10z"/><path fill="#d92f6c" d="M256 284c50-32 122-28 194 8-54 52-136 56-194-8z"/><circle cx="212" cy="104" r="10" fill="#3a0d2b"/><circle cx="215.5" cy="100.5" r="3.4" fill="#fff"/></symbol>
 </svg>
-<script type="module" src="js/app.js"></script>
 </body>
 </html>

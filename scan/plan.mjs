@@ -1,16 +1,17 @@
 // Décide quoi chercher : le quota gratuit ne permet pas de tout vérifier chaque jour.
-import { ajouter, ecart } from './dates.mjs';
+import { ajouter, cle, ecart, JOUR } from '../site/js/dates.js';
 
-export const cle = (depart, retour) => `${depart}_${retour}`;
+// Un prix plus vieux que ça est à revérifier. Moins de deux jours, pour que l'heure exacte du scan ne compte pas.
+const VIEUX = 1.5 * JOUR;
 
 // Tous les allers-retours possibles dans la fenêtre.
 export function paires({ fenetre, nuits }) {
   const liste = [];
-  for (let d = fenetre.debut; ecart(d, fenetre.fin) >= nuits.min; d = ajouter(d, 1)) {
+  for (let depart = fenetre.debut; ecart(depart, fenetre.fin) >= nuits.min; depart = ajouter(depart, 1)) {
     for (let n = nuits.min; n <= nuits.max; n++) {
-      const r = ajouter(d, n);
-      if (r > fenetre.fin) break;
-      liste.push({ cle: cle(d, r), depart: d, retour: r, nuits: n });
+      const retour = ajouter(depart, n);
+      if (retour > fenetre.fin) break;
+      liste.push({ cle: cle(depart, retour), depart, retour, nuits: n });
     }
   }
   return liste;
@@ -18,47 +19,52 @@ export function paires({ fenetre, nuits }) {
 
 // Découpe les départs en petites fenêtres dont tous les séjours tiennent avant la date de fin.
 export function fenetresDeals({ fenetre, nuits }, jour) {
-  const sorties = [];
+  const fenetres = [];
   const dernier = ajouter(fenetre.fin, -nuits.min);
-  for (let a = fenetre.debut; a <= dernier; a = ajouter(a, 3)) {
-    const b = [ajouter(a, 2), dernier].sort()[0];
-    const max = Math.min(nuits.max, ecart(b, fenetre.fin));
-    if (b <= jour) continue;
-    sorties.push({ debut: a > jour ? a : ajouter(jour, 1), fin: b, min: nuits.min, max });
+  for (let debut = fenetre.debut; debut <= dernier; debut = ajouter(debut, 3)) {
+    const fin = [ajouter(debut, 2), dernier].sort()[0];
+    if (fin <= jour) continue;
+    fenetres.push({
+      debut: debut > jour ? debut : ajouter(jour, 1),
+      fin,
+      min: nuits.min,
+      max: Math.min(nuits.max, ecart(fin, fenetre.fin)),
+    });
   }
-  return sorties;
+  return fenetres;
 }
+
+const premierDuMoisSuivant = (jour) => `${ajouter(`${jour.slice(0, 8)}01`, 32).slice(0, 8)}01`;
 
 // Combien de recherches ce scan peut dépenser sans vider le quota avant son renouvellement.
 // "demande" permet de lancer à la main un scan plus gros, par exemple pour remplir le calendrier.
 export function budget(compte, config, jour, demande = 0) {
-  const parHeure = (compte.account_rate_limit_per_hour ?? Infinity) - (compte.this_hour_searches ?? 0);
-  const reste = Math.max(0, Math.min(compte.total_searches_left ?? compte.plan_searches_left ?? 0, parHeure));
-  if (demande > 0) return Math.min(demande, reste);
-  const finDeMois = ajouter(jour.slice(0, 8) + '01', 32).slice(0, 8) + '01';
-  const renouvellement = compte.plan_renewal_date || finDeMois;
-  const jours = Math.max(1, ecart(jour, renouvellement));
   const quota = compte.total_searches_left ?? compte.plan_searches_left ?? 0;
+  const cetteHeure = (compte.account_rate_limit_per_hour ?? Infinity) - (compte.this_hour_searches ?? 0);
+  const possible = Math.max(0, Math.min(quota, cetteHeure));
+  if (demande > 0) return Math.min(demande, possible);
+  const jours = Math.max(1, ecart(jour, compte.plan_renewal_date || premierDuMoisSuivant(jour)));
   const parScan = Math.floor(quota / (jours * config.scansParJour));
   // S'il reste peu de quota, on fait quand même une recherche tant qu'il y en a.
-  return Math.min(config.rechercheMaxParScan, reste, Math.max(1, parScan));
+  return Math.min(config.rechercheMaxParScan, possible, Math.max(1, parScan));
 }
 
-// Ordre : les dates idéales et le meilleur prix connu de chaque ville s'ils datent de plus de deux jours,
-// puis les dates vérifiées il y a le plus longtemps. "villes" contient les prix connus de chaque ville cherchée.
-const VIEUX = 36 * 3600000; // deux scans du matin à la suite n'ont pas à revérifier les mêmes dates
-
-export function choisirPaire(toutes, villes, config, jour, now) {
+// Choisit les prochaines dates à vérifier : les dates idéales et le meilleur prix connu de chaque ville
+// s'ils sont vieux, sinon les dates vérifiées il y a le plus longtemps.
+// "villes" contient les prix connus de chaque ville cherchée.
+export function choisirPaire(toutes, villes, { ideal }, jour, maintenant) {
   const futures = toutes.filter((p) => p.depart > jour);
-  const vu = (c) => villes.map((v) => v[c]?.vu ?? '').sort()[0];
-  const prioritaires = [cle(config.ideal.depart, config.ideal.retour)];
-  for (const v of villes) {
-    const prix = Object.entries(v).filter(([, x]) => x.prix != null).sort((a, b) => a[1].prix - b[1].prix);
-    if (prix.length) prioritaires.push(prix[0][0]);
+  const vu = (cle) => villes.map((prix) => prix[cle]?.vu ?? '').sort()[0];
+  const vieux = (cle) => !(maintenant - Date.parse(vu(cle)) < VIEUX);
+  const meilleur = (prix) =>
+    Object.keys(prix)
+      .filter((cle) => prix[cle].prix != null)
+      .sort((a, b) => prix[a].prix - prix[b].prix)[0];
+
+  for (const prioritaire of [cle(ideal.depart, ideal.retour), ...villes.map(meilleur)]) {
+    const paire = futures.find((p) => p.cle === prioritaire);
+    if (paire && vieux(paire.cle)) return paire;
   }
-  const urgente = prioritaires.find((c) => futures.some((p) => p.cle === c) && !(now - Date.parse(vu(c)) < VIEUX));
-  if (urgente) return futures.find((p) => p.cle === urgente);
-  const loin = (p) =>
-    Math.abs(ecart(p.depart, config.ideal.depart)) + Math.abs(ecart(p.retour, config.ideal.retour));
+  const loin = (p) => Math.abs(ecart(p.depart, ideal.depart)) + Math.abs(ecart(p.retour, ideal.retour));
   return futures.sort((a, b) => vu(a.cle).localeCompare(vu(b.cle)) || loin(a) - loin(b))[0];
 }

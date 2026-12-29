@@ -1,0 +1,67 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { lire } from './fixtures/aide.mjs';
+import { lireDeals, lireVols } from '../scan/serpapi.mjs';
+
+test("lit la réponse d'exemple officielle de Google Flights", () => {
+  const r = lireVols(lire('vols.json'), ['AUS']);
+  assert.ok(r.prix > 0 && r.compagnie && r.de.length === 3 && r.vers.length === 3);
+  assert.ok(r.lien.startsWith('https://www.google.com/'));
+  assert.equal(r.habituel.length, 2);
+  assert.deepEqual(lireVols({ vide: true }, ['AUS']), { prix: null });
+  assert.deepEqual(lireVols(lire('vols.json'), ['MIA']), { prix: null }, "une autre ville n'est pas confondue");
+});
+
+test("lit la réponse d'exemple officielle des deals", () => {
+  const l = lireDeals(lire('deals.json'));
+  assert.equal(l.length, 3); // la doc en montre trois
+  assert.equal(l[0].ville, 'São Vicente');
+  assert.equal(l[0].remise, 77);
+  assert.ok(l[0].image && l[0].lien);
+  assert.equal(
+    lireDeals({
+      deals: [
+        {
+          ...lire('deals.json').deals[0],
+          flight_link: 'javascript:alert(1)',
+          thumbnail: 'https://mechant.example/x.png',
+        },
+      ],
+    })[0].lien,
+    null,
+  );
+});
+
+test('garde les détails des vols et écarte ceux qui sont plus chers et plus longs', () => {
+  const v = (price, total_duration, n = 1) => ({
+    price,
+    total_duration,
+    flights: Array.from({ length: n }, (_, i) => ({
+      airline: 'A',
+      duration: 60,
+      departure_airport: { id: i ? 'BEG' : 'CDG', time: '2027-07-17 10:00' },
+      arrival_airport: { id: i === n - 1 ? 'MIA' : 'BEG', time: '2027-07-17 20:00' },
+    })),
+  });
+  const r = lireVols(
+    { best_flights: [v(752, 590), v(700, 1400, 2)], other_flights: [v(600, 1615, 2), v(655, 950, 2), v(800, 580)] },
+    ['MIA'],
+  );
+  assert.deepEqual(
+    r.options.map((o) => o.prix),
+    [600, 655, 752],
+    '10 minutes de moins ne valent pas 48 € de plus',
+  );
+  assert.deepEqual(
+    lireVols({ best_flights: [v(815, 860, 2), v(1152, 695)] }, ['MIA']).options.map((o) => o.prix),
+    [815, 1152],
+    'le direct reste toujours',
+  );
+  assert.equal(r.prix, 600);
+  assert.equal(r.direct.prix, 752);
+  const o = lireVols(lire('vols.json'), ['AUS']).options[0];
+  assert.equal(o.vols.length, o.escales + 1);
+  assert.equal(o.correspondances.length, o.escales);
+  assert.ok(o.co2.kg > 0 && o.vols[0].avion && o.vols[0].logo && o.arrivee.length === 16);
+  assert.ok(o.vols.every((x) => x.services.every((e) => !/carbon|legroom/i.test(e))));
+});

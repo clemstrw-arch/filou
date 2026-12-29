@@ -10,6 +10,11 @@
   "scripts": {
     "scan": "node scan/scan.mjs",
     "essai-discord": "node scan/essai-discord.mjs",
-    "test": "node --test"
+    "test": "node --test \"test/*.test.mjs\"",
+    "format": "npx prettier@3 --write \"{scan,site,test}/**/*.{js,mjs,css}\" \"!site/js/monde.js\""
+  },
+  "prettier": {
+    "printWidth": 120,
+    "singleQuote": true
   }
 }

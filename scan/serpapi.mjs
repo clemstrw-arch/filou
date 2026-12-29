@@ -1,5 +1,8 @@
 // Lecture de Google Flights par SerpApi. Doc : https://serpapi.com/google-flights-api
+import { utiles } from '../site/js/choix.js';
+
 const BASE = 'https://serpapi.com';
+const OPTIONS_MAX = 5; // vols gardés par date
 
 export class ErreurBloquante extends Error {}
 
@@ -22,71 +25,90 @@ async function lire(chemin, params, apiKey) {
   return json;
 }
 
-const commun = (c) => ({ currency: 'EUR', hl: 'fr', gl: 'fr', type: 1, adults: c.adultes });
+const chercher = (moteur, config, params, apiKey) =>
+  lire(
+    '/search.json',
+    {
+      engine: moteur,
+      departure_id: config.departs.join(','),
+      currency: 'EUR',
+      hl: 'fr',
+      gl: 'fr',
+      type: 1, // aller-retour
+      adults: config.adultes,
+      ...params,
+    },
+    apiKey,
+  );
 
+// Le quota du compte. Cette demande ne compte pas comme une recherche.
 export const compte = (apiKey) => lire('/account.json', {}, apiKey);
 
 // Cherche une ou plusieurs villes d'un coup et renvoie { idVille: prix }.
 // Attention : groupée avec des villes moins chères, une ville lointaine perd ses vols les moins chers.
 export async function chercherVilles(config, villes, paire, apiKey) {
-  const json = await lire('/search.json', {
-    engine: 'google_flights',
-    departure_id: config.departs.join(','),
+  const params = {
     arrival_id: villes.flatMap((v) => v.arrivees).join(','),
     outbound_date: paire.depart,
     return_date: paire.retour,
-    sort_by: 2,
-    ...commun(config),
-  }, apiKey);
-  return Object.fromEntries(villes.map((v) => {
-    const r = lireVols(json, v.arrivees);
-    // Le lien d'une recherche groupée mélangerait les villes.
-    if (villes.length > 1 && r.prix != null) r.lien = lienVille(v.nom, paire);
-    return [v.id, r];
-  }));
+    sort_by: 2, // par prix
+  };
+  const json = await chercher('google_flights', config, params, apiKey);
+  return Object.fromEntries(
+    villes.map((ville) => {
+      const vol = lireVols(json, ville.arrivees);
+      // Le lien d'une recherche groupée mélangerait les villes.
+      if (villes.length > 1 && vol.prix != null) vol.lien = lienVille(ville.nom, paire);
+      return [ville.id, vol];
+    }),
+  );
 }
 
-const lienVille = (nom, p) => 'https://www.google.com/travel/flights?' + new URLSearchParams({
-  q: `Flights from Paris to ${nom} on ${p.depart} through ${p.retour}`, curr: 'EUR', hl: 'fr', gl: 'fr',
-});
-
-export async function chercherDeals(config, f, apiKey) {
-  const json = await lire('/search.json', {
-    engine: 'google_flights_deals',
-    departure_id: config.departs.join(','),
-    outbound_date: `${f.debut},${f.fin}`,
-    trip_length: `${f.min},${f.max}`,
-    ...commun(config),
-  }, apiKey);
-  return lireDeals(json);
+function lienVille(nom, { depart, retour }) {
+  const q = `Flights from Paris to ${nom} on ${depart} through ${retour}`;
+  return `https://www.google.com/travel/flights?${new URLSearchParams({ q, curr: 'EUR', hl: 'fr', gl: 'fr' })}`;
 }
 
-const lienGoogle = (u) => (typeof u === 'string' && u.startsWith('https://www.google.com/') ? u : null);
-const image = (u) => (typeof u === 'string' && /^https:\/\/[\w.-]+\.(gstatic|googleusercontent)\.com\//.test(u) ? u : null);
+// Les bons plans vers toutes les destinations, pour une fenêtre de départs.
+export async function chercherDeals(config, fenetre, apiKey) {
+  const params = {
+    outbound_date: `${fenetre.debut},${fenetre.fin}`,
+    trip_length: `${fenetre.min},${fenetre.max}`,
+  };
+  return lireDeals(await chercher('google_flights_deals', config, params, apiKey));
+}
 
-function offre(v) {
-  const s = v.flights;
+// Le site affiche ces adresses telles quelles : on ne garde que celles de Google.
+const siCommence = (debut) => (url) => (typeof url === 'string' && url.startsWith(debut) ? url : null);
+const lienGoogle = siCommence('https://www.google.com/');
+const logo = siCommence('https://www.gstatic.com/flights/');
+const IMAGE = /^https:\/\/[\w.-]+\.(gstatic|googleusercontent)\.com\//;
+const image = (url) => (IMAGE.test(url ?? '') ? url : null);
+
+function resume(v) {
+  const vols = v.flights;
   return {
     prix: Math.round(v.price),
-    compagnie: [...new Set(s.map((x) => x.airline))].join(' + '),
-    escales: s.length - 1,
+    compagnie: [...new Set(vols.map((x) => x.airline))].join(' + '),
+    escales: vols.length - 1,
     duree: v.total_duration ?? null,
-    de: s[0].departure_airport.id,
-    vers: s.at(-1).arrival_airport.id,
-    heure: s[0].departure_airport.time?.slice(-5) ?? null,
+    de: vols[0].departure_airport.id,
+    vers: vols.at(-1).arrival_airport.id,
   };
 }
 
-const logo = (u) => (typeof u === 'string' && u.startsWith('https://www.gstatic.com/flights/') ? u : null);
+function lireCo2(emissions) {
+  if (!Number.isFinite(emissions?.this_flight)) return null;
+  return { kg: Math.round(emissions.this_flight / 1000), ecart: emissions.difference_percent ?? null };
+}
 
 // Tout ce que Google sait du trajet aller. Le retour demanderait une deuxième recherche.
 function details(v) {
-  const co2 = v.carbon_emissions;
   return {
-    ...offre(v),
+    ...resume(v),
     depart: v.flights[0].departure_airport.time ?? null,
     arrivee: v.flights.at(-1).arrival_airport.time ?? null,
-    co2: Number.isFinite(co2?.this_flight) ? { kg: Math.round(co2.this_flight / 1000), ecart: co2.difference_percent ?? null } : null,
+    co2: lireCo2(v.carbon_emissions),
     vols: v.flights.map((x) => ({
       de: x.departure_airport.id,
       vers: x.arrival_airport.id,
@@ -101,35 +123,30 @@ function details(v) {
       services: (x.extensions ?? []).filter((e) => !/carbon|co2|jambes|legroom/i.test(e)),
       retards: x.often_delayed_by_over_30_min === true,
     })),
-    correspondances: (v.layovers ?? []).map((l) => ({ id: l.id, nom: l.name ?? '', duree: l.duration ?? null, nuit: l.overnight === true })),
+    correspondances: (v.layovers ?? []).map((l) => ({
+      id: l.id,
+      nom: l.name ?? '',
+      duree: l.duration ?? null,
+      nuit: l.overnight === true,
+    })),
   };
 }
 
-// Les vols qui valent le coup : chaque vol plus cher doit faire gagner du temps, à 100 € de l'heure au plus.
-// Le direct le moins cher reste toujours.
-const PRIX_HEURE_MAX = 100;
-function meilleurs(vols, direct) {
-  const gardes = [];
-  for (const v of vols) {
-    const avant = gardes.at(-1);
-    const gain = avant ? (avant.total_duration - v.total_duration) / 60 : 1;
-    if (!avant || v === direct || (gain > 0 && v.price - avant.price <= gain * PRIX_HEURE_MAX)) gardes.push(v);
-  }
-  return gardes.slice(0, 5).map(details);
-}
-
+// Les vols d'une recherche vers une ville : le moins cher, le direct le moins cher et ceux qui valent le coup.
 export function lireVols(json, arrivees) {
   const vols = [...(json.best_flights ?? []), ...(json.other_flights ?? [])]
     .filter((v) => Number.isFinite(v.price) && v.price > 0 && v.flights?.length)
     .filter((v) => arrivees.includes(v.flights.at(-1).arrival_airport.id))
     .sort((a, b) => a.price - b.price || (a.total_duration ?? Infinity) - (b.total_duration ?? Infinity));
   if (!vols.length) return { prix: null };
+
+  const options = vols.map(details);
+  const direct = options.findIndex((o) => o.escales === 0);
   const habituel = json.price_insights?.typical_price_range;
-  const direct = vols.find((v) => v.flights.length === 1);
   return {
-    ...offre(vols[0]),
-    direct: direct ? offre(direct) : null,
-    options: meilleurs(vols, direct),
+    ...resume(vols[0]),
+    direct: direct < 0 ? null : resume(vols[direct]),
+    options: utiles(options, { toujours: options[direct] }).slice(0, OPTIONS_MAX),
     habituel: Array.isArray(habituel) && habituel.length === 2 ? habituel : null,
     lien: lienGoogle(json.search_metadata?.google_flights_url),
   };
