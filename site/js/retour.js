@@ -21,6 +21,10 @@ export function avecRetour(vol, i) {
   return { ...vol, prix: retour.prix, retours: { ...vol.retours, prix: vol.retours.choix[i].prix, choisi: i } };
 }
 
+// Les vols de mêmes dates, du moins cher au plus cher. Google annonce parfois un prix qu'aucun retour ne permet :
+// si les retours sont connus, on compte le moins cher.
+export const auVraiPrix = (options = []) => options.map((vol) => avecRetour(vol, 0)).sort((a, b) => a.prix - b.prix);
+
 // Pour un vol sans retour connu, on suppose celui du même aller à d'autres dates.
 export function supposerRetours(vols) {
   const vus = new Map();

@@ -1,6 +1,6 @@
 // Ce que la page affiche en ce moment. Tous les morceaux du site lisent cet état.
 import { cle } from './dates.js';
-import { avecRetour } from './retour.js';
+import { auVraiPrix } from './retour.js';
 
 export const etat = {
   donnees: null, // le contenu de data/deals.json
@@ -20,11 +20,10 @@ export function datesIdeales(ville = destination()) {
   return cle(depart, retour);
 }
 
-// Les vols connus pour des dates, du moins cher au plus cher. Google annonce parfois un prix qu'aucun retour ne permet :
-// si les retours sont connus, on compte le moins cher.
+// Les vols connus pour des dates, du moins cher au plus cher.
 export function offres(cle, ville = destination()) {
-  const { options = [], lien, vu, habituel } = ville.paires[cle] ?? {};
-  return options.map((vol) => avecRetour({ ...vol, cle, lien, vu, habituel }, 0)).sort((a, b) => a.prix - b.prix);
+  const { options, lien, vu, habituel } = ville.paires[cle] ?? {};
+  return auVraiPrix(options).map((vol) => ({ ...vol, cle, lien, vu, habituel }));
 }
 export const toutesLesOffres = (ville = destination()) =>
   Object.keys(ville.paires).flatMap((cle) => offres(cle, ville));

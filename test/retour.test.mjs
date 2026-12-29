@@ -217,3 +217,56 @@ test('un retour trop long fait chercher aussi celui du vol suivant', async () =>
     [1146, 1504],
   );
 });
+
+test('Discord compte le vrai prix, même si le retour est trouvé pendant ce scan', async () => {
+  const [miami, losAngeles] = config.destinations;
+  const uneSeuleDate = { fenetre: { debut: '2027-07-17', fin: '2027-07-27' }, nuits: { min: 10, max: 10 } };
+  const c = {
+    ...config,
+    ...uneSeuleDate,
+    cleEnPlus: 'CLE',
+    tour: [['los-angeles']],
+    destinations: [{ ...miami, cle: 'CLE', rechercheMaxParScan: 1 }, losAngeles],
+  };
+  // Google annonce un vol à "annonce" €, mais son retour le moins cher le fait monter à "reel" €.
+  const passer = async (annonce, reel) => {
+    const messages = [];
+    const option = { ...vol(annonce), compagnie: 'Test Air', vols: [{ numero: 'AA 1' }], jeton: 'x' };
+    const historique = [{ jour: '2027-01-01', prix: annonce + 50 }];
+    const api = {
+      ...faux(annonce),
+      chercherVilles: async () => ({
+        miami: vol(annonce, { options: [{ ...option }], historique }),
+        'los-angeles': { prix: null },
+      }),
+      chercherRetours: async () => [{ prix: reel, duree: 600, vols: [], correspondances: [] }],
+    };
+    const { erreurs, etat: suite } = await scanner({
+      config: c,
+      donnees: null,
+      etat: {},
+      env: { SERPAPI_KEY: 'moi', CLE: 'ami' },
+      now: new Date('2027-01-10T16:23:00Z'),
+      api,
+      envoi: async (message) => messages.push(message),
+      log() {},
+    });
+    assert.deepEqual(erreurs, []);
+    return { messages, alertes: Object.values(suite.alertes).map(({ prix }) => prix) };
+  };
+  const { seuil } = miami;
+
+  const trompeur = await passer(seuil - 10, seuil + 20);
+  assert.deepEqual(trompeur.alertes, [], 'annoncé sous le seuil, mais trop cher en vrai');
+  const [resume] = trompeur.messages;
+  assert.match(resume.embeds[0].title, new RegExp(`Miami à ${seuil + 20} €`), 'le point de la semaine aussi');
+  assert.match(
+    resume.embeds[0].description,
+    /50 € de moins que la semaine dernière/,
+    'on compare des prix comparables',
+  );
+
+  const bon = await passer(seuil - 50, seuil - 30);
+  assert.match(bon.messages[0].content, new RegExp(`Miami à ${seuil - 30} €`));
+  assert.deepEqual(bon.alertes, [seuil - 30], 'le vrai prix est retenu');
+});

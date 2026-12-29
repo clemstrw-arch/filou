@@ -36,7 +36,7 @@ Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le s
 5. Pour chaque vol de la réglette, il cherche les vols retour. Google ne les donne qu'à partir d'un aller trouvé à l'instant, avec une recherche de plus. Ils sont revérifiés si le prix change, ou après deux semaines.
 6. Une fois par semaine, il relève le prix d'une nuit dans chaque quartier, aux dates idéales de la ville : hôtels 3 et 4 étoiles notés 4/5 ou plus, et logements Airbnb entiers notés 4,5/5 ou plus. Il garde un prix bas mais facile à trouver : un quart des logements sont moins chers. Comme les retours, ces recherches n'utilisent que ce que les vols n'utiliseront pas d'ici le renouvellement du quota.
 7. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
-8. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
+8. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. Le prix compté est celui du retour le moins cher quand il est connu, car Google annonce parfois un prix qu'aucun retour ne permet. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
 9. Le dimanche après-midi, un message résume la semaine : le meilleur vol de chaque ville, son évolution, l'avis de Filou, les bons plans ailleurs et les recherches restantes.
 
 ### L'avis de Filou

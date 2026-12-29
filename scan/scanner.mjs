@@ -6,6 +6,7 @@ import * as serpapi from './serpapi.mjs';
 import { voyagesUtiles } from '../site/js/choix.js';
 import { ajouter, cle, datesDe, enMs, JOUR, jourAParis } from '../site/js/dates.js';
 import { adresseVol, codeVol, lienOffre } from '../site/js/offre.js';
+import { auVraiPrix } from '../site/js/retour.js';
 import { enumerer } from '../site/js/textes.js';
 import { prixHabituel, verdict } from '../site/js/verdict.js';
 
@@ -78,11 +79,14 @@ function suivre(ville, config, donnees) {
   };
 }
 
+// Le prix à payer pour des dates : celui du retour le moins cher s'il est connu, sinon celui annoncé par Google.
+const vraiPrix = ({ prix, options }) => auVraiPrix(options)[0]?.prix ?? prix;
+
 // Les dates à venir les moins chères d'une ville, ou undefined si aucun prix n'est connu.
 const meilleurePaire = ({ toutes, paires }, jour) =>
   toutes
     .filter((p) => p.depart > jour && paires[p.cle]?.prix != null)
-    .sort((a, b) => paires[a.cle].prix - paires[b.cle].prix)[0];
+    .sort((a, b) => vraiPrix(paires[a.cle]) - vraiPrix(paires[b.cle]))[0];
 
 export async function scanner({
   config,
@@ -103,7 +107,7 @@ export async function scanner({
 
   const villes = config.destinations.filter((v) => !v.cle || env[v.cle]).map((v) => suivre(v, config, donnees));
   const suite = { ...etat };
-  const aujourdhui = { ailleurs: [], suivies: [] }; // les prix trouvés par ce scan
+  let ailleurs = []; // les bons plans trouvés par ce scan
   const jetons = new Map(); // pour chaque vol aller trouvé par ce scan, de quoi demander ses retours
   const quotas = [];
   const erreurs = [];
@@ -127,7 +131,7 @@ export async function scanner({
       `${noms} : il reste ${quota.total_searches_left} recherches, renouvelées le ${quota.plan_renewal_date ?? '?'}. ` +
         `Déjà utilisées ce mois-ci : ${quota.this_month_usage ?? '?'}. Pour ce scan : ${recherches.reste}.`,
     );
-    if (compte.principal) aujourdhui.ailleurs = await chercherAilleurs(compte.cle, recherches);
+    if (compte.principal) ailleurs = await chercherAilleurs(compte.cle, recherches);
     await chercherSuivies(compte, groupes, sesVilles, recherches);
     if (compte.enPlus) {
       recherches.reste = surplus(quota, reglages, jour, recherches.faites);
@@ -271,7 +275,6 @@ export async function scanner({
     } else {
       // Cherchée avec d'autres, une ville n'a pas de prix habituel : on garde le dernier connu.
       ville.paires[paire.cle] = { ...vol, habituel: vol.habituel ?? avant?.habituel ?? null, vu };
-      aujourdhui.suivies.push(pourAlerte(ville, paire, vol, config, env));
     }
     const meilleure = cherchee && meilleurePaire(ville, jour)?.cle === paire.cle;
     if (aSuivre || meilleure) ville.suivi = { cle: paire.cle, vu, prix: historique ?? [] };
@@ -285,13 +288,19 @@ export async function scanner({
     reglages: { fenetre, ideal, remiseMin, parLogement: logement?.personnes },
     quotas,
     destinations: Object.fromEntries(villes.map((v) => [v.id, resumer(v, jour)])),
-    ailleurs: fusionner(donnees?.ailleurs ?? [], aujourdhui.ailleurs, jour, now),
+    ailleurs: fusionner(donnees?.ailleurs ?? [], ailleurs, jour, now),
   };
 
+  // Les prix trouvés par ce scan. On les lit seulement maintenant, car les retours ont pu les changer.
+  const suivies = villes.flatMap((ville) =>
+    ville.toutes
+      .filter((p) => ville.paires[p.cle]?.vu === vu && ville.paires[p.cle].prix != null)
+      .map((paire) => pourDiscord(ville, paire, config, env)),
+  );
   suite.alertes = { ...etat.alertes };
   const discord = { config, now, envoi, webhook: env.DISCORD_WEBHOOK };
   try {
-    log(await prevenir(aujourdhui, suite.alertes, discord));
+    log(await prevenir({ suivies, ailleurs }, suite.alertes, discord));
     const dimanche = dernierDimanche(now);
     if (etat.dernierResume !== dimanche && (await envoyerResume(villes, nouvelles, jour, env, discord))) {
       suite.dernierResume = dimanche;
@@ -303,15 +312,20 @@ export async function scanner({
   return { donnees: nouvelles, etat: suite, erreurs };
 }
 
-// Ce qu'il faut savoir d'un vol pour écrire une alerte, avec ses liens vers l'offre et vers Filou.
-function pourAlerte(ville, paire, vol, config, env) {
-  const vols = vol.options[0]?.vols;
+// Le vol le moins cher pour des dates, à son vrai prix, avec ses liens vers l'offre et vers Filou.
+function pourDiscord(ville, paire, config, env) {
+  const vol = ville.paires[paire.cle];
+  const options = auVraiPrix(vol.options);
+  const vols = options[0]?.vols;
   const voyage = { depart: paire.depart, retour: paire.retour };
   const aeroports = { departs: config.departs, arrivees: ville.arrivees };
   const site = adresseSite(env);
   return {
     ...vol,
+    ...options[0],
     ...voyage,
+    options,
+    direct: options.find((o) => o.escales === 0) ?? vol.direct,
     id: `${ville.id}_${paire.cle}`,
     ville: ville.nom,
     seuil: ville.seuil,
@@ -341,12 +355,14 @@ function envoyerResume(villes, { ailleurs, quotas }, jour, env, { config, envoi,
   if (!avecPrix.length) return false;
   const lignes = avecPrix.map((ville) => {
     const paire = meilleurePaire(ville, jour);
-    const vol = ville.paires[paire.cle];
+    const vol = pourDiscord(ville, paire, config, env);
     const semaineDerniere = ajouter(jour, -7);
     const memesDates = ville.suivi?.cle === paire.cle ? ville.suivi.prix : [];
+    const avant = memesDates.findLast((p) => p.jour <= semaineDerniere)?.prix;
     return {
-      ...pourAlerte(ville, paire, vol, config, env),
-      avant: memesDates.findLast((p) => p.jour <= semaineDerniere)?.prix,
+      ...vol,
+      // L'ancien prix est celui annoncé par Google : on lui ajoute l'écart d'aujourd'hui avec le vrai prix.
+      avant: avant && avant + vol.prix - ville.paires[paire.cle].prix,
       avis: verdict({
         prix: vol.prix,
         depart: paire.depart,
