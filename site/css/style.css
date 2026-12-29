@@ -1221,6 +1221,180 @@ summary {
   border-bottom: 1px solid var(--trait);
 }
 
+/* ---------- Le duel ---------- */
+.duel {
+  padding: 0;
+  overflow: hidden;
+}
+.coins {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.coin {
+  position: relative;
+  height: clamp(190px, 27vw, 320px);
+  overflow: hidden;
+  background: var(--vert);
+  color: #fff;
+  cursor: pointer;
+}
+.coin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.5s;
+}
+.perdant img {
+  filter: saturate(0.25);
+}
+.coin::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(#2a061f00, #2a061fd1);
+}
+.coin > span {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: 800 clamp(22px, 6.2vw, 40px)/1.1 var(--titre);
+  letter-spacing: -0.02em;
+}
+.coin svg {
+  flex: none;
+  width: 0.8em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* La vraie liste est invisible et couvre la photo : toucher n'importe où ouvre le choix du téléphone. */
+.coin select {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.coin:has(:focus-visible) {
+  outline: 4px solid var(--soleil);
+  outline-offset: -8px;
+}
+.score {
+  position: absolute;
+  z-index: 3;
+  top: 32%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 84px;
+  height: 84px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: var(--soleil);
+  font: 800 28px/1 var(--titre);
+  pointer-events: none;
+}
+.score i {
+  font: 700 14px/1 var(--titre);
+}
+.points {
+  margin: 0;
+  padding: 10px clamp(12px, 3vw, 32px) 0;
+  list-style: none;
+}
+.points li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--trait);
+  text-align: center;
+}
+.points h3 {
+  grid-column: 1/-1;
+  font:
+    600 15px/1.3 Figtree,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--doux);
+}
+.points b {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 99px;
+  font: 800 clamp(20px, 5.6vw, 28px)/1.15 var(--titre);
+  letter-spacing: -0.02em;
+}
+.points .gagne b {
+  background: var(--soleil);
+}
+.points small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--doux);
+  text-wrap: balance;
+}
+.points small:empty {
+  display: none;
+}
+.resultat {
+  padding: 24px clamp(20px, 3vw, 32px) 20px;
+  text-align: center;
+  text-wrap: balance;
+}
+.resultat strong {
+  display: block;
+  margin-bottom: 6px;
+  font: 800 clamp(28px, 6vw, 44px)/1.05 var(--titre);
+  letter-spacing: -0.02em;
+}
+.duel .deux-boutons,
+.duel > .partage {
+  width: min(100% - 40px, 520px);
+  margin: 0 auto 10px;
+}
+.duel .deux-boutons {
+  grid-template-columns: 1fr 1fr;
+}
+.duel .deux-boutons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 6px 12px;
+  background: var(--fond);
+  line-height: 1.2;
+}
+.duel > .partage {
+  display: flex;
+  max-width: none;
+}
+.duel .note {
+  max-width: 60ch;
+  margin: 12px auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+.duel .note:last-child {
+  padding-bottom: 24px;
+}
+
 /* ---------- Ailleurs ---------- */
 #tri {
   background: #fff;

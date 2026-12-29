@@ -24,15 +24,18 @@
 <link rel="modulepreload" href="js/courbe.js">
 <link rel="modulepreload" href="js/dates.js">
 <link rel="modulepreload" href="js/detail.js">
+<link rel="modulepreload" href="js/duel.js">
 <link rel="modulepreload" href="js/etapes.js">
 <link rel="modulepreload" href="js/etat.js">
 <link rel="modulepreload" href="js/feuille.js">
 <link rel="modulepreload" href="js/globe.js">
 <link rel="modulepreload" href="js/heures.js">
 <link rel="modulepreload" href="js/lieux.js">
+<link rel="modulepreload" href="js/match.js">
 <link rel="modulepreload" href="js/monde.js">
 <link rel="modulepreload" href="js/offre.js">
 <link rel="modulepreload" href="js/page.js">
+<link rel="modulepreload" href="js/partage.js">
 <link rel="modulepreload" href="js/photo.js">
 <link rel="modulepreload" href="js/reglette.js">
 <link rel="modulepreload" href="js/sphere.js">
@@ -115,6 +118,34 @@
       <div id="courbe" class="courbe" tabindex="0" role="group" aria-labelledby="titre-courbe"></div>
       <details class="chiffres"><summary>Voir les chiffres</summary><div id="chiffres"></div></details>
     </div>
+  </div>
+</section>
+
+<section id="duel" class="bloc" hidden>
+  <div class="titre">
+    <h2>Le duel</h2>
+    <label class="bascule"><input type="checkbox" id="avec-valise" checked><span></span>Avec une valise</label>
+  </div>
+  <div class="tuile duel">
+    <div class="coins">
+      <label class="coin">
+        <img alt="" loading="lazy" decoding="async" hidden>
+        <span aria-hidden="true"><b class="nom"></b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        <select aria-label="Première ville du duel"></select>
+      </label>
+      <label class="coin">
+        <img alt="" loading="lazy" decoding="async" hidden>
+        <span aria-hidden="true"><b class="nom"></b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        <select aria-label="Deuxième ville du duel"></select>
+      </label>
+      <p id="score" class="score"></p>
+    </div>
+    <ul id="points" class="points"></ul>
+    <p id="resultat" class="resultat" role="status"></p>
+    <div id="voir-duel" class="deux-boutons"></div>
+    <button type="button" id="envoyer-duel" class="bouton partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Faire voter tes potes</span></button>
+    <p class="note">Pour chaque ville, le meilleur compromis entre prix et temps de trajet. Le prix de la valise est approximatif, et le logement n'est pas compté.</p>
+    <p id="credits-duel" class="note"></p>
   </div>
 </section>
 

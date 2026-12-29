@@ -5,6 +5,7 @@ import { destination, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
 import { adresseVol, lienOffre } from './offre.js';
 import { $, $$, borner, memoire } from './page.js';
+import { adressePage, envoyer } from './partage.js';
 import { duree, euros, periode } from './textes.js';
 
 const VOYAGEURS_MAX = 9; // la limite de Google Flights
@@ -72,8 +73,8 @@ function changerVoyageurs(pas) {
   majBoutonsDuHaut();
 }
 
-async function partager(vol, bouton) {
-  const page = new URL(adresseVol(etat.ville, vol.cle, vol.vols), location.href.split('#')[0]).href;
+function partager(vol, bouton) {
+  const page = adressePage(adresseVol(etat.ville, vol.cle, vol.vols));
   const offre = lienVers(vol);
   const trajet = parOu(vol);
   const texte = [
@@ -85,34 +86,14 @@ async function partager(vol, bouton) {
     .filter(Boolean)
     .join('\n\n');
 
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'Filou', text: texte, url: page });
-      return;
-    } catch (e) {
-      if (e.name === 'AbortError') return; // la personne a changé d'avis
-    }
-  }
-  // Pas de partage sur cet appareil : on copie le message.
-  const mot = bouton.querySelector('span');
-  try {
-    await navigator.clipboard.writeText(`${texte} ${page}`);
-    mot.textContent = 'Copié !';
-  } catch {
-    mot.textContent = 'Copie impossible';
-  }
-  bouton.classList.add('reponse'); // le bouton rond n'a pas de texte, sauf pour cette réponse
-  setTimeout(() => {
-    mot.textContent = 'Envoyer';
-    bouton.classList.remove('reponse');
-  }, 2200);
+  envoyer(texte, page, bouton);
 }
 
 export function brancherAchats() {
   document.addEventListener('click', (e) => {
     const compteur = e.target.closest('.achat [data-pas]');
     if (compteur) changerVoyageurs(Number(compteur.dataset.pas));
-    const envoi = e.target.closest('.partage');
+    const envoi = e.target.closest('.achat .partage, #envoyer');
     if (envoi) partager(volDuBloc.get(envoi.closest('.achat')) ?? volAffiche(), envoi);
   });
 }

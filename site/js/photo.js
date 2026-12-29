@@ -35,6 +35,9 @@ const PHOTOS = {
   },
 };
 
+// Ce qu'il faut pour montrer la photo d'une ville ailleurs dans la page. null si elle n'en a pas.
+export const photoDe = (ville) => PHOTOS[ville] && { ...PHOTOS[ville], petite: `photos/${ville}-900.webp` };
+
 function creerImage(ville, { alt, cadre }) {
   const image = new Image();
   image.dataset.v = ville;
@@ -52,6 +55,9 @@ function creerImage(ville, { alt, cadre }) {
 const lienExterne = (url, texte) =>
   `<a href="${echapper(url)}" target="_blank" rel="noopener noreferrer">${echapper(texte)}</a>`;
 
+export const creditPhoto = (photo) =>
+  `${lienExterne(photo.page, photo.auteur)}, ${lienExterne(photo.texteLicence, photo.licence)}`;
+
 export function montrerPhoto() {
   const photo = PHOTOS[etat.ville];
   $('#photo').hidden = !photo;
@@ -62,8 +68,7 @@ export function montrerPhoto() {
     image.classList.toggle('active', active);
     image.setAttribute('aria-hidden', !active);
   }
-  $('#credit').innerHTML =
-    `Photo : ${lienExterne(photo.page, photo.auteur)}, ${lienExterne(photo.texteLicence, photo.licence)}`;
+  $('#credit').innerHTML = `Photo : ${creditPhoto(photo)}`;
   heureSurPlace();
 }
 

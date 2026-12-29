@@ -40,6 +40,13 @@ export function periode(cle) {
   return `Du ${jourLong(depart)} au ${dateLongue(retour)}`;
 }
 
+// "15 au 27 juillet"
+export function dates(cle) {
+  const [depart, retour] = datesDe(cle);
+  const memeMois = depart.slice(0, 7) === retour.slice(0, 7);
+  return `${memeMois ? Number(depart.slice(8)) : dateSimple(depart)} au ${dateSimple(retour)}`;
+}
+
 // "Miami, Los Angeles et Tokyo"
 export const enumerer = (mots) => (mots.length > 1 ? `${mots.slice(0, -1).join(', ')} et ${mots.at(-1)}` : mots[0]);
 

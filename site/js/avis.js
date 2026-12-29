@@ -3,14 +3,14 @@ import { datesDe, jourAParis } from './dates.js';
 import { destination } from './etat.js';
 import { prixHabituel, verdict } from './verdict.js';
 
-export const habituelDe = (vol) => prixHabituel(destination().paires, vol.cle);
+export const habituelDe = (vol, ville = destination()) => prixHabituel(ville.paires, vol.cle);
 
-export function avis(vol) {
+export function avis(vol, ville = destination()) {
   return verdict({
     prix: vol.prix,
     depart: datesDe(vol.cle)[0],
-    seuil: destination().seuil,
-    habituel: habituelDe(vol),
+    seuil: ville.seuil,
+    habituel: habituelDe(vol, ville),
     valise: vol.valise,
     jour: jourAParis(Date.now()),
   });

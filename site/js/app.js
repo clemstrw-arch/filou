@@ -9,6 +9,7 @@ import {
   ouvrirVols,
 } from './calendrier.js';
 import { montrerCourbe } from './courbe.js';
+import { ouvrirDuelPartage, preparerDuel } from './duel.js';
 import { destination, etat, offres } from './etat.js';
 import { montrerEtapes } from './etapes.js';
 import { brancherFeuille } from './feuille.js';
@@ -77,6 +78,7 @@ async function demarrer() {
   const derniere = memoire.lire('ville');
   segment($('#villes'), derniere in destinations ? derniere : Object.keys(destinations)[0], choisirVille);
   segment($('#tri'), 'remise', montrerAilleurs);
+  preparerDuel();
   montrerEtapes();
   preparerRebours();
   setInterval(() => {
@@ -89,8 +91,9 @@ async function demarrer() {
   brancherFeuille();
   brancherAchats();
   new ResizeObserver(montrerCourbe).observe($('#histoire').parentElement);
-  ouvrirVolPartage();
-  addEventListener('hashchange', ouvrirVolPartage);
+  const ouvrirLien = () => ouvrirDuelPartage() || ouvrirVolPartage();
+  ouvrirLien();
+  addEventListener('hashchange', ouvrirLien);
 }
 
 // Une vieille version du site gardée en mémoire par le navigateur ne sait pas toujours lire les prix récents.

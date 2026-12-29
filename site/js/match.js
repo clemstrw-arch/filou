@@ -1,0 +1,80 @@
+// Le duel entre deux villes : un vol pour chacune, comparé point par point.
+import { compromis, trier } from './choix.js';
+import { datesDe, ecart } from './dates.js';
+import { duree, enumerer, euros } from './textes.js';
+import { prixValise } from './valise.js';
+
+// Le vol qui représente une ville : le meilleur compromis entre le prix et le temps de trajet.
+// "habituel" donne la fourchette de prix habituelle d'un vol, ou null.
+export function champion(vols, { avecValise, ideal, habituel }) {
+  const comptes = trier(vols, ideal).map((vol) => {
+    const soute = avecValise ? prixValise(vol) : 0;
+    return { ...vol, soute, total: vol.prix + (soute ?? 0) };
+  });
+  // Un vol dont on ne connaît pas le prix de la valise semblerait moins cher qu'il ne l'est.
+  const surs = comptes.filter((vol) => vol.soute !== null);
+  const [premier, ...autres] = surs.length ? surs : comptes;
+  if (!premier) return null;
+  const cout = (vol) => compromis(vol.total, vol.duree);
+  const vol = autres.reduce((mieux, autre) => (cout(autre) < cout(mieux) ? autre : mieux), premier);
+  const fourchette = habituel(vol);
+  const moyenne = fourchette && (fourchette[0] + fourchette[1]) / 2;
+  return {
+    ...vol,
+    nuits: ecart(...datesDe(vol.cle)),
+    habituel: fourchette,
+    ecartHabituel: moyenne ? Math.round((vol.prix / moyenne - 1) * 100) : null,
+  };
+}
+
+// Pour chaque point, le plus petit nombre gagne. "sur" complète la phrase « Tokyo est devant sur… ».
+const POINTS = {
+  prix: { valeur: (vol) => vol.total, gain: (n) => `${euros(n)} de moins`, sur: 'le prix' },
+  trajet: {
+    valeur: (vol) => vol.duree,
+    gain: (n) => `${n < 60 ? `${n}\u00a0min` : duree(n)} de trajet en moins`,
+    sur: 'le temps de trajet',
+  },
+  affaire: { valeur: (vol) => vol.ecartHabituel, gain: () => 'une meilleure affaire', sur: 'la bonne affaire' },
+};
+
+// Compare deux vols. "gagnants" donne 0, 1 ou null (égalité ou inconnu) pour chaque point.
+export function comparer(a, b) {
+  const gagnants = {};
+  for (const [nom, { valeur }] of Object.entries(POINTS)) {
+    const [x, y] = [valeur(a), valeur(b)];
+    gagnants[nom] = x == null || y == null || x === y ? null : Number(y < x);
+  }
+  const score = [0, 1].map((cote) => Object.values(gagnants).filter((g) => g === cote).length);
+  return { gagnants, score, vainqueur: score[0] === score[1] ? null : Number(score[1] > score[0]) };
+}
+
+// Le résultat en une ou deux phrases.
+export function resultat(vols, noms) {
+  const { gagnants, score, vainqueur } = comparer(...vols);
+  const pointsDe = (cote) => Object.keys(POINTS).filter((nom) => gagnants[nom] === cote);
+  const devant = (cote) => `${noms[cote]} est devant sur ${enumerer(pointsDe(cote).map((nom) => POINTS[nom].sur))}`;
+  if (vainqueur === null) {
+    const detail = [0, 1].filter((cote) => pointsDe(cote).length).map(devant);
+    return { titre: 'Égalité', raison: detail.length ? `${detail.join(', ')}.` : 'Rien ne les sépare.' };
+  }
+  const perdant = 1 - vainqueur;
+  const gains = pointsDe(vainqueur).map((nom) => {
+    const { valeur, gain } = POINTS[nom];
+    return gain(valeur(vols[perdant]) - valeur(vols[vainqueur]));
+  });
+  const phrase = enumerer(gains);
+  return {
+    titre: `${noms[vainqueur]} gagne ${score[vainqueur]} à ${score[perdant]}`,
+    raison:
+      `${phrase[0].toUpperCase()}${phrase.slice(1)}.` + (pointsDe(perdant).length ? ` Mais ${devant(perdant)}.` : ''),
+  };
+}
+
+// ---------- L'adresse d'un duel sur Filou : "#duel=miami.tokyo", ou "#duel=miami.tokyo.sans-valise" ----------
+export const adresseDuel = (villes, avecValise) => `#duel=${villes.join('.')}${avecValise ? '' : '.sans-valise'}`;
+
+export function lireDuel(hash) {
+  const trouve = /^#duel=([a-z-]+)\.([a-z-]+)(\.sans-valise)?$/.exec(hash);
+  return trouve && { villes: [trouve[1], trouve[2]], avecValise: !trouve[3] };
+}

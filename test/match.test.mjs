@@ -1,0 +1,84 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { adresseDuel, champion, comparer, lireDuel, resultat } from '../site/js/match.js';
+
+const vol = (prix, heures, compagnie, plus) => ({
+  prix,
+  duree: heures * 60,
+  cle: '2027-07-17_2027-07-29',
+  valise: 'payante',
+  vols: [{ compagnie }],
+  ...plus,
+});
+const choisir = (vols, plus) =>
+  champion(vols, { avecValise: true, ideal: '2027-07-17_2027-07-27', habituel: () => [700, 900], ...plus });
+
+test('le duel choisit le meilleur compromis entre prix et temps, valise comprise', () => {
+  const lent = vol(600, 27, 'French bee');
+  const direct = vol(752, 10, 'French bee');
+  const avec = choisir([lent, direct]);
+  assert.equal(avec.prix, 752, '152 € pour 17 h de moins');
+  assert.equal(avec.total, 892);
+  assert.equal(avec.nuits, 12);
+  assert.equal(avec.ecartHabituel, -6);
+  assert.equal(choisir([lent, direct], { avecValise: false }).total, 752);
+  const comprise = vol(860, 10, 'Air Transat', { valise: 'comprise' });
+  assert.equal(choisir([direct, comprise]).prix, 860, 'plus cher, mais la valise est déjà dedans');
+});
+
+test("le duel évite les vols dont la valise a un prix inconnu, sauf s'il n'y a que ça", () => {
+  const inconnu = vol(655, 10, 'Air Serbia');
+  assert.equal(choisir([inconnu, vol(752, 10, 'French bee')]).prix, 752);
+  const seul = choisir([inconnu]);
+  assert.deepEqual([seul.total, seul.soute], [655, null]);
+  assert.equal(choisir([inconnu, vol(752, 10, 'French bee')], { avecValise: false }).prix, 655);
+  assert.equal(choisir([]), null);
+  assert.equal(choisir([inconnu], { habituel: () => null }).ecartHabituel, null);
+});
+
+test('à prix égal, le duel garde les dates les plus proches des dates idéales', () => {
+  const dates = ['2027-07-15_2027-07-25', '2027-07-16_2027-07-27'].map((cle) => vol(808, 14, 'Aer Lingus', { cle }));
+  assert.equal(choisir(dates).cle, '2027-07-16_2027-07-27');
+});
+
+const fiche = (total, duree, ecartHabituel) => ({ total, duree, ecartHabituel });
+const noms = ['Miami', 'Tokyo'];
+
+test('le duel compte les points et explique le résultat', () => {
+  const [a, b] = [fiche(892, 590, -5), fiche(1326, 905, -3)];
+  assert.deepEqual(comparer(a, b), {
+    gagnants: { prix: 0, trajet: 0, affaire: 0 },
+    score: [3, 0],
+    vainqueur: 0,
+  });
+  assert.deepEqual(resultat([a, b], noms), {
+    titre: 'Miami gagne 3 à 0',
+    raison: '434\u00a0€ de moins, 5\u00a0h\u00a015 de trajet en moins et une meilleure affaire.',
+  });
+  const partage = resultat([fiche(1326, 590, 4), fiche(892, 905, -5)], noms);
+  assert.equal(partage.titre, 'Tokyo gagne 2 à 1');
+  assert.equal(
+    partage.raison,
+    '434\u00a0€ de moins et une meilleure affaire. Mais Miami est devant sur le temps de trajet.',
+  );
+});
+
+test("moins d'une heure gagnée s'écrit en minutes", () => {
+  assert.match(resultat([fiche(900, 860, 0), fiche(1300, 905, 0)], noms).raison, /45\u00a0min de trajet en moins/);
+});
+
+test('le duel accepte une égalité et un prix habituel inconnu', () => {
+  assert.deepEqual(resultat([fiche(800, 900, null), fiche(900, 600, -5)], noms), {
+    titre: 'Égalité',
+    raison: 'Miami est devant sur le prix, Tokyo est devant sur le temps de trajet.',
+  });
+  assert.equal(resultat([fiche(800, 600, 0), fiche(800, 600, 0)], noms).raison, 'Rien ne les sépare.');
+});
+
+test("le lien d'un duel rouvre les deux mêmes villes", () => {
+  const villes = ['miami', 'los-angeles'];
+  for (const avecValise of [true, false]) {
+    assert.deepEqual(lireDuel(adresseDuel(villes, avecValise)), { villes, avecValise });
+  }
+  for (const faux of ['', '#duel=miami', '#duel=miami.<b>', '#vol=miami.tokyo']) assert.equal(lireDuel(faux), null);
+});
