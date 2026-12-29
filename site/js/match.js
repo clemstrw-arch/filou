@@ -12,12 +12,16 @@ export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
     const soute = avecValise ? prixValise(vol) : 0;
     return { ...vol, soute, total: vol.prix + (soute ?? 0) };
   });
-  // Un vol dont on ne connaît pas le prix de la valise semblerait moins cher qu'il ne l'est.
+  if (!comptes.length) return null;
+  const meilleur = (liste, prix) => {
+    const cout = (vol) => compromis(prix(vol), vol.duree);
+    return liste.reduce((mieux, autre) => (cout(autre) < cout(mieux) ? autre : mieux));
+  };
+  // Un vol dont on ne connaît pas le prix de la valise semblerait moins cher qu'il ne l'est : on le met de côté, et
+  // "ecarte" le signale s'il aurait gagné sans la valise.
   const surs = comptes.filter((vol) => vol.soute !== null);
-  const [premier, ...autres] = surs.length ? surs : comptes;
-  if (!premier) return null;
-  const cout = (vol) => compromis(vol.total, vol.duree);
-  const vol = autres.reduce((mieux, autre) => (cout(autre) < cout(mieux) ? autre : mieux), premier);
+  const vol = meilleur(surs.length ? surs : comptes, ({ total }) => total);
+  const sansValise = meilleur(comptes, ({ prix }) => prix);
   const fourchette = habituel(vol);
   const moyenne = fourchette && (fourchette[0] + fourchette[1]) / 2;
   const nuits = nuitsSurPlace(vol);
@@ -27,6 +31,7 @@ export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
     nuits,
     hotel,
     total: vol.total + (hotel ?? 0),
+    ecarte: sansValise.soute === null && sansValise !== vol ? sansValise : null,
     habituel: fourchette,
     ecartHabituel: moyenne ? Math.round((vol.prix / moyenne - 1) * 100) : null,
   };

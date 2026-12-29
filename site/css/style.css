@@ -1364,6 +1364,12 @@ summary {
   font: 800 clamp(28px, 6vw, 44px)/1.05 var(--titre);
   letter-spacing: -0.02em;
 }
+.resultat small {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--doux);
+}
 .bascules {
   display: flex;
   gap: 8px 22px;

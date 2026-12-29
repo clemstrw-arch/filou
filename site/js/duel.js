@@ -40,6 +40,10 @@ function composition({ prix, soute, hotel }) {
   return `${enumerer(parts)}${soute === 0 ? ', valise comprise' : ''}`;
 }
 
+const volEcarte = ({ prix, vols: [{ compagnie }], cle }, ville) =>
+  `${ville} a aussi un vol à ${euros(prix)} avec ${compagnie}, du ${dates(cle)}. ` +
+  'Il ne compte pas ici, car Filou ne connaît pas le prix de sa valise.';
+
 function texteHabituel(ecart) {
   if (ecart === null) return 'Inconnu';
   if (ecart === 0) return 'Pareil';
@@ -82,7 +86,11 @@ export function montrerDuel() {
     })
     .join('');
   const { titre, raison } = resultat(vols, noms());
-  $('#resultat').innerHTML = `<strong>${echapper(titre)}</strong> ${echapper(raison)}`;
+  $('#resultat').innerHTML =
+    `<strong>${echapper(titre)}</strong> ${echapper(raison)}` +
+    vols
+      .map(({ ecarte }, cote) => (ecarte ? `<small>${echapper(volEcarte(ecarte, noms()[cote]))}</small>` : ''))
+      .join('');
   $('#voir-duel').innerHTML = villes
     .map((id, cote) => {
       const { cle, vols: etapes } = vols[cote];

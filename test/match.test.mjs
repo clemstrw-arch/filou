@@ -67,6 +67,17 @@ test("moins d'une heure gagnée s'écrit en minutes", () => {
   assert.match(resultat([fiche(900, 860, 0), fiche(1300, 905, 0)], noms).raison, /45\u00a0min de trajet en moins/);
 });
 
+test('le duel signale un vol mis de côté seulement si la valise décide', () => {
+  const connu = vol(1186, 15, 'Scandinavian Airlines');
+  const moinsCher = vol(1089, 15.6, 'Lufthansa');
+  assert.equal(choisir([connu, moinsCher]).prix, 1186);
+  assert.equal(choisir([connu, moinsCher]).ecarte.prix, 1089);
+  assert.equal(choisir([connu, vol(1089, 40, 'Lufthansa')]).ecarte, null, 'trop long, il aurait perdu de toute façon');
+  assert.equal(choisir([moinsCher]).ecarte, null, "il n'est pas mis de côté : c'est le seul");
+  const sans = choisir([connu, moinsCher], { avecValise: false });
+  assert.deepEqual([sans.prix, sans.ecarte], [1089, null]);
+});
+
 test("l'hôtel compte les vraies nuits sur place : un vol pour Tokyo arrive le lendemain", () => {
   const cle = '2027-07-16_2027-07-31';
   const tokyo = vol(1186, 15, 'Scandinavian Airlines', { cle, arrivee: '2027-07-17 07:55' });
