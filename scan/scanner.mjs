@@ -107,13 +107,22 @@ export async function scanner({
 
   const villes = config.destinations.filter((v) => !v.cle || env[v.cle]).map((v) => suivre(v, config, donnees));
   const suite = { ...etat };
-  let ailleurs = []; // les bons plans trouvés par ce scan
   const jetons = new Map(); // pour chaque vol aller trouvé par ce scan, de quoi demander ses retours
-  const quotas = [];
   const erreurs = [];
-  let reussies = 0;
 
-  for (const compte of listerComptes(config, env)) {
+  // Les recherches qui ne dépendent pas les unes des autres partent en même temps. Les retours attendent les allers
+  // de toutes les villes. Les logements prennent ce qui reste, donc ils passent après.
+  const passages = (await Promise.all(listerComptes(config, env).map(chercherVols))).filter(Boolean);
+  for (const { compte, quota, reglages, recherches } of passages.filter((p) => p.compte.enPlus)) {
+    recherches.reste = surplus(quota, reglages, jour, recherches.faites);
+    await chercherRetours(compte.cle, recherches);
+    await chercherLogements(compte.cle, recherches);
+  }
+  const ailleurs = passages.flatMap((p) => p.ailleurs);
+  erreurs.push(...passages.flatMap((p) => p.recherches.erreurs));
+
+  // Les bons plans et les vols aller d'un compte. null si le compte est en panne : les autres cherchent quand même.
+  async function chercherVols(compte) {
     const groupes = compte.tour.map((ids) => ids.map((id) => villes.find((v) => v.id === id)));
     const sesVilles = [...new Set(groupes.flat())];
     const usages = [...sesVilles.map((v) => v.nom), ...(compte.enPlus ? ['les retours', 'les logements'] : [])];
@@ -122,8 +131,8 @@ export async function scanner({
     try {
       quota = await api.compte(compte.cle);
     } catch (e) {
-      erreurs.push(`${noms} : ${e.message}`); // un compte en panne n'empêche pas l'autre de chercher
-      continue;
+      erreurs.push(`${noms} : ${e.message}`);
+      return null;
     }
     const reglages = { ...config, rechercheMaxParScan: compte.max };
     const recherches = compteur(budget(quota, reglages, jour, Math.floor(Number(env.RECHERCHES)) || 0));
@@ -131,20 +140,11 @@ export async function scanner({
       `${noms} : il reste ${quota.total_searches_left} recherches, renouvelées le ${quota.plan_renewal_date ?? '?'}. ` +
         `Déjà utilisées ce mois-ci : ${quota.this_month_usage ?? '?'}. Pour ce scan : ${recherches.reste}.`,
     );
-    if (compte.principal) ailleurs = await chercherAilleurs(compte.cle, recherches);
-    await chercherSuivies(compte, groupes, sesVilles, recherches);
-    if (compte.enPlus) {
-      recherches.reste = surplus(quota, reglages, jour, recherches.faites);
-      await chercherRetours(compte.cle, recherches);
-      await chercherLogements(compte.cle, recherches);
-    }
-    quotas.push({
-      villes: usages,
-      reste: quota.total_searches_left - recherches.faites,
-      renouvellement: quota.plan_renewal_date ?? null,
-    });
-    erreurs.push(...recherches.erreurs);
-    reussies += recherches.reussies;
+    const [ailleurs] = await Promise.all([
+      compte.principal ? chercherAilleurs(compte.cle, recherches) : [],
+      chercherSuivies(compte, groupes, sesVilles, recherches),
+    ]);
+    return { compte, usages, quota, reglages, recherches, ailleurs };
   }
 
   // Une fois par jour, les bons plans vers toutes les destinations.
@@ -186,45 +186,45 @@ export async function scanner({
   async function chercherRetours(apiKey, recherches) {
     const aChercher = ({ option: { prix, retours }, option }) =>
       jetons.has(option) && !(retours?.prix === prix && age(retours.vu, now) < 2 * SEMAINE);
-    for (const ville of villes) {
+    let enPanne = false; // inutile d'insister pendant ce scan
+    const completer = async (ville) => {
       let vol;
-      while ((vol = volsDeLaReglette(ville).find(aChercher))) {
-        if (recherches.reste <= 0) return;
+      while (!enPanne && recherches.reste > 0 && (vol = volsDeLaReglette(ville).find(aChercher))) {
         const { option, cle: dates } = vol;
         const [depart, retour] = datesDe(dates);
         const nom = `Retour de ${ville.nom}, ${option.compagnie}, ${depart} → ${retour}`;
         const choix = await recherches.essayer(nom, () =>
           api.chercherRetours(config, ville, { depart, retour }, jetons.get(option), apiKey),
         );
-        if (!choix) return; // en panne : inutile d'insister pendant ce scan
-        option.retours = { prix: option.prix, vu, choix };
-        log(`${nom} : ${choix.map((v) => `${v.prix} € en ${Math.round(v.duree / 60)} h`).join(', ') || 'aucun'}`);
+        if (choix) {
+          option.retours = { prix: option.prix, vu, choix };
+          log(`${nom} : ${choix.map((v) => `${v.prix} € en ${Math.round(v.duree / 60)} h`).join(', ') || 'aucun'}`);
+        } else enPanne = true;
       }
-    }
+    };
+    await Promise.all(villes.map(completer));
   }
 
   // Une fois par semaine, le prix d'une nuit dans chaque quartier, à l'hôtel et en Airbnb, aux dates idéales.
   async function chercherLogements(apiKey, recherches) {
     if (!config.logement) return;
     const { personnes } = config.logement;
-    const types = { hotel: api.chercherHotels, airbnb: api.chercherAirbnb };
-    for (const ville of villes.filter((v) => v.ideal.depart > jour)) {
-      for (const quartier of ville.quartiers) {
-        for (const [type, chercher] of Object.entries(types)) {
-          if (recherches.reste <= 0) return;
-          if (age(quartier[type]?.vu, now) < SEMAINE) continue;
-          const nom = `${type}, ${quartier.nom}`;
-          const voyage = { quartier, ville, sejour: ville.ideal, personnes };
-          const trouve = await recherches.essayer(nom, () => chercher(voyage, apiKey));
-          if (!trouve) {
-            delete types[type]; // en panne : inutile d'insister pendant ce scan
-            continue;
-          }
-          quartier[type] = { ...trouve, vu };
-          log(`${nom} : ${trouve.nuit ?? '?'} € par personne et par nuit, sur ${trouve.nombre} logements`);
-        }
+    const quartiers = villes
+      .filter((v) => v.ideal.depart > jour)
+      .flatMap((ville) => ville.quartiers.map((quartier) => ({ ville, quartier })));
+    const chercherType = async (type, chercher) => {
+      for (const { ville, quartier } of quartiers) {
+        if (age(quartier[type]?.vu, now) < SEMAINE) continue;
+        if (recherches.reste <= 0) return;
+        const nom = `${type}, ${quartier.nom}`;
+        const voyage = { quartier, ville, sejour: ville.ideal, personnes };
+        const trouve = await recherches.essayer(nom, () => chercher(voyage, apiKey));
+        if (!trouve) return; // en panne : inutile d'insister pendant ce scan
+        quartier[type] = { ...trouve, vu };
+        log(`${nom} : ${trouve.nuit ?? '?'} € par personne et par nuit, sur ${trouve.nombre} logements`);
       }
-    }
+    };
+    await Promise.all([chercherType('hotel', api.chercherHotels), chercherType('airbnb', api.chercherAirbnb)]);
   }
 
   // Une fois par semaine, chaque ville est cherchée seule à ses meilleures dates : c'est la seule façon
@@ -280,9 +280,14 @@ export async function scanner({
     if (aSuivre || meilleure) ville.suivi = { cle: paire.cle, vu, prix: historique ?? [] };
   }
 
-  if (!reussies) return { donnees, etat: suite, erreurs };
+  if (!passages.some((p) => p.recherches.reussies)) return { donnees, etat: suite, erreurs };
 
   const { fenetre, ideal, remiseMin, logement } = config;
+  const quotas = passages.map(({ usages, quota, recherches }) => ({
+    villes: usages,
+    reste: quota.total_searches_left - recherches.faites,
+    renouvellement: quota.plan_renewal_date ?? null,
+  }));
   const nouvelles = {
     maj: vu,
     reglages: { fenetre, ideal, remiseMin, parLogement: logement?.personnes },

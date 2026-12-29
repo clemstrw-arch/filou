@@ -1,9 +1,8 @@
 // La section « Le duel » : la ville et le vol de la réglette à gauche, une autre ville en face.
 import { habituelDe } from './avis.js';
 import { choisis, retenir, suivreLesChoix } from './choisis.js';
-import { allersUtiles } from './choix.js';
 import { boutonsSens, ecouterDetail } from './detail.js';
-import { datesIdeales, etat, toutesLesOffres } from './etat.js';
+import { allersDe, etat, toutesLesOffres } from './etat.js';
 import { fermerFeuille } from './feuille.js';
 import { parOu } from './lieux.js';
 import { exemples, methode, quartierRetenu, quartiersConnus, TYPES } from './logement.js';
@@ -30,13 +29,10 @@ const quartier = (id) => compte() && quartierRetenu(infos(id), logement, choisis
 
 // Le vol choisi pour cette ville, sinon le moins cher.
 function volDe(id) {
-  const vol = (choisis.vols[id] && retrouver(toutesLesOffres(infos(id)), choisis.vols[id])) || crans(id)[0];
+  const vol = (choisis.vols[id] && retrouver(toutesLesOffres(infos(id)), choisis.vols[id])) || allersDe(infos(id))[0];
   const nuitee = quartier(id)?.[logement].nuit ?? null;
   return champion(vol, { habituel: habituelDe(vol, infos(id)), nuitee, sens });
 }
-
-// Les vols de la réglette pour cette ville.
-const crans = (id) => allersUtiles(toutesLesOffres(infos(id)), datesIdeales(infos(id)));
 
 // ---------- Les listes de choix ----------
 // Une pastille qui ouvre la liste du téléphone. "pour" est ce qu'on choisit : 'vols' ou 'quartiers'.
@@ -57,11 +53,11 @@ function listeQuartiers(vol, id) {
 }
 
 // Ce qu'on retient quand un vol est choisi. Rien si c'est le moins cher : il pourra changer au prochain scan.
-const aRetenir = (vol, id) => (referenceDe(vol) === referenceDe(crans(id)[0]) ? '' : referenceDe(vol));
+const aRetenir = (vol, id) => (referenceDe(vol) === referenceDe(allersDe(infos(id))[0]) ? '' : referenceDe(vol));
 
 // Les mêmes vols que sur la réglette, plus celui choisi dans le calendrier s'il n'y est pas.
 function listeVols(vol, id) {
-  const vols = crans(id);
+  const vols = [...allersDe(infos(id))];
   const place = trouverAller(vols, referenceDe(vol));
   if (place < 0) vols.push(vol);
   else vols[place] = vol; // avec le retour choisi

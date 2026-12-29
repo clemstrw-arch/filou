@@ -2,8 +2,8 @@ name: Filou
 
 on:
   schedule:
-    - cron: "23 5 * * *"
-    - cron: "23 16 * * *"
+    - cron: "23 4 * * *"
+    - cron: "23 15 * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -75,9 +75,9 @@ jobs:
       - name: Marquer la version du code
         run: |
           version=$(cat site/js/*.js site/css/*.css | sha1sum | cut -c1-8)
-          sed -i -E "s#(from '\./[a-z]+\.js)'#\1?v=$version'#" site/js/*.js
+          sed -i -E "s#((from |import\()'\./[a-z]+\.js)'#\1?v=$version'#" site/js/*.js
           sed -i -E "s#\"((js|css)/[a-z]+\.(js|css))\"#\"\1?v=$version\"#" site/index.html
-          if grep -nE "from '\./[^?]+'|\"(js|css)/[^?]+\"" site/js/*.js site/index.html; then exit 1; fi
+          if grep -nE "(from |import\()'\./[^?]+'|\"(js|css)/[^?]+\"" site/js/*.js site/index.html; then exit 1; fi
           echo "Version $version"
       - uses: actions/upload-pages-artifact@v5
         with:

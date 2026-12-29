@@ -13,10 +13,15 @@
 <meta name="theme-color" content="#ffa9c2">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
+<script>
+  // Les prix sont demandés tout de suite, sans attendre le reste du code.
+  const demandeDesPrix = fetch('data/deals.json', { cache: 'no-cache' });
+</script>
 <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="js/app.js"></script>
 <link rel="modulepreload" href="js/achat.js">
+<link rel="modulepreload" href="js/aeroports.js">
 <link rel="modulepreload" href="js/ailleurs.js">
 <link rel="modulepreload" href="js/avis.js">
 <link rel="modulepreload" href="js/calendrier.js">
@@ -29,19 +34,16 @@
 <link rel="modulepreload" href="js/etapes.js">
 <link rel="modulepreload" href="js/etat.js">
 <link rel="modulepreload" href="js/feuille.js">
-<link rel="modulepreload" href="js/globe.js">
 <link rel="modulepreload" href="js/heures.js">
 <link rel="modulepreload" href="js/lieux.js">
 <link rel="modulepreload" href="js/logement.js">
 <link rel="modulepreload" href="js/match.js">
-<link rel="modulepreload" href="js/monde.js">
 <link rel="modulepreload" href="js/offre.js">
 <link rel="modulepreload" href="js/page.js">
 <link rel="modulepreload" href="js/partage.js">
 <link rel="modulepreload" href="js/photo.js">
 <link rel="modulepreload" href="js/reglette.js">
 <link rel="modulepreload" href="js/retour.js">
-<link rel="modulepreload" href="js/sphere.js">
 <link rel="modulepreload" href="js/textes.js">
 <link rel="modulepreload" href="js/valise.js">
 <link rel="modulepreload" href="js/veille.js">

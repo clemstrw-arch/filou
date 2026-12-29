@@ -1,4 +1,5 @@
 // Ce que la page affiche en ce moment. Tous les morceaux du site lisent cet état.
+import { allersUtiles } from './choix.js';
 import { cle } from './dates.js';
 import { auVraiPrix } from './retour.js';
 
@@ -25,5 +26,15 @@ export function offres(cle, ville = destination()) {
   const { options, lien, vu, habituel } = ville.paires[cle] ?? {};
   return auVraiPrix(options).map((vol) => ({ ...vol, cle, lien, vu, habituel }));
 }
-export const toutesLesOffres = (ville = destination()) =>
-  Object.keys(ville.paires).flatMap((cle) => offres(cle, ville));
+
+// Les prix ne changent pas pendant la visite : chaque ville n'est calculée qu'une fois.
+function uneFois(calculer) {
+  const connus = new Map();
+  return (ville = destination()) => {
+    if (!connus.has(ville)) connus.set(ville, calculer(ville));
+    return connus.get(ville);
+  };
+}
+export const toutesLesOffres = uneFois((ville) => Object.keys(ville.paires).flatMap((cle) => offres(cle, ville)));
+// Les vols de la réglette, du moins cher au plus rapide.
+export const allersDe = uneFois((ville) => allersUtiles(toutesLesOffres(ville), datesIdeales(ville)));

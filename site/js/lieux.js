@@ -1,5 +1,5 @@
 // Noms et positions des aéroports.
-import { aeroports } from './monde.js';
+import { aeroports } from './aeroports.js';
 import { escales } from './textes.js';
 
 // Les villes qui ont plusieurs aéroports.

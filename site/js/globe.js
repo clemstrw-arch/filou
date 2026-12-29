@@ -33,6 +33,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
   ];
 
   // Taille du canvas, rayon du globe et partie visible à l'écran, en pixels.
+  let densite = 1; // pixels de l'écran dans un pixel de la page
   let largeur = 0;
   let hauteur = 0;
   let rayon = 0;
@@ -131,6 +132,25 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
     ctx.arc(cx - R * 0.16, cy - R * 0.16, R * 1.02, 0, TOUR);
     ctx.fill('evenodd');
     ctx.restore();
+  }
+
+  // Dessiner les continents demande beaucoup de calcul : quand le globe ne tourne plus, on garde leur image.
+  const photo = document.createElement('canvas');
+  let vuePhoto = null;
+  let vueAvant = null;
+  function montrerTerre() {
+    if (vue === vuePhoto) {
+      ctx.drawImage(photo, 0, 0, photo.width / densite, photo.height / densite);
+      return;
+    }
+    dessinerTerre();
+    if (vue === vueAvant) {
+      photo.width = toile.width;
+      photo.height = toile.height;
+      photo.getContext('2d').drawImage(toile, 0, 0);
+      vuePhoto = vue;
+    }
+    vueAvant = vue;
   }
 
   // ---------- Le trajet ----------
@@ -256,7 +276,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
   function dessiner(maintenant) {
     avancerVue(maintenant);
     ctx.clearRect(0, 0, largeur, hauteur);
-    dessinerTerre();
+    montrerTerre();
     if (!trajet) return;
     const minutes = minutesEcoulees(maintenant);
     surTemps(minutes);
@@ -278,7 +298,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
   }
 
   new ResizeObserver(() => {
-    const densite = Math.min(2, devicePixelRatio || 1);
+    densite = Math.min(2, devicePixelRatio || 1);
     const bord = toile.getBoundingClientRect();
     largeur = toile.clientWidth;
     hauteur = toile.clientHeight;
@@ -288,6 +308,7 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
     toile.width = largeur * densite;
     toile.height = hauteur * densite;
     ctx.setTransform(densite, 0, 0, densite, 0, 0);
+    vuePhoto = null;
     dessiner(derniere);
     relancer();
   }).observe(toile);

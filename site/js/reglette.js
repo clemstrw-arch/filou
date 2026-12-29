@@ -2,9 +2,8 @@
 // Elle choisit le vol aller, ou un retour pour cet aller.
 import { creerAchat, majBoutonsDuHaut } from './achat.js';
 import { choisis, retenir, suivreLesChoix } from './choisis.js';
-import { allersUtiles } from './choix.js';
 import { detail, ecouterDetail } from './detail.js';
-import { datesIdeales, etat, toutesLesOffres, volAffiche } from './etat.js';
+import { allersDe, etat, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
 import { $, $$, animer, garderFocus, retirerImagesCassees } from './page.js';
 import {
@@ -65,7 +64,7 @@ function choisirSens(sens) {
 }
 
 export function preparerReglette() {
-  Object.assign(etat, { crans: allersUtiles(toutesLesOffres(), datesIdeales()), cran: 0, sens: 'aller' });
+  Object.assign(etat, { crans: [...allersDe()], cran: 0, sens: 'aller' });
   caler(choisis.vols[etat.ville]);
   montrerCrans();
   montrerVol();

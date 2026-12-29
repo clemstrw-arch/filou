@@ -160,8 +160,8 @@ test('le scan cherche les retours des vols de la réglette, avec les recherches 
       throw new Error('panne');
     },
   });
-  assert.equal(demandes.length, 1, "en panne : on n'insiste pas");
-  assert.equal(panne.erreurs.length, 1);
+  assert.equal(demandes.length, 3, "en panne : un essai par ville, puis on n'insiste pas");
+  assert.equal(panne.erreurs.length, 3);
   assert.ok(trois.donnees && panne.donnees, 'les prix sont gardés quand même');
 });
 

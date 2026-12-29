@@ -5,7 +5,7 @@ import { destination, etat, offres, volAffiche } from './etat.js';
 import { $ } from './page.js';
 import { depuis, echapper, euros } from './textes.js';
 
-const SCANS = ['05:23', '16:23']; // heures UTC, comme dans .github/workflows/filou.yml
+const SCANS = ['04:23', '15:23']; // heures UTC, comme dans .github/workflows/filou.yml
 const MARGE = 90; // € autour des prix, pour que rien ne touche le bord de la jauge
 
 // "J'achète ou j'attends ?" pour le vol affiché en haut, comparé à ce que Google voit d'habitude.

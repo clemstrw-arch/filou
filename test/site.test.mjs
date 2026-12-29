@@ -113,12 +113,13 @@ test("l'adresse d'un vol partagé se relit, et rien d'autre ne passe", () => {
     assert.equal(lireAdresse(x), null);
 });
 
-test('la page précharge tous les modules, et rien de plus', () => {
-  // Sinon le navigateur les découvre un par un, et la page s'affiche plus tard.
+test('la page précharge tous ses modules, sauf ceux du globe', () => {
+  // Sinon le navigateur les découvre un par un, et les prix s'affichent plus tard. Le globe vient après eux.
+  const globe = ['globe.js', 'monde.js', 'sphere.js'];
   const site = new URL('../site/', import.meta.url);
   const page = readFileSync(new URL('index.html', site), 'utf8');
   const precharges = [...page.matchAll(/rel="modulepreload" href="js\/([\w-]+\.js)"/g)].map((m) => m[1]);
-  assert.deepEqual(['app.js', ...precharges].sort(), readdirSync(new URL('js/', site)).sort());
+  assert.deepEqual(['app.js', ...globe, ...precharges].sort(), readdirSync(new URL('js/', site)).sort());
 });
 
 test('le compte à rebours du site suit les horaires de GitHub', () => {

@@ -193,22 +193,16 @@ test('chaque ville peut avoir sa propre durée', async () => {
 
 test('une clé refusée arrête le scan et garde les anciennes données', async () => {
   let appels = 0;
-  const api = {
-    ...faux(500),
-    chercherDeals: async () => {
-      appels++;
-      throw new ErreurBloquante('Clé SerpApi refusée');
-    },
-    chercherVilles: async () => {
-      appels++;
-      return {};
-    },
+  const refuser = async () => {
+    appels++;
+    throw new ErreurBloquante('Clé SerpApi refusée');
   };
+  const api = { ...faux(500), chercherDeals: refuser, chercherVilles: refuser };
   const avant = { destinations: {}, ailleurs: [] };
   const r = await scanner({ config, donnees: avant, etat: {}, env: {}, now, api, log() {} });
-  assert.equal(appels, 1);
+  assert.equal(appels, 2, 'les deux recherches parties ensemble, et plus rien après');
   assert.equal(r.donnees, avant);
-  assert.equal(r.erreurs.length, 1);
+  assert.equal(r.erreurs.length, 2);
 });
 
 test('après les vacances, le scan ne dépense plus rien', async () => {
@@ -363,13 +357,13 @@ test("les logements utilisent seulement ce que les vols n'utiliseront pas d'ici 
 
   const deux = await passer('2027-01-10T16:23:00Z', 200, un);
   assert.deepEqual(
-    demandes.map((d) => d.split(' ').slice(0, 4).join(' ')),
+    demandes.map((d) => d.split(' ').slice(0, 4).join(' ')).sort(),
     [
       'airbnb miami miami-b 2027-07-27',
-      'hotel tokyo tokyo-a 2027-07-31',
       'airbnb tokyo tokyo-a 2027-07-31',
-      'hotel tokyo tokyo-b 2027-07-31',
       'airbnb tokyo tokyo-b 2027-07-31',
+      'hotel tokyo tokyo-a 2027-07-31',
+      'hotel tokyo tokyo-b 2027-07-31',
     ],
   );
   const trois = await passer('2027-01-12T05:23:00Z', 200, deux);

@@ -11,7 +11,7 @@
     "scan": "node scan/scan.mjs",
     "essai-discord": "node scan/essai-discord.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "format": "npx prettier@3 --write \"{scan,site,test}/**/*.{js,mjs,css}\" \"!site/js/monde.js\""
+    "format": "npx prettier@3 --write \"{scan,site,test}/**/*.{js,mjs,css}\" \"!site/js/{aeroports,monde}.js\""
   },
   "prettier": {
     "printWidth": 120,

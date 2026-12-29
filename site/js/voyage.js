@@ -1,8 +1,6 @@
 // Montre le vol choisi sur le globe, avec le temps de voyage écoulé.
 import { etat, volAffiche } from './etat.js';
-import { creerGlobe } from './globe.js';
 import { nomVille, position } from './lieux.js';
-import { pays, terre } from './monde.js';
 import { $, calme } from './page.js';
 import { trajetDe } from './retour.js';
 import { duree } from './textes.js';
@@ -11,7 +9,13 @@ let allerVers = null;
 let total = 0; // durée du voyage, en minutes
 let pauses = []; // les escales : { debut, fin, ville }
 
-export function demarrerGlobe() {
+// Le globe et la carte du monde sont lourds : on les charge une fois que les prix sont affichés.
+export async function demarrerGlobe() {
+  const [{ creerGlobe }, { terre, pays }] = await Promise.all([
+    import('./globe.js'),
+    import('./monde.js'),
+    document.fonts?.ready, // pour écrire les noms des villes
+  ]);
   allerVers = creerGlobe($('#globe'), { terre, pays }, { calme, surTemps: horloge });
   tracer();
 }

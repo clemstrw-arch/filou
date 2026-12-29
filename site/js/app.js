@@ -22,7 +22,7 @@ import { majRebours, montrerSeuil, preparerRebours } from './veille.js';
 import { demarrerGlobe } from './voyage.js';
 
 async function chargerPrix() {
-  const reponse = await fetch('data/deals.json', { cache: 'no-cache' });
+  const reponse = await demandeDesPrix; // lancée dans index.html
   if (!reponse.ok) throw new Error(`Prix introuvables (${reponse.status})`);
   return reponse.json();
 }
@@ -118,5 +118,4 @@ try {
 }
 
 // Le globe vient en dernier : s'il ne marche pas, tout le reste est déjà là.
-await document.fonts?.ready;
 if (etat.donnees) demarrerGlobe();
