@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29T00:15:36.582Z",
+ "maj": "2026-12-29T00:16:29.751Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -42,12 +42,107 @@
       "vers": "MIA",
       "heure": "17:00"
      },
+     "options": [
+      {
+       "prix": 787,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1400,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "21:15",
+       "depart": "2027-07-15 21:15",
+       "arrivee": "2027-07-16 14:35",
+       "co2": {
+        "kg": 593,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-15 21:15",
+         "arrivee": "2027-07-15 22:50",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 439",
+         "avion": "Airbus A321",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-16 10:20",
+         "arrivee": "2027-07-16 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 690,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 802,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 590,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "17:00",
+       "depart": "2027-07-15 17:00",
+       "arrivee": "2027-07-15 20:50",
+       "co2": {
+        "kg": 589,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "MIA",
+         "depart": "2027-07-15 17:00",
+         "arrivee": "2027-07-15 20:50",
+         "duree": 590,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 742",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       700,
       830
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjRqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-24&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-15_2027-07-25": {
      "prix": 655,
@@ -61,17 +156,170 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 655,
+       "compagnie": "Air Serbia",
+       "escales": 1,
+       "duree": 950,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "10:00",
+       "depart": "2027-07-15 10:00",
+       "arrivee": "2027-07-15 19:50",
+       "co2": {
+        "kg": 924,
+        "ecart": 41
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "BEG",
+         "depart": "2027-07-15 10:00",
+         "arrivee": "2027-07-15 12:25",
+         "duree": 145,
+         "compagnie": "Air Serbia",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JU.png",
+         "numero": "JU 241",
+         "avion": "Airbus A319",
+         "jambes": "76 cm",
+         "services": [],
+         "retards": true
+        },
+        {
+         "de": "BEG",
+         "vers": "MIA",
+         "depart": "2027-07-15 13:50",
+         "arrivee": "2027-07-15 19:50",
+         "duree": 720,
+         "compagnie": "Air Serbia",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JU.png",
+         "numero": "JU 502",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "BEG",
+         "nom": "Aéroport Belgrade-Nikola Tesla",
+         "duree": 85,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 770,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "11:50",
+       "depart": "2027-07-15 11:50",
+       "arrivee": "2027-07-15 18:40",
+       "co2": {
+        "kg": 723,
+        "ecart": 10
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-15 11:50",
+         "arrivee": "2027-07-15 12:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 303",
+         "avion": "Airbus A320",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-15 13:50",
+         "arrivee": "2027-07-15 18:40",
+         "duree": 590,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 205",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 95,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-15 16:45",
+       "arrivee": "2027-07-15 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-15 16:45",
+         "arrivee": "2027-07-15 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjVqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-15_2027-07-26": {
      "prix": 746,
@@ -85,17 +333,230 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 746,
+       "compagnie": "Air Transat + Porter Airlines",
+       "escales": 1,
+       "duree": 1851,
+       "de": "CDG",
+       "vers": "FLL",
+       "heure": "12:00",
+       "depart": "2027-07-15 12:00",
+       "arrivee": "2027-07-16 12:51",
+       "co2": {
+        "kg": 711,
+        "ecart": 8
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "YYZ",
+         "depart": "2027-07-15 12:00",
+         "arrivee": "2027-07-15 14:25",
+         "duree": 505,
+         "compagnie": "Air Transat",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TS.png",
+         "numero": "TS 189",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        },
+        {
+         "de": "YYZ",
+         "vers": "FLL",
+         "depart": "2027-07-16 09:40",
+         "arrivee": "2027-07-16 12:51",
+         "duree": 191,
+         "compagnie": "Porter Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/PD.png",
+         "numero": "PD 501",
+         "avion": "Embraer 195 E2",
+         "jambes": "76 cm",
+         "services": [
+          "Free Wi-Fi",
+          "In-seat power outlet"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "YYZ",
+         "nom": "Aéroport international Pearson Toronto",
+         "duree": 1155,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 787,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1400,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "21:15",
+       "depart": "2027-07-15 21:15",
+       "arrivee": "2027-07-16 14:35",
+       "co2": {
+        "kg": 593,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-15 21:15",
+         "arrivee": "2027-07-15 22:50",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 439",
+         "avion": "Airbus A321",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-16 10:20",
+         "arrivee": "2027-07-16 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 690,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 770,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "11:50",
+       "depart": "2027-07-15 11:50",
+       "arrivee": "2027-07-15 18:40",
+       "co2": {
+        "kg": 723,
+        "ecart": 10
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-15 11:50",
+         "arrivee": "2027-07-15 12:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 303",
+         "avion": "Airbus A320",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-15 13:50",
+         "arrivee": "2027-07-15 18:40",
+         "duree": 590,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 205",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 95,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-15 16:45",
+       "arrivee": "2027-07-15 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-15 16:45",
+         "arrivee": "2027-07-15 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjZqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-15_2027-07-27": {
      "prix": 752,
@@ -114,12 +575,50 @@
       "vers": "MIA",
       "heure": "17:00"
      },
+     "options": [
+      {
+       "prix": 752,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 590,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "17:00",
+       "depart": "2027-07-15 17:00",
+       "arrivee": "2027-07-15 20:50",
+       "co2": {
+        "kg": 589,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "MIA",
+         "depart": "2027-07-15 17:00",
+         "arrivee": "2027-07-15 20:50",
+         "duree": 590,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 742",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-25": {
      "prix": 731,
@@ -133,17 +632,172 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 731,
+       "compagnie": "Air Transat + Porter Airlines",
+       "escales": 1,
+       "duree": 821,
+       "de": "CDG",
+       "vers": "FLL",
+       "heure": "12:00",
+       "depart": "2027-07-16 12:00",
+       "arrivee": "2027-07-16 19:41",
+       "co2": {
+        "kg": 711,
+        "ecart": 8
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "YYZ",
+         "depart": "2027-07-16 12:00",
+         "arrivee": "2027-07-16 14:25",
+         "duree": 505,
+         "compagnie": "Air Transat",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TS.png",
+         "numero": "TS 189",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        },
+        {
+         "de": "YYZ",
+         "vers": "FLL",
+         "depart": "2027-07-16 16:30",
+         "arrivee": "2027-07-16 19:41",
+         "duree": 191,
+         "compagnie": "Porter Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/PD.png",
+         "numero": "PD 503",
+         "avion": "Embraer 195 E2",
+         "jambes": "76 cm",
+         "services": [
+          "Free Wi-Fi",
+          "In-seat power outlet"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "YYZ",
+         "nom": "Aéroport international Pearson Toronto",
+         "duree": 125,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 735,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "08:05",
+       "depart": "2027-07-16 08:05",
+       "arrivee": "2027-07-16 14:20",
+       "co2": {
+        "kg": 683,
+        "ecart": 4
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-16 08:05",
+         "arrivee": "2027-07-16 08:30",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A319",
+         "jambes": "74 cm",
+         "services": [
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-16 09:45",
+         "arrivee": "2027-07-16 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-16 16:45",
+       "arrivee": "2027-07-16 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-16 16:45",
+         "arrivee": "2027-07-16 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       700,
       830
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjVqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-26": {
      "prix": 746,
@@ -157,17 +811,172 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 746,
+       "compagnie": "Air Transat + Porter Airlines",
+       "escales": 1,
+       "duree": 821,
+       "de": "CDG",
+       "vers": "FLL",
+       "heure": "12:00",
+       "depart": "2027-07-16 12:00",
+       "arrivee": "2027-07-16 19:41",
+       "co2": {
+        "kg": 711,
+        "ecart": 8
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "YYZ",
+         "depart": "2027-07-16 12:00",
+         "arrivee": "2027-07-16 14:25",
+         "duree": 505,
+         "compagnie": "Air Transat",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TS.png",
+         "numero": "TS 189",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        },
+        {
+         "de": "YYZ",
+         "vers": "FLL",
+         "depart": "2027-07-16 16:30",
+         "arrivee": "2027-07-16 19:41",
+         "duree": 191,
+         "compagnie": "Porter Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/PD.png",
+         "numero": "PD 503",
+         "avion": "Embraer 195 E2",
+         "jambes": "76 cm",
+         "services": [
+          "Free Wi-Fi",
+          "In-seat power outlet"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "YYZ",
+         "nom": "Aéroport international Pearson Toronto",
+         "duree": 125,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 735,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "08:05",
+       "depart": "2027-07-16 08:05",
+       "arrivee": "2027-07-16 14:20",
+       "co2": {
+        "kg": 683,
+        "ecart": 4
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-16 08:05",
+         "arrivee": "2027-07-16 08:30",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A319",
+         "jambes": "74 cm",
+         "services": [
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-16 09:45",
+         "arrivee": "2027-07-16 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-16 16:45",
+       "arrivee": "2027-07-16 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-16 16:45",
+         "arrivee": "2027-07-16 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-27": {
      "prix": 831,
@@ -181,17 +990,170 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 831,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-16 06:00",
+       "arrivee": "2027-07-16 14:35",
+       "co2": {
+        "kg": 555,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-16 06:00",
+         "arrivee": "2027-07-16 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A321neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-16 10:20",
+         "arrivee": "2027-07-16 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 735,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "08:05",
+       "depart": "2027-07-16 08:05",
+       "arrivee": "2027-07-16 14:20",
+       "co2": {
+        "kg": 683,
+        "ecart": 4
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-16 08:05",
+         "arrivee": "2027-07-16 08:30",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A319",
+         "jambes": "74 cm",
+         "services": [
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-16 09:45",
+         "arrivee": "2027-07-16 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-16 16:45",
+       "arrivee": "2027-07-16 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-16 16:45",
+         "arrivee": "2027-07-16 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-28": {
      "prix": 746,
@@ -205,17 +1167,172 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 746,
+       "compagnie": "Air Transat + Porter Airlines",
+       "escales": 1,
+       "duree": 821,
+       "de": "CDG",
+       "vers": "FLL",
+       "heure": "12:00",
+       "depart": "2027-07-16 12:00",
+       "arrivee": "2027-07-16 19:41",
+       "co2": {
+        "kg": 711,
+        "ecart": 8
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "YYZ",
+         "depart": "2027-07-16 12:00",
+         "arrivee": "2027-07-16 14:25",
+         "duree": 505,
+         "compagnie": "Air Transat",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TS.png",
+         "numero": "TS 189",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        },
+        {
+         "de": "YYZ",
+         "vers": "FLL",
+         "depart": "2027-07-16 16:30",
+         "arrivee": "2027-07-16 19:41",
+         "duree": 191,
+         "compagnie": "Porter Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/PD.png",
+         "numero": "PD 503",
+         "avion": "Embraer 195 E2",
+         "jambes": "76 cm",
+         "services": [
+          "Free Wi-Fi",
+          "In-seat power outlet"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "YYZ",
+         "nom": "Aéroport international Pearson Toronto",
+         "duree": 125,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 735,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "08:05",
+       "depart": "2027-07-16 08:05",
+       "arrivee": "2027-07-16 14:20",
+       "co2": {
+        "kg": 683,
+        "ecart": 4
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-16 08:05",
+         "arrivee": "2027-07-16 08:30",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A319",
+         "jambes": "74 cm",
+         "services": [
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-16 09:45",
+         "arrivee": "2027-07-16 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-16 16:45",
+       "arrivee": "2027-07-16 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-16 16:45",
+         "arrivee": "2027-07-16 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-26": {
      "prix": 708,
@@ -229,17 +1346,171 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 708,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1400,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "21:15",
+       "depart": "2027-07-17 21:15",
+       "arrivee": "2027-07-18 14:35",
+       "co2": {
+        "kg": 583,
+        "ecart": -11
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-17 21:15",
+         "arrivee": "2027-07-17 22:50",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 439",
+         "avion": "Airbus A320",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 10:20",
+         "arrivee": "2027-07-18 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 690,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 855,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "10:25",
+       "depart": "2027-07-17 10:25",
+       "arrivee": "2027-07-17 18:40",
+       "co2": {
+        "kg": 723,
+        "ecart": 10
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-17 10:25",
+         "arrivee": "2027-07-17 10:50",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 301",
+         "avion": "Airbus A320",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-17 13:50",
+         "arrivee": "2027-07-17 18:40",
+         "duree": 590,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 205",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 180,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-17 16:45",
+       "arrivee": "2027-07-17 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-17 16:45",
+         "arrivee": "2027-07-17 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       700,
       830
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-17+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-27": {
      "prix": 708,
@@ -372,17 +1643,171 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 708,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1400,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "21:15",
+       "depart": "2027-07-17 21:15",
+       "arrivee": "2027-07-18 14:35",
+       "co2": {
+        "kg": 583,
+        "ecart": -11
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-17 21:15",
+         "arrivee": "2027-07-17 22:50",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 439",
+         "avion": "Airbus A320",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 10:20",
+         "arrivee": "2027-07-18 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 690,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 855,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "10:25",
+       "depart": "2027-07-17 10:25",
+       "arrivee": "2027-07-17 18:40",
+       "co2": {
+        "kg": 723,
+        "ecart": 10
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-17 10:25",
+         "arrivee": "2027-07-17 10:50",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 301",
+         "avion": "Airbus A320",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-17 13:50",
+         "arrivee": "2027-07-17 18:40",
+         "duree": 590,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 205",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 180,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-17 16:45",
+       "arrivee": "2027-07-17 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-17 16:45",
+         "arrivee": "2027-07-17 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-17+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-29": {
      "prix": 600,
@@ -576,12 +2001,223 @@
       "vers": "MIA",
       "heure": "13:20"
      },
+     "options": [
+      {
+       "prix": 785,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1240,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "07:40",
+       "depart": "2027-07-18 07:40",
+       "arrivee": "2027-07-18 22:20",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 07:40",
+         "arrivee": "2027-07-18 09:15",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 443",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 18:00",
+         "arrivee": "2027-07-18 22:20",
+         "duree": 560,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 225",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 525,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 831,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-18 06:00",
+       "arrivee": "2027-07-18 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 06:00",
+         "arrivee": "2027-07-18 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 10:20",
+         "arrivee": "2027-07-18 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-18 07:50",
+       "arrivee": "2027-07-18 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-18 07:50",
+         "arrivee": "2027-07-18 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-18 09:45",
+         "arrivee": "2027-07-18 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1209,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 595,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "13:20",
+       "depart": "2027-07-18 13:20",
+       "arrivee": "2027-07-18 17:15",
+       "co2": {
+        "kg": 529,
+        "ecart": -19
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-18 13:20",
+         "arrivee": "2027-07-18 17:15",
+         "duree": 595,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 90",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       700,
       830
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-18+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-18_2027-07-28": {
      "prix": 785,
@@ -600,12 +2236,223 @@
       "vers": "MIA",
       "heure": "13:20"
      },
+     "options": [
+      {
+       "prix": 785,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1240,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "07:40",
+       "depart": "2027-07-18 07:40",
+       "arrivee": "2027-07-18 22:20",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 07:40",
+         "arrivee": "2027-07-18 09:15",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 443",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 18:00",
+         "arrivee": "2027-07-18 22:20",
+         "duree": 560,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 225",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 525,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 831,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-18 06:00",
+       "arrivee": "2027-07-18 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 06:00",
+         "arrivee": "2027-07-18 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 10:20",
+         "arrivee": "2027-07-18 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-18 07:50",
+       "arrivee": "2027-07-18 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-18 07:50",
+         "arrivee": "2027-07-18 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-18 09:45",
+         "arrivee": "2027-07-18 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1209,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 595,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "13:20",
+       "depart": "2027-07-18 13:20",
+       "arrivee": "2027-07-18 17:15",
+       "co2": {
+        "kg": 529,
+        "ecart": -19
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-18 13:20",
+         "arrivee": "2027-07-18 17:15",
+         "duree": 595,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 90",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-18+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-18_2027-07-29": {
      "prix": 785,
@@ -624,12 +2471,223 @@
       "vers": "MIA",
       "heure": "13:20"
      },
+     "options": [
+      {
+       "prix": 785,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1240,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "07:40",
+       "depart": "2027-07-18 07:40",
+       "arrivee": "2027-07-18 22:20",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 07:40",
+         "arrivee": "2027-07-18 09:15",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 443",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 18:00",
+         "arrivee": "2027-07-18 22:20",
+         "duree": 560,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 225",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 525,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 831,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-18 06:00",
+       "arrivee": "2027-07-18 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 06:00",
+         "arrivee": "2027-07-18 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 10:20",
+         "arrivee": "2027-07-18 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-18 07:50",
+       "arrivee": "2027-07-18 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-18 07:50",
+         "arrivee": "2027-07-18 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-18 09:45",
+         "arrivee": "2027-07-18 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1209,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 595,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "13:20",
+       "depart": "2027-07-18 13:20",
+       "arrivee": "2027-07-18 17:15",
+       "co2": {
+        "kg": 529,
+        "ecart": -19
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-18 13:20",
+         "arrivee": "2027-07-18 17:15",
+         "duree": 595,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 90",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjlqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-18+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-18_2027-07-30": {
      "prix": 785,
@@ -648,12 +2706,223 @@
       "vers": "MIA",
       "heure": "13:20"
      },
+     "options": [
+      {
+       "prix": 785,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1240,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "07:40",
+       "depart": "2027-07-18 07:40",
+       "arrivee": "2027-07-18 22:20",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 07:40",
+         "arrivee": "2027-07-18 09:15",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 443",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 18:00",
+         "arrivee": "2027-07-18 22:20",
+         "duree": 560,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 225",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 525,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 831,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-18 06:00",
+       "arrivee": "2027-07-18 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-18 06:00",
+         "arrivee": "2027-07-18 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-18 10:20",
+         "arrivee": "2027-07-18 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-18 07:50",
+       "arrivee": "2027-07-18 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-18 07:50",
+         "arrivee": "2027-07-18 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-18 09:45",
+         "arrivee": "2027-07-18 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1172,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 595,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "13:20",
+       "depart": "2027-07-18 13:20",
+       "arrivee": "2027-07-18 17:15",
+       "co2": {
+        "kg": 529,
+        "ecart": -19
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-18 13:20",
+         "arrivee": "2027-07-18 17:15",
+         "duree": 595,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 90",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzBqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-18+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-19_2027-07-28": {
      "prix": 786,
@@ -672,12 +2941,166 @@
       "vers": "MIA",
       "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 786,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-19 06:00",
+       "arrivee": "2027-07-19 14:35",
+       "co2": {
+        "kg": 555,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-19 06:00",
+         "arrivee": "2027-07-19 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A321neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-19 10:20",
+         "arrivee": "2027-07-19 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-19 07:50",
+       "arrivee": "2027-07-19 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-19 07:50",
+         "arrivee": "2027-07-19 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-19 09:45",
+         "arrivee": "2027-07-19 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-19 16:45",
+       "arrivee": "2027-07-19 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-19 16:45",
+         "arrivee": "2027-07-19 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       700,
       830
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE5agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjhqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-19+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-19_2027-07-29": {
      "prix": 786,
@@ -696,12 +3119,166 @@
       "vers": "MIA",
       "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 786,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-19 06:00",
+       "arrivee": "2027-07-19 14:35",
+       "co2": {
+        "kg": 555,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-19 06:00",
+         "arrivee": "2027-07-19 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A321neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-19 10:20",
+         "arrivee": "2027-07-19 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-19 07:50",
+       "arrivee": "2027-07-19 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-19 07:50",
+         "arrivee": "2027-07-19 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-19 09:45",
+         "arrivee": "2027-07-19 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-19 16:45",
+       "arrivee": "2027-07-19 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-19 16:45",
+         "arrivee": "2027-07-19 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE5agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjlqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-19+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-19_2027-07-30": {
      "prix": 786,
@@ -720,12 +3297,166 @@
       "vers": "MIA",
       "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 786,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-19 06:00",
+       "arrivee": "2027-07-19 14:35",
+       "co2": {
+        "kg": 555,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-19 06:00",
+         "arrivee": "2027-07-19 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A321neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-19 10:20",
+         "arrivee": "2027-07-19 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-19 07:50",
+       "arrivee": "2027-07-19 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-19 07:50",
+         "arrivee": "2027-07-19 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-19 09:45",
+         "arrivee": "2027-07-19 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-19 16:45",
+       "arrivee": "2027-07-19 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-19 16:45",
+         "arrivee": "2027-07-19 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE5agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzBqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-19+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-19_2027-07-31": {
      "prix": 786,
@@ -744,12 +3475,166 @@
       "vers": "MIA",
       "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 786,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-19 06:00",
+       "arrivee": "2027-07-19 14:35",
+       "co2": {
+        "kg": 555,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-19 06:00",
+         "arrivee": "2027-07-19 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A321neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-19 10:20",
+         "arrivee": "2027-07-19 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 856,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 750,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "07:50",
+       "depart": "2027-07-19 07:50",
+       "arrivee": "2027-07-19 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-19 07:50",
+         "arrivee": "2027-07-19 08:15",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-19 09:45",
+         "arrivee": "2027-07-19 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-19 16:45",
+       "arrivee": "2027-07-19 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-19 16:45",
+         "arrivee": "2027-07-19 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE5agcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzFqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-19+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-20_2027-07-29": {
      "prix": 724,
@@ -768,12 +3653,107 @@
       "vers": "MIA",
       "heure": "17:00"
      },
+     "options": [
+      {
+       "prix": 724,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1955,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "12:00",
+       "depart": "2027-07-20 12:00",
+       "arrivee": "2027-07-21 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-20 12:00",
+         "arrivee": "2027-07-20 13:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 431",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 10:20",
+         "arrivee": "2027-07-21 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 1245,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 787,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 590,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "17:00",
+       "depart": "2027-07-20 17:00",
+       "arrivee": "2027-07-20 20:50",
+       "co2": {
+        "kg": 589,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "MIA",
+         "depart": "2027-07-20 17:00",
+         "arrivee": "2027-07-20 20:50",
+         "duree": 590,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 742",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       690,
       820
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTIwagcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMjlqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-20+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-20_2027-07-30": {
      "prix": 724,
@@ -787,17 +3767,285 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 724,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1955,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "12:00",
+       "depart": "2027-07-20 12:00",
+       "arrivee": "2027-07-21 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-20 12:00",
+         "arrivee": "2027-07-20 13:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 431",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 10:20",
+         "arrivee": "2027-07-21 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 1245,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 752,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1400,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "21:15",
+       "depart": "2027-07-20 21:15",
+       "arrivee": "2027-07-21 14:35",
+       "co2": {
+        "kg": 593,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-20 21:15",
+         "arrivee": "2027-07-20 22:50",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 439",
+         "avion": "Airbus A321",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 10:20",
+         "arrivee": "2027-07-21 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 690,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 826,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-20 06:00",
+       "arrivee": "2027-07-20 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-20 06:00",
+         "arrivee": "2027-07-20 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-20 10:20",
+         "arrivee": "2027-07-20 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 765,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "11:55",
+       "depart": "2027-07-20 11:55",
+       "arrivee": "2027-07-20 18:40",
+       "co2": {
+        "kg": 713,
+        "ecart": 9
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-20 11:55",
+         "arrivee": "2027-07-20 12:20",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 303",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-20 13:50",
+         "arrivee": "2027-07-20 18:40",
+         "duree": 590,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 205",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 90,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-20 16:45",
+       "arrivee": "2027-07-20 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-20 16:45",
+         "arrivee": "2027-07-20 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTIwagcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzBqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-20+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-20_2027-07-31": {
      "prix": 724,
@@ -816,12 +4064,164 @@
       "vers": "MIA",
       "heure": "17:00"
      },
+     "options": [
+      {
+       "prix": 724,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1955,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "12:00",
+       "depart": "2027-07-20 12:00",
+       "arrivee": "2027-07-21 14:35",
+       "co2": {
+        "kg": 560,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-20 12:00",
+         "arrivee": "2027-07-20 13:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 431",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 10:20",
+         "arrivee": "2027-07-21 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 1245,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 752,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1400,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "21:15",
+       "depart": "2027-07-20 21:15",
+       "arrivee": "2027-07-21 14:35",
+       "co2": {
+        "kg": 593,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-20 21:15",
+         "arrivee": "2027-07-20 22:50",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 439",
+         "avion": "Airbus A321",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 10:20",
+         "arrivee": "2027-07-21 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 690,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 787,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 590,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "17:00",
+       "depart": "2027-07-20 17:00",
+       "arrivee": "2027-07-20 20:50",
+       "co2": {
+        "kg": 589,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "MIA",
+         "depart": "2027-07-20 17:00",
+         "arrivee": "2027-07-20 20:50",
+         "duree": 590,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 742",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTIwagcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzFqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-20+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-21_2027-07-30": {
      "prix": 767,
@@ -835,17 +4235,227 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 767,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1240,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "07:40",
+       "depart": "2027-07-21 07:40",
+       "arrivee": "2027-07-21 22:20",
+       "co2": {
+        "kg": 606,
+        "ecart": -8
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-21 07:40",
+         "arrivee": "2027-07-21 09:15",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 443",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 18:00",
+         "arrivee": "2027-07-21 22:20",
+         "duree": 560,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 225",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 525,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 772,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-21 06:00",
+       "arrivee": "2027-07-21 14:35",
+       "co2": {
+        "kg": 555,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-21 06:00",
+         "arrivee": "2027-07-21 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A321neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 10:20",
+         "arrivee": "2027-07-21 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 836,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 735,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "08:05",
+       "depart": "2027-07-21 08:05",
+       "arrivee": "2027-07-21 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-21 08:05",
+         "arrivee": "2027-07-21 08:30",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-21 09:45",
+         "arrivee": "2027-07-21 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-21 16:45",
+       "arrivee": "2027-07-21 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-21 16:45",
+         "arrivee": "2027-07-21 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       690,
       820
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTIxagcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzBqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-21+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-21_2027-07-31": {
      "prix": 767,
@@ -859,17 +4469,227 @@
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
-      "duree": 595,
+      "duree": 590,
       "de": "CDG",
       "vers": "MIA",
-      "heure": "13:20"
+      "heure": "16:45"
      },
+     "options": [
+      {
+       "prix": 767,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1240,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "07:40",
+       "depart": "2027-07-21 07:40",
+       "arrivee": "2027-07-21 22:20",
+       "co2": {
+        "kg": 606,
+        "ecart": -8
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-21 07:40",
+         "arrivee": "2027-07-21 09:15",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 443",
+         "avion": "Airbus A320neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 18:00",
+         "arrivee": "2027-07-21 22:20",
+         "duree": 560,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 225",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 525,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 772,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 875,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "06:00",
+       "depart": "2027-07-21 06:00",
+       "arrivee": "2027-07-21 14:35",
+       "co2": {
+        "kg": 555,
+        "ecart": -15
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-21 06:00",
+         "arrivee": "2027-07-21 07:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 441",
+         "avion": "Airbus A321neo",
+         "jambes": "71 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-21 10:20",
+         "arrivee": "2027-07-21 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 165,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 841,
+       "compagnie": "British Airways",
+       "escales": 1,
+       "duree": 735,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "08:05",
+       "depart": "2027-07-21 08:05",
+       "arrivee": "2027-07-21 14:20",
+       "co2": {
+        "kg": 663,
+        "ecart": 1
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LHR",
+         "depart": "2027-07-21 08:05",
+         "arrivee": "2027-07-21 08:30",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
+         "jambes": "74 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LHR",
+         "vers": "MIA",
+         "depart": "2027-07-21 09:45",
+         "arrivee": "2027-07-21 14:20",
+         "duree": 575,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 207",
+         "avion": "Airbus A380",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": true
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1112,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 590,
+       "de": "CDG",
+       "vers": "MIA",
+       "heure": "16:45",
+       "depart": "2027-07-21 16:45",
+       "arrivee": "2027-07-21 20:35",
+       "co2": {
+        "kg": 453,
+        "ecart": -31
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "MIA",
+         "depart": "2027-07-21 16:45",
+         "arrivee": "2027-07-21 20:35",
+         "duree": 590,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 92",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       710,
       870
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTIxagcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzFqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-21+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-22_2027-07-31": {
      "prix": 724,
@@ -888,12 +4708,111 @@
       "vers": "MIA",
       "heure": "17:00"
      },
+     "options": [
+      {
+       "prix": 724,
+       "compagnie": "Tap Air Portugal",
+       "escales": 1,
+       "duree": 1955,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "12:00",
+       "depart": "2027-07-22 12:00",
+       "arrivee": "2027-07-23 14:35",
+       "co2": {
+        "kg": 581,
+        "ecart": -11
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LIS",
+         "depart": "2027-07-22 12:00",
+         "arrivee": "2027-07-22 13:35",
+         "duree": 155,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 431",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "LIS",
+         "vers": "MIA",
+         "depart": "2027-07-23 10:20",
+         "arrivee": "2027-07-23 14:35",
+         "duree": 555,
+         "compagnie": "Tap Air Portugal",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+         "numero": "TP 223",
+         "avion": "Airbus A330-900neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "LIS",
+         "nom": "Aéroport international de Lisbonne",
+         "duree": 1245,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 787,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 590,
+       "de": "ORY",
+       "vers": "MIA",
+       "heure": "17:00",
+       "depart": "2027-07-22 17:00",
+       "arrivee": "2027-07-22 20:50",
+       "co2": {
+        "kg": 589,
+        "ecart": -10
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "MIA",
+         "depart": "2027-07-22 17:00",
+         "arrivee": "2027-07-22 20:50",
+         "duree": 590,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 742",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": [
       700,
       830
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTIyagcIARIDQ0RHagcIARIDT1JZcgcIARIDTUlBcgcIARIDRkxMGjASCjIwMjctMDctMzFqBwgBEgNNSUFqBwgBEgNGTExyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-28T23:42:29.580Z"
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-22+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     }
    },
    "historique": [
@@ -928,9 +4847,105 @@
       "vers": "LAX",
       "heure": "09:05"
      },
+     "options": [
+      {
+       "prix": 808,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-15 13:15",
+       "arrivee": "2027-07-15 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-15 13:15",
+         "arrivee": "2027-07-15 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-15 15:25",
+         "arrivee": "2027-07-15 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-15 09:05",
+       "arrivee": "2027-07-15 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-15 09:05",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-26": {
      "prix": 815,
@@ -949,9 +4964,106 @@
       "vers": "LAX",
       "heure": "14:50"
      },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-16 13:15",
+       "arrivee": "2027-07-16 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-16 13:15",
+         "arrivee": "2027-07-16 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-16 15:25",
+         "arrivee": "2027-07-16 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1024,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-16 14:50",
+       "arrivee": "2027-07-16 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-16 14:50",
+         "arrivee": "2027-07-16 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-27": {
      "prix": 815,
@@ -963,16 +5075,112 @@
      "heure": "13:15",
      "direct": {
       "prix": 1152,
-      "compagnie": "Delta",
+      "compagnie": "Air France",
       "escales": 0,
-      "duree": 697,
+      "duree": 685,
       "de": "CDG",
       "vers": "LAX",
-      "heure": "18:00"
+      "heure": "19:30"
      },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-16 13:15",
+       "arrivee": "2027-07-16 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-16 13:15",
+         "arrivee": "2027-07-16 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-16 15:25",
+         "arrivee": "2027-07-16 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 685,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "19:30",
+       "depart": "2027-07-16 19:30",
+       "arrivee": "2027-07-16 21:55",
+       "co2": {
+        "kg": 574,
+        "ecart": -13
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-16 19:30",
+         "arrivee": "2027-07-16 21:55",
+         "duree": 685,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 28",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-16_2027-07-28": {
      "prix": 822,
@@ -991,9 +5199,106 @@
       "vers": "LAX",
       "heure": "14:50"
      },
+     "options": [
+      {
+       "prix": 822,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-16 13:15",
+       "arrivee": "2027-07-16 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-16 13:15",
+         "arrivee": "2027-07-16 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-16 15:25",
+         "arrivee": "2027-07-16 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1014,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-16 14:50",
+       "arrivee": "2027-07-16 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-16 14:50",
+         "arrivee": "2027-07-16 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-26": {
      "prix": 815,
@@ -1005,16 +5310,112 @@
      "heure": "13:15",
      "direct": {
       "prix": 1152,
-      "compagnie": "Delta",
+      "compagnie": "Air France",
       "escales": 0,
-      "duree": 697,
+      "duree": 695,
       "de": "CDG",
       "vers": "LAX",
-      "heure": "18:00"
+      "heure": "09:05"
      },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-17 13:15",
+       "arrivee": "2027-07-17 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-17 13:15",
+         "arrivee": "2027-07-17 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-17 15:25",
+         "arrivee": "2027-07-17 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-17 09:05",
+       "arrivee": "2027-07-17 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-17 09:05",
+         "arrivee": "2027-07-17 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-17+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-27": {
      "prix": 815,
@@ -1214,16 +5615,112 @@
      "heure": "13:15",
      "direct": {
       "prix": 1152,
-      "compagnie": "Delta",
+      "compagnie": "Air France",
       "escales": 0,
-      "duree": 697,
+      "duree": 695,
       "de": "CDG",
       "vers": "LAX",
-      "heure": "18:00"
+      "heure": "09:05"
      },
+     "options": [
+      {
+       "prix": 822,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-17 13:15",
+       "arrivee": "2027-07-17 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-17 13:15",
+         "arrivee": "2027-07-17 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-17 15:25",
+         "arrivee": "2027-07-17 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-17 09:05",
+       "arrivee": "2027-07-17 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-17 09:05",
+         "arrivee": "2027-07-17 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-17+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-17_2027-07-29": {
      "prix": 822,
@@ -1430,9 +5927,105 @@
       "vers": "LAX",
       "heure": "09:05"
      },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-18 13:15",
+       "arrivee": "2027-07-18 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-18 13:15",
+         "arrivee": "2027-07-18 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-18 15:25",
+         "arrivee": "2027-07-18 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1352,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-18 09:05",
+       "arrivee": "2027-07-18 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-18 09:05",
+         "arrivee": "2027-07-18 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
     },
     "2027-07-18_2027-07-28": {
      "prix": 822,
@@ -1451,9 +6044,1983 @@
       "vers": "LAX",
       "heure": "14:50"
      },
+     "options": [
+      {
+       "prix": 822,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-18 13:15",
+       "arrivee": "2027-07-18 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-18 13:15",
+         "arrivee": "2027-07-18 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-18 15:25",
+         "arrivee": "2027-07-18 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1014,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-18 14:50",
+       "arrivee": "2027-07-18 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-18 14:50",
+         "arrivee": "2027-07-18 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-28T23:55:00.173Z"
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-15_2027-07-26": {
+     "prix": 808,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 808,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-15 13:15",
+       "arrivee": "2027-07-15 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-15 13:15",
+         "arrivee": "2027-07-15 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-15 15:25",
+         "arrivee": "2027-07-15 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-15 09:05",
+       "arrivee": "2027-07-15 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-15 09:05",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-16_2027-07-25": {
+     "prix": 815,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1024,
+      "compagnie": "French bee",
+      "escales": 0,
+      "duree": 700,
+      "de": "ORY",
+      "vers": "LAX",
+      "heure": "14:50"
+     },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-16 13:15",
+       "arrivee": "2027-07-16 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-16 13:15",
+         "arrivee": "2027-07-16 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-16 15:25",
+         "arrivee": "2027-07-16 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1024,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-16 14:50",
+       "arrivee": "2027-07-16 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-16 14:50",
+         "arrivee": "2027-07-16 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-18_2027-07-29": {
+     "prix": 822,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1352,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 822,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-18 13:15",
+       "arrivee": "2027-07-18 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-18 13:15",
+         "arrivee": "2027-07-18 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-18 15:25",
+         "arrivee": "2027-07-18 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1352,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-18 09:05",
+       "arrivee": "2027-07-18 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-18 09:05",
+         "arrivee": "2027-07-18 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-19_2027-07-28": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1014,
+      "compagnie": "French bee",
+      "escales": 0,
+      "duree": 700,
+      "de": "ORY",
+      "vers": "LAX",
+      "heure": "14:50"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-19 13:15",
+       "arrivee": "2027-07-19 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-19 13:15",
+         "arrivee": "2027-07-19 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-19 15:25",
+         "arrivee": "2027-07-19 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1014,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-19 14:50",
+       "arrivee": "2027-07-19 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-19 14:50",
+         "arrivee": "2027-07-19 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-15_2027-07-25": {
+     "prix": 808,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 808,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-15 13:15",
+       "arrivee": "2027-07-15 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-15 13:15",
+         "arrivee": "2027-07-15 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-15 15:25",
+         "arrivee": "2027-07-15 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-15 09:05",
+       "arrivee": "2027-07-15 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-15 09:05",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-18_2027-07-30": {
+     "prix": 822,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1037,
+      "compagnie": "French bee",
+      "escales": 0,
+      "duree": 700,
+      "de": "ORY",
+      "vers": "LAX",
+      "heure": "14:50"
+     },
+     "options": [
+      {
+       "prix": 822,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-18 13:15",
+       "arrivee": "2027-07-18 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-18 13:15",
+         "arrivee": "2027-07-18 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-18 15:25",
+         "arrivee": "2027-07-18 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1037,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-18 14:50",
+       "arrivee": "2027-07-18 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-18 14:50",
+         "arrivee": "2027-07-18 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-19_2027-07-29": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "10:10"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-19 13:15",
+       "arrivee": "2027-07-19 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-19 13:15",
+         "arrivee": "2027-07-19 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-19 15:25",
+         "arrivee": "2027-07-19 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "10:10",
+       "depart": "2027-07-19 10:10",
+       "arrivee": "2027-07-19 12:45",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-19 10:10",
+         "arrivee": "2027-07-19 12:45",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 22",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-15_2027-07-24": {
+     "prix": 815,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 815,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-15 13:15",
+       "arrivee": "2027-07-15 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-15 13:15",
+         "arrivee": "2027-07-15 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-15 15:25",
+         "arrivee": "2027-07-15 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-15 09:05",
+       "arrivee": "2027-07-15 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-15 09:05",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-24&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-19_2027-07-30": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1024,
+      "compagnie": "French bee",
+      "escales": 0,
+      "duree": 700,
+      "de": "ORY",
+      "vers": "LAX",
+      "heure": "14:50"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-19 13:15",
+       "arrivee": "2027-07-19 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-19 13:15",
+         "arrivee": "2027-07-19 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-19 15:25",
+         "arrivee": "2027-07-19 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1024,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-19 14:50",
+       "arrivee": "2027-07-19 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-19 14:50",
+         "arrivee": "2027-07-19 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-20_2027-07-29": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 700,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "14:35"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-20 13:15",
+       "arrivee": "2027-07-20 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-20 13:15",
+         "arrivee": "2027-07-20 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-20 15:25",
+         "arrivee": "2027-07-20 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 700,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "14:35",
+       "depart": "2027-07-20 14:35",
+       "arrivee": "2027-07-20 17:15",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-20 14:35",
+         "arrivee": "2027-07-20 17:15",
+         "duree": 700,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 24",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-20+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-19_2027-07-31": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "10:10"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-19 13:15",
+       "arrivee": "2027-07-19 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-19 13:15",
+         "arrivee": "2027-07-19 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-19 15:25",
+         "arrivee": "2027-07-19 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "10:10",
+       "depart": "2027-07-19 10:10",
+       "arrivee": "2027-07-19 12:45",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-19 10:10",
+         "arrivee": "2027-07-19 12:45",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 22",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-19+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-20_2027-07-30": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 700,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "14:35"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-20 13:15",
+       "arrivee": "2027-07-20 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-20 13:15",
+         "arrivee": "2027-07-20 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-20 15:25",
+         "arrivee": "2027-07-20 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 700,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "14:35",
+       "depart": "2027-07-20 14:35",
+       "arrivee": "2027-07-20 17:15",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-20 14:35",
+         "arrivee": "2027-07-20 17:15",
+         "duree": 700,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 24",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-20+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-20_2027-07-31": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 700,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "14:35"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-20 13:15",
+       "arrivee": "2027-07-20 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-20 13:15",
+         "arrivee": "2027-07-20 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-20 15:25",
+         "arrivee": "2027-07-20 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 700,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "14:35",
+       "depart": "2027-07-20 14:35",
+       "arrivee": "2027-07-20 17:15",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-20 14:35",
+         "arrivee": "2027-07-20 17:15",
+         "duree": 700,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 24",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-20+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-21_2027-07-30": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1037,
+      "compagnie": "French bee",
+      "escales": 0,
+      "duree": 700,
+      "de": "ORY",
+      "vers": "LAX",
+      "heure": "14:50"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-21 13:15",
+       "arrivee": "2027-07-21 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-21 13:15",
+         "arrivee": "2027-07-21 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-21 15:25",
+         "arrivee": "2027-07-21 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1037,
+       "compagnie": "French bee",
+       "escales": 0,
+       "duree": 700,
+       "de": "ORY",
+       "vers": "LAX",
+       "heure": "14:50",
+       "depart": "2027-07-21 14:50",
+       "arrivee": "2027-07-21 17:30",
+       "co2": {
+        "kg": 695,
+        "ecart": 6
+       },
+       "vols": [
+        {
+         "de": "ORY",
+         "vers": "LAX",
+         "depart": "2027-07-21 14:50",
+         "arrivee": "2027-07-21 17:30",
+         "duree": 700,
+         "compagnie": "French bee",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+         "numero": "BF 730",
+         "avion": "Airbus A350",
+         "jambes": "81 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-21+through+2027-07-30&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-21_2027-07-31": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 685,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "19:30"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-21 13:15",
+       "arrivee": "2027-07-21 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-21 13:15",
+         "arrivee": "2027-07-21 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-21 15:25",
+         "arrivee": "2027-07-21 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 685,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "19:30",
+       "depart": "2027-07-21 19:30",
+       "arrivee": "2027-07-21 21:55",
+       "co2": {
+        "kg": 574,
+        "ecart": -13
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-21 19:30",
+         "arrivee": "2027-07-21 21:55",
+         "duree": 685,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 18",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-21+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
+    },
+    "2027-07-22_2027-07-31": {
+     "prix": 853,
+     "compagnie": "Aer Lingus",
+     "escales": 1,
+     "duree": 860,
+     "de": "CDG",
+     "vers": "LAX",
+     "heure": "13:15",
+     "direct": {
+      "prix": 1152,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 695,
+      "de": "CDG",
+      "vers": "LAX",
+      "heure": "09:05"
+     },
+     "options": [
+      {
+       "prix": 853,
+       "compagnie": "Aer Lingus",
+       "escales": 1,
+       "duree": 860,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "13:15",
+       "depart": "2027-07-22 13:15",
+       "arrivee": "2027-07-22 18:35",
+       "co2": {
+        "kg": 626,
+        "ecart": -5
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "DUB",
+         "depart": "2027-07-22 13:15",
+         "arrivee": "2027-07-22 14:10",
+         "duree": 115,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 525",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        },
+        {
+         "de": "DUB",
+         "vers": "LAX",
+         "depart": "2027-07-22 15:25",
+         "arrivee": "2027-07-22 18:35",
+         "duree": 670,
+         "compagnie": "Aer Lingus",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+         "numero": "EI 69",
+         "avion": "Airbus A330",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "DUB",
+         "nom": "Aéroport international de Dublin",
+         "duree": 75,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1152,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 695,
+       "de": "CDG",
+       "vers": "LAX",
+       "heure": "09:05",
+       "depart": "2027-07-22 09:05",
+       "arrivee": "2027-07-22 11:40",
+       "co2": {
+        "kg": 675,
+        "ecart": 3
+       },
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "LAX",
+         "depart": "2027-07-22 09:05",
+         "arrivee": "2027-07-22 11:40",
+         "duree": 695,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 20",
+         "avion": "Boeing 777",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-22+through+2027-07-31&curr=EUR&hl=fr&gl=fr",
+     "vu": "2026-12-29T00:16:29.751Z"
     }
    },
    "historique": [
