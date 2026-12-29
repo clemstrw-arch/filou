@@ -38,7 +38,7 @@ export function montrerSeuil() {
   const min = Math.min(...Object.keys(paires).map((cle) => offres(cle)[0]?.prix ?? Infinity));
   let suite = '';
   if (min < seuil) suite = `C'est le cas : un vol est à ${euros(min)}.`;
-  else if (Number.isFinite(min)) suite = `Le moins cher est encore ${euros(min - seuil)} au-dessus.`;
+  else if (Number.isFinite(min)) suite = `Le moins cher est à ${euros(min)}.`;
   $('#alerte').innerHTML = `
     <div>Message Discord si ${echapper(nom)} passe sous <strong>${euros(seuil)}</strong></div>
     <p>${suite}</p>`;

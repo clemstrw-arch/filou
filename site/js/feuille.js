@@ -22,9 +22,9 @@ async function fermer() {
 }
 
 export function brancherFeuille() {
-  const poignee = feuille.querySelector('.poignee');
+  const poignee = $('.poignee', feuille);
   let prise = null; // là où le doigt a attrapé la feuille
-  poignee.querySelector('button').addEventListener('click', fermer);
+  $('button', poignee).addEventListener('click', fermer);
   poignee.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
     prise = { y: e.clientY, t: e.timeStamp };

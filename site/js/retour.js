@@ -41,14 +41,10 @@ export const parRetour = (vols) =>
 // Le temps de trajet, aller et retour ensemble. Si on ne sait rien du retour, on le compte aussi long que l'aller.
 export const tempsTotal = (vol) => vol.duree + (retourChoisi(vol)?.duree ?? vol.retourSuppose ?? vol.duree);
 
-// "31 h 45", ou "≈ 31 h" si le retour est inconnu.
-export const texteTotal = (vol) =>
-  retourChoisi(vol)?.duree ? duree(tempsTotal(vol)) : `≈\u00a0${Math.round(tempsTotal(vol) / 60)}\u00a0h`;
-
-export function texteTrajets(vol) {
-  const retour = retourChoisi(vol);
-  return `Aller ${duree(vol.duree)}, retour ${retour?.duree ? duree(retour.duree) : 'à vérifier'}`;
-}
+// Le vol d'un seul sens, 'aller' ou 'retour'. undefined si le retour n'est pas encore connu.
+export const trajetDe = (vol, sens) => (sens === 'retour' ? retourChoisi(vol) : vol);
+export const texteDuree = (vol, sens) => duree(trajetDe(vol, sens)?.duree) || 'à vérifier';
+export const texteTrajets = (vol) => `Aller ${texteDuree(vol, 'aller')}, retour ${texteDuree(vol, 'retour')}`;
 
 export const changeDeJour = (vols, i) => vols[i].arrivee?.slice(0, 10) !== vols[i + 1]?.depart?.slice(0, 10);
 

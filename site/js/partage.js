@@ -1,4 +1,6 @@
 // Envoie un message avec le partage du téléphone, ou le copie si l'appareil ne sait pas partager.
+import { $ } from './page.js';
+
 export async function envoyer(texte, page, bouton) {
   if (navigator.share) {
     try {
@@ -8,7 +10,7 @@ export async function envoyer(texte, page, bouton) {
       if (e.name === 'AbortError') return; // la personne a changé d'avis
     }
   }
-  const mot = bouton.querySelector('span');
+  const mot = $('span', bouton);
   const avant = mot.dataset.avant ?? mot.textContent; // un deuxième clic pendant « Copié ! » ne doit pas le garder
   mot.dataset.avant = avant;
   try {

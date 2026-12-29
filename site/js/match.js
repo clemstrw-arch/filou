@@ -1,28 +1,24 @@
 // Le duel entre deux villes : un vol pour chacune, comparé point par point.
-import { compromis, trier } from './choix.js';
+import { meilleurCompromis, trier } from './choix.js';
 import { datesDe, ecart } from './dates.js';
-import { retourChoisi, tempsTotal } from './retour.js';
+import { trajetDe } from './retour.js';
 import { duree, enumerer, euros } from './textes.js';
 import { prixValise } from './valise.js';
 
 // Le vol qui représente une ville : le meilleur compromis entre le prix et le temps de trajet.
 // "habituel" donne la fourchette de prix habituelle d'un vol, ou null. "nuitee" est le prix d'une nuit sur place
-// par personne, ou null pour ne pas compter le logement.
-export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
+// par personne, ou null pour ne pas compter le logement. "sens" est le trajet comparé : 'aller' ou 'retour'.
+export function champion(vols, { avecValise, ideal, habituel, nuitee = null, sens = 'aller' }) {
   const comptes = trier(vols, ideal).map((vol) => {
     const soute = avecValise ? prixValise(vol) : 0;
     return { ...vol, soute, total: vol.prix + (soute ?? 0) };
   });
   if (!comptes.length) return null;
-  const meilleur = (liste, prix) => {
-    const cout = (vol) => compromis(prix(vol), tempsTotal(vol));
-    return liste.reduce((mieux, autre) => (cout(autre) < cout(mieux) ? autre : mieux));
-  };
   // Un vol dont on ne connaît pas le prix de la valise semblerait moins cher qu'il ne l'est : on le met de côté, et
   // "ecarte" le signale s'il aurait gagné sans la valise.
   const surs = comptes.filter((vol) => vol.soute !== null);
-  const vol = meilleur(surs.length ? surs : comptes, ({ total }) => total);
-  const sansValise = meilleur(comptes, ({ prix }) => prix);
+  const vol = meilleurCompromis(surs.length ? surs : comptes, ({ total }) => total);
+  const sansValise = meilleurCompromis(comptes);
   const fourchette = habituel(vol);
   const moyenne = fourchette && (fourchette[0] + fourchette[1]) / 2;
   const nuits = nuitsSurPlace(vol);
@@ -31,8 +27,8 @@ export function champion(vols, { avecValise, ideal, habituel, nuitee = null }) {
     ...vol,
     nuits,
     logement,
-    trajet: tempsTotal(vol),
-    trajetSuppose: !retourChoisi(vol),
+    sens,
+    trajet: trajetDe(vol, sens)?.duree ?? null,
     total: vol.total + (logement ?? 0),
     ecarte: sansValise.soute === null && sansValise !== vol ? sansValise : null,
     habituel: fourchette,
@@ -46,13 +42,13 @@ function nuitsSurPlace({ cle, arrivee }) {
   return ecart(arrivee?.slice(0, 10) ?? depart, retour);
 }
 
-// Pour chaque point, le plus petit nombre gagne. "suppose" : un des deux retours n'est pas connu.
+// Pour chaque point, le plus petit nombre gagne.
 const POINTS = {
   prix: { valeur: (vol) => vol.total, gain: (n) => `${euros(n)} de moins` },
   trajet: {
     valeur: (vol) => vol.trajet,
-    gain: (n, suppose) =>
-      suppose ? 'sans doute moins de trajet' : `${n < 60 ? `${n}\u00a0min` : duree(n)} de trajet en moins`,
+    gain: (n, sens) =>
+      `${n < 60 ? `${n}\u00a0min` : duree(n)} de moins ${sens === 'retour' ? 'au retour' : "à l'aller"}`,
   },
   affaire: { valeur: (vol) => vol.ecartHabituel, gain: () => 'une meilleure affaire' },
 };
@@ -70,11 +66,12 @@ export function comparer(a, b) {
 
 // Le résultat en une ou deux phrases.
 export function resultat(vols, noms) {
-  const { gagnants, score, vainqueur } = comparer(...vols);
-  const suppose = vols.some((vol) => vol.trajetSuppose);
+  const { gagnants, vainqueur } = comparer(...vols);
   const gains = [0, 1].map((cote) => {
     const gagnes = Object.entries(POINTS).filter(([nom]) => gagnants[nom] === cote);
-    return enumerer(gagnes.map(([, { valeur, gain }]) => gain(valeur(vols[1 - cote]) - valeur(vols[cote]), suppose)));
+    return enumerer(
+      gagnes.map(([, { valeur, gain }]) => gain(valeur(vols[1 - cote]) - valeur(vols[cote]), vols[0].sens)),
+    );
   });
   if (vainqueur === null) {
     const detail = [0, 1].filter((cote) => gains[cote]).map((cote) => `${noms[cote]}\u00a0: ${gains[cote]}.`);
@@ -83,26 +80,33 @@ export function resultat(vols, noms) {
   const perdant = 1 - vainqueur;
   const reste = gains[perdant] ? ` ${noms[perdant]} garde un avantage\u00a0: ${gains[perdant]}.` : '';
   return {
-    titre: `${noms[vainqueur]} gagne ${score[vainqueur]} à ${score[perdant]}`,
+    titre: `${noms[vainqueur]} gagne`,
     raison: `${gains[vainqueur][0].toUpperCase()}${gains[vainqueur].slice(1)}.${reste}`,
   };
 }
 
 // ---------- L'adresse d'un duel sur Filou ----------
-// "#duel=miami.tokyo", ou avec tous les choix : "#duel=miami_brickell.tokyo_shinjuku.sans-valise.airbnb"
+// "#duel=miami.tokyo", ou avec tous les choix : "#duel=miami_brickell.tokyo_shinjuku.sans-valise.airbnb.retour"
 // "quartiers" donne le quartier de chaque ville, ou rien. "logement" vaut "hotel", "airbnb" ou "aucun".
 const LOGEMENTS = { hotel: '', airbnb: '.airbnb', aucun: '.sans-hotel' };
 
-export function adresseDuel(villes, { valise, logement, quartiers = [] }) {
+export function adresseDuel(villes, { valise, logement, quartiers = [], sens }) {
   const cotes = villes.map((ville, cote) => (quartiers[cote] ? `${ville}_${quartiers[cote]}` : ville));
-  return `#duel=${cotes.join('.')}${valise ? '' : '.sans-valise'}${LOGEMENTS[logement]}`;
+  return `#duel=${cotes.join('.')}${valise ? '' : '.sans-valise'}${LOGEMENTS[logement]}${sens === 'retour' ? '.retour' : ''}`;
 }
 
 export function lireDuel(hash) {
   const cote = '([a-z-]+)(?:_([a-z-]+))?';
-  const trouve = new RegExp(`^#duel=${cote}\\.${cote}(\\.sans-valise)?(\\.airbnb|\\.sans-hotel)?$`).exec(hash);
+  const trouve = new RegExp(`^#duel=${cote}\\.${cote}(\\.sans-valise)?(\\.airbnb|\\.sans-hotel)?(\\.retour)?$`).exec(
+    hash,
+  );
   if (!trouve) return null;
-  const [, ville1, quartier1, ville2, quartier2, sansValise, fin = ''] = trouve;
-  const logement = Object.keys(LOGEMENTS).find((type) => LOGEMENTS[type] === fin);
-  return { villes: [ville1, ville2], quartiers: [quartier1, quartier2], valise: !sansValise, logement };
+  const [, ville1, quartier1, ville2, quartier2, sansValise, fin = '', retour] = trouve;
+  return {
+    villes: [ville1, ville2],
+    quartiers: [quartier1, quartier2],
+    valise: !sansValise,
+    logement: Object.keys(LOGEMENTS).find((type) => LOGEMENTS[type] === fin),
+    sens: retour ? 'retour' : 'aller',
+  };
 }

@@ -64,24 +64,31 @@
     <svg class="nuage n3" viewBox="0 -24 200 106"><use href="#nuage" x="0" y="-24" width="200" height="106"/></svg>
   </div>
   <div class="mot">
-    <h1>Paris <svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 8h36l-6-6M42 16H6l6 6"/></svg><span class="lu">vers</span> <span class="ville">Miami</span></h1>
+    <h1>Paris <svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 8h36l-6-6"/><path d="M42 16H6l6 6"/></svg><span class="lu">vers</span> <span class="ville">Miami</span></h1>
     <p id="prix" class="geant" aria-hidden="true">&nbsp;</p>
     <p id="phrase" class="phrase" role="status">Chargement des prix</p>
     <div id="reglage" class="reglage" hidden>
-      <div class="bouts" aria-hidden="true"><span>Moins cher</span><span>Plus rapide</span></div>
-      <div class="rail">
-        <div id="crans" class="crans" aria-hidden="true"></div>
-        <input id="curseur" type="range" min="0" max="1" step="any" aria-label="Du vol le moins cher au plus rapide">
+      <div class="sens" role="group" aria-label="Sens du voyage">
+        <button type="button" data-sens="aller" aria-pressed="true">Aller <small></small></button>
+        <button type="button" data-sens="retour" aria-pressed="false">Retour <small></small></button>
       </div>
-      <div id="durees" class="durees" aria-hidden="true"></div>
+      <div id="reglette" class="reglette">
+        <div class="bouts" aria-hidden="true"><span>Moins cher</span><span>Plus rapide</span></div>
+        <div class="rail">
+          <div id="crans" class="crans" aria-hidden="true"></div>
+          <input id="curseur" type="range" min="0" max="1" step="any" value="0">
+        </div>
+        <div id="durees" class="durees" aria-hidden="true"></div>
+      </div>
+      <p id="seul" class="seul" hidden></p>
+    </div>
+    <div class="actions">
+      <a id="reserver" class="bouton" target="_blank" rel="noopener noreferrer" hidden>Voir l'offre</a>
+      <a class="bouton clair" href="#trajet">Les détails</a>
+      <button type="button" id="envoyer" class="bouton clair partage rond" hidden><svg aria-hidden="true"><use href="#envoi"/></svg><span>Envoyer</span></button>
     </div>
   </div>
   <div class="monde" aria-hidden="true"><canvas id="globe"></canvas><p id="horloge" class="horloge"></p></div>
-  <div class="actions">
-    <a id="reserver" class="bouton" target="_blank" rel="noopener noreferrer" hidden>Voir l'offre</a>
-    <a class="bouton clair" href="#trajet">Les détails</a>
-    <button type="button" id="envoyer" class="bouton clair partage rond" hidden><svg aria-hidden="true"><use href="#envoi"/></svg><span>Envoyer</span></button>
-  </div>
 </section>
 
 <section id="photo" class="photo" hidden>
@@ -91,7 +98,7 @@
 </section>
 
 <section id="trajet" class="bloc">
-  <h2>Le trajet, heure par heure</h2>
+  <h2>Heure par heure</h2>
   <div id="vol" class="tuile"></div>
 </section>
 
@@ -112,13 +119,13 @@
 <section class="bloc">
   <h2>Filou garde l'œil ouvert</h2>
   <div class="bento">
-    <div id="verdict" class="tuile large"></div>
-    <div id="alerte" class="tuile soleil-fond"></div>
-    <div id="rebours" class="tuile vert-fond"></div>
-    <div id="histoire" class="tuile large" hidden>
+    <div id="verdict" class="tuile"></div>
+    <div id="alerte" class="tuile signal"></div>
+    <div id="rebours" class="tuile signal"></div>
+    <div id="histoire" class="tuile" hidden>
       <h3 id="titre-courbe">Le meilleur prix, jour après jour</h3>
       <div id="courbe" class="courbe" tabindex="0" role="group" aria-labelledby="titre-courbe"></div>
-      <details class="chiffres"><summary>Voir les chiffres</summary><div id="chiffres"></div></details>
+      <details><summary>Voir les chiffres</summary><div id="chiffres"></div></details>
     </div>
   </div>
 </section>
@@ -149,17 +156,19 @@
       </label>
       <p id="score" class="score"></p>
     </div>
-    <ul id="points" class="points"></ul>
     <p id="resultat" class="resultat" role="status"></p>
+    <ul id="points" class="points"></ul>
     <details id="logements" hidden><summary></summary><div class="exemples"></div><p class="note"></p></details>
-    <div id="voir-duel" class="deux-boutons"></div>
-    <button type="button" id="envoyer-duel" class="bouton partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Faire voter tes potes</span></button>
-    <p id="note-duel" class="note"></p>
-    <p id="credits-duel" class="note"></p>
+    <div class="fin-duel">
+      <div id="voir-duel" class="deux-boutons"></div>
+      <button type="button" id="envoyer-duel" class="bouton partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Faire voter tes potes</span></button>
+      <p id="note-duel" class="note"></p>
+      <p id="credits-duel" class="note"></p>
+    </div>
   </div>
 </section>
 
-<section id="ailleurs" class="bloc">
+<section class="bloc">
   <div class="titre">
     <h2>Ailleurs, aux mêmes dates</h2>
     <div class="choix" id="tri" role="group" aria-label="Trier les destinations">
@@ -179,7 +188,7 @@
 <footer class="bloc">
   <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#flamant"/></svg>
   <p id="etat"></p>
-  <p>Prix aller-retour par personne, relevés sur Google Flights. Ils peuvent changer avant ta réservation, et le bagage en soute n'est pas toujours compris. Filou ne vend rien : tu réserves chez la compagnie.</p>
+  <p class="note">Prix aller-retour par personne, relevés sur Google Flights. Ils peuvent changer avant ta réservation, et le bagage en soute n'est pas toujours compris. Filou ne vend rien : tu réserves chez la compagnie.</p>
 </footer>
 
 <dialog id="fiche" class="fiche" aria-label="Détails du vol">

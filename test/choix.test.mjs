@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { crans } from '../site/js/choix.js';
-import { alerteRetour, retourChoisi, retoursDe, tempsTotal, texteTotal, texteTrajets } from '../site/js/retour.js';
+import { allersUtiles, voyagesUtiles } from '../site/js/choix.js';
+import { alerteRetour, retourChoisi, retoursDe, tempsTotal, texteTrajets } from '../site/js/retour.js';
 
 const cle = '2027-07-16_2027-07-30';
 const vol = (prix, heures, escales) => ({ prix, duree: heures * 60, escales, cle });
-const reglette = (vols) => crans(vols, cle).map((v) => v.prix);
+const reglette = (vols) => voyagesUtiles(vols, cle).map((v) => v.prix);
 
 test('au-delà de 100 € par heure gagnée, un vol sort de la réglette, même direct', () => {
   const tokyo = [vol(1089, 15.7, 1), vol(1146, 15.1, 1), vol(1504, 13.9, 0), vol(1563, 13.2, 0)];
@@ -33,9 +33,9 @@ test('la règle compte le retour : un retour de 29 h fait revenir le direct', ()
   assert.deepEqual(reglette([correct, direct]), [1146], '358 € pour 2 heures');
 });
 
-test('un même aller avec un retour plus rapide est un autre cran, avec son prix', () => {
+test('un même aller avec un retour plus rapide est un autre voyage, avec son prix', () => {
   const sas = avecRetours(vol(1146, 15, 1), [1146, 29], [1186, 17]);
-  const [a, b] = crans([sas], cle);
+  const [a, b] = voyagesUtiles([sas], cle);
   assert.deepEqual([a.prix, tempsTotal(a) / 60, b.prix, tempsTotal(b) / 60], [1146, 44, 1186, 32]);
   assert.equal(retourChoisi(b).prix, 1186);
   assert.deepEqual(
@@ -46,15 +46,32 @@ test('un même aller avec un retour plus rapide est un autre cran, avec son prix
   assert.match(alerteRetour(a), /Pour 40\u00a0€ de plus/);
   assert.equal(alerteRetour(b), '');
   assert.equal(texteTrajets(b), 'Aller 15\u00a0h\u00a000, retour 17\u00a0h\u00a000');
-  assert.equal(texteTotal(vol(1146, 15, 1)), '≈\u00a030\u00a0h', 'retour inconnu : aussi long que l’aller');
+  assert.equal(texteTrajets(vol(1146, 15, 1)), 'Aller 15\u00a0h\u00a000, retour à vérifier');
+  assert.equal(tempsTotal(vol(1146, 15, 1)) / 60, 30, 'retour inconnu : compté aussi long que l’aller');
+});
+
+test('la réglette montre chaque aller une seule fois, et part du meilleur compromis avec son retour', () => {
+  const lufthansa = avecRetours({ ...vol(1133, 15.7, 1), vols: [{ numero: 'LH 1' }] }, [1133, 32]);
+  const sas = avecRetours({ ...vol(1146, 15, 1), vols: [{ numero: 'SK 1' }] }, [1146, 29], [1186, 17]);
+  const jal = { ...vol(1504, 13.9, 0), vols: [{ numero: 'JL 1' }] };
+  const { crans, cran } = allersUtiles([jal, sas, lufthansa], cle);
+  assert.deepEqual(
+    crans.map((v) => v.vols[0].numero),
+    ['LH 1', 'SK 1', 'JL 1'],
+  );
+  assert.equal(cran, 1);
+  assert.equal(crans[1].prix, 1186, 'le retour de 17 h vaut ses 40 €');
+  assert.equal(retoursDe(crans[1]).length, 2, 'les autres retours restent au choix');
+  assert.equal(crans[0].prix, 1133);
+  assert.deepEqual(allersUtiles([], cle), { crans: [], cran: 0 });
 });
 
 test('un retour inconnu est supposé pareil que celui du même vol à d’autres dates', () => {
   const numeros = { vols: [{ numero: 'EI 525' }, { numero: 'EI 69' }] };
   const connu = avecRetours({ ...vol(808, 14.3, 1), ...numeros }, [808, 16]);
   const autresDates = { ...vol(808, 14.3, 1), ...numeros, cle: '2027-07-16_2027-07-31' };
-  const [cran, ...autres] = crans([autresDates, connu], autresDates.cle);
-  assert.ok(retourChoisi(cran), 'le vol déjà vérifié passe devant');
+  const [voyage, ...autres] = voyagesUtiles([autresDates, connu], autresDates.cle);
+  assert.ok(retourChoisi(voyage), 'le vol déjà vérifié passe devant');
   assert.equal(autres.length, 0);
-  assert.equal(texteTotal(crans([connu, { ...autresDates, prix: 700 }], cle)[0]), '≈\u00a030\u00a0h');
+  assert.equal(Math.round(tempsTotal(voyagesUtiles([connu, { ...autresDates, prix: 700 }], cle)[0]) / 60), 30);
 });

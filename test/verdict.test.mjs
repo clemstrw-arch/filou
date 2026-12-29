@@ -47,7 +47,7 @@ test('le prix habituel vient de ces dates, sinon des plus proches', () => {
 
 test("la valise : un montant s'il est connu, sinon ce que dit Google, sinon rien", () => {
   const de = (compagnie, etat) => valise({ valise: etat, vols: [{ compagnie }] });
-  assert.equal(de('French bee', 'payante').texte, 'Environ 140\u00a0€ en plus, aller-retour');
+  assert.equal(de('French bee', 'payante').texte, 'Environ 140\u00a0€ en plus');
   assert.ok(de('French bee', 'payante').lien.url.startsWith('https://www.frenchbee.com/'));
   assert.deepEqual(de('French bee', 'comprise'), { texte: 'Comprise' });
   assert.equal(de('Tap Air Portugal', 'payante').texte, 'En supplément');

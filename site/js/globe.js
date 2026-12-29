@@ -170,7 +170,8 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
     ctx.restore();
   }
 
-  function dessinerLieu({ point, nom }, i, { length }) {
+  // "places" : les étiquettes déjà écrites, pour ne pas les recouvrir.
+  function dessinerLieu({ point, nom }, i, { length }, places) {
     const p = ecran(point);
     if (!p.visible) return;
     const depart = i === 0;
@@ -191,7 +192,10 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
     if (arrivee) decalage = l / 2;
     if (depart) decalage = 18;
     const x = Math.min(droite - l - 8, Math.max(gauche + 8, p.x - decalage)); // jamais coupé par le bord de l'écran
-    const y = depart ? p.y - h - 13 : p.y + 13;
+    const [dessus, dessous] = [p.y - h - 13, p.y + 13];
+    const libre = (y) => places.every((e) => x > e.x + e.l || e.x > x + l || y > e.y + h || e.y > y + h);
+    const y = depart || (!libre(dessous) && libre(dessus)) ? dessus : dessous;
+    places.push({ x, y, l });
     ctx.fillStyle = fond;
     ctx.beginPath();
     ctx.roundRect(x, y, l, h, h / 2);
@@ -227,7 +231,8 @@ export function creerGlobe(toile, { terre, pays }, { calme, surTemps }) {
       tracerEtape(etape, t);
       ici = [etape, t];
     }
-    lieux.forEach(dessinerLieu);
+    const places = [];
+    lieux.forEach((lieu, i) => dessinerLieu(lieu, i, lieux, places));
     dessinerAvion(...ici);
   }
 

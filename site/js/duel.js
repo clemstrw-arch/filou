@@ -1,18 +1,20 @@
 // La section « Le duel » : deux villes côte à côte, point par point.
-import { avis, habituelDe } from './avis.js';
+import { habituelDe } from './avis.js';
+import { boutonsSens, ecouterDetail } from './detail.js';
 import { datesIdeales, etat, toutesLesOffres } from './etat.js';
 import { parOu } from './lieux.js';
 import { exemples, listeQuartiers, methode, quartierRetenu, quartiersConnus, TYPES } from './logement.js';
 import { adresseDuel, champion, comparer, lireDuel, resultat } from './match.js';
 import { adresseVol } from './offre.js';
-import { $, $$, memoire, segment } from './page.js';
+import { $, $$, garderFocus, memoire, segment } from './page.js';
 import { adressePage, envoyer } from './partage.js';
 import { creditPhoto, photoDe } from './photo.js';
-import { retourChoisi, texteTotal, texteTrajets } from './retour.js';
+import { retourChoisi, texteDuree, texteTrajets, trajetDe } from './retour.js';
 import { dates, echapper, enumerer, euros } from './textes.js';
 
 let villes = []; // les identifiants des deux villes
 let vols = []; // le vol qui représente chacune
+let sens = 'aller'; // le trajet comparé, à l'aller ou au retour
 
 const infos = (id) => etat.donnees.destinations[id];
 const noms = () => villes.map((id) => infos(id).nom);
@@ -31,6 +33,7 @@ const choisirVol = (id) =>
     ideal: datesIdeales(infos(id)),
     habituel: (vol) => habituelDe(vol, infos(id)),
     nuitee: quartier(id)?.[logement].nuit ?? null,
+    sens,
   });
 
 // ---------- Ce qu'on compare ----------
@@ -54,21 +57,23 @@ function texteHabituel(ecart) {
   return `${ecart < 0 ? '−' : '+'}${Math.abs(ecart)}\u00a0%`;
 }
 
-// Pour chaque ligne : son nom, le point en jeu s'il y en a un, la valeur et sa précision. "avant" : ce qui se choisit.
+// "62 € la nuit, en partageant à 2, du 15 au 27 juillet"
+function surPlace(vol, id) {
+  const nuit =
+    compte() && `${euros(quartier(id)[logement].nuit)} la nuit, en partageant à ${etat.donnees.reglages.parLogement}`;
+  return [nuit, `du ${dates(vol.cle)}`].filter(Boolean).join(', ');
+}
+
+// Pour chaque ligne : son nom, le point en jeu s'il y en a un, la valeur et sa précision.
+// "choix" se règle pour les deux villes, "avant" pour une seule.
 const LIGNES = [
   { nom: 'Prix par personne', point: 'prix', valeur: (vol) => euros(vol.total), note: composition },
   {
-    nom: 'Une nuit par personne',
-    si: compte,
-    avant: (id) => listeQuartiers(infos(id), logement, quartier(id)),
-    valeur: (vol, id) => euros(quartier(id)[logement].nuit),
-    note: () => `en partageant à ${etat.donnees.reglages.parLogement}`,
-  },
-  {
-    nom: 'Trajet aller-retour',
+    nom: 'Trajet',
     point: 'trajet',
-    valeur: texteTotal,
-    note: (vol) => `${parOu(vol)}. ${texteTrajets(vol)}`,
+    choix: () => boutonsSens(sens),
+    valeur: (vol) => texteDuree(vol, sens),
+    note: (vol) => (trajetDe(vol, sens) ? parOu(trajetDe(vol, sens)) : 'retour pas encore cherché'),
   },
   {
     nom: "Vol comparé à d'habitude",
@@ -76,25 +81,28 @@ const LIGNES = [
     valeur: (vol) => texteHabituel(vol.ecartHabituel),
     note: ({ habituel }) => habituel && `${habituel[0]} à ${euros(habituel[1])} d'habitude, sans valise`,
   },
-  { nom: 'Sur place', valeur: (vol) => `${vol.nuits} nuits`, note: (vol) => `voyage du ${dates(vol.cle)}` },
-  { nom: "L'avis de Filou", valeur: (vol, id) => avis(vol, infos(id)).titre, note: () => '' },
+  {
+    nom: 'Sur place',
+    avant: (id) => compte() && listeQuartiers(infos(id), logement, quartier(id)),
+    valeur: (vol) => `${vol.nuits} nuits`,
+    note: surPlace,
+  },
 ];
 
 // ---------- L'affichage ----------
-export function montrerDuel() {
+function montrerDuel() {
   $('#logement').hidden = !Object.keys(TYPES).some(connu);
   vols = villes.map(choisirVol);
   const { gagnants, score } = comparer(...vols);
   $$('#duel .coin').forEach((coin, cote) => montrerCoin(coin, villes[cote]));
   $('#score').innerHTML = `${score[0]}<i>à</i>${score[1]}`;
-  $('#points').innerHTML = LIGNES.filter(({ si }) => !si || si())
-    .map(({ nom, point, avant, valeur, note }) => {
-      const cellule = (vol, cote) => `<p class="${point && gagnants[point] === cote ? 'gagne' : ''}">
-        ${avant?.(villes[cote]) ?? ''}<span class="lu">${echapper(noms()[cote])} : </span><b>${echapper(valeur(vol, villes[cote]))}</b>
-        <small>${echapper(note(vol, villes[cote]))}</small></p>`;
-      return `<li><h3>${nom}</h3>${vols.map(cellule).join('')}</li>`;
-    })
-    .join('');
+  const ligne = ({ nom, point, choix, avant, valeur, note }) => {
+    const cellule = (vol, cote) => `<p class="${point && gagnants[point] === cote ? 'gagne' : ''}">
+      ${avant?.(villes[cote]) || ''}<span class="lu">${echapper(noms()[cote])} : </span><b>${echapper(valeur(vol, villes[cote]))}</b>
+      <small>${echapper(note(vol, villes[cote]))}</small></p>`;
+    return `<li><h3>${nom}</h3>${choix?.() ?? ''}${vols.map(cellule).join('')}</li>`;
+  };
+  garderFocus($('#points'), () => ($('#points').innerHTML = LIGNES.map(ligne).join('')));
   const { titre, raison } = resultat(vols, noms());
   $('#resultat').innerHTML =
     `<strong>${echapper(titre)}</strong> ${echapper(raison)}` +
@@ -131,15 +139,15 @@ function montrerExemples() {
   boite.hidden = !compte();
   if (boite.hidden) return;
   const quartiers = villes.map(quartier);
-  boite.querySelector('summary').textContent = TYPES[logement].titre;
-  boite.querySelector('.exemples').innerHTML = quartiers.map((q) => exemples(q, logement)).join('');
-  boite.querySelector('.note').textContent = methode(logement, quartiers[0][logement].vu);
+  $('summary', boite).textContent = TYPES[logement].titre;
+  $('.exemples', boite).innerHTML = quartiers.map((q) => exemples(q, logement)).join('');
+  $('.note', boite).textContent = methode(logement, quartiers[0][logement].vu);
 }
 
 function montrerCoin(coin, id) {
-  coin.querySelector('.nom').textContent = infos(id).nom;
-  coin.querySelector('select').value = id;
-  const image = coin.querySelector('img');
+  $('.nom', coin).textContent = infos(id).nom;
+  $('select', coin).value = id;
+  const image = $('img', coin);
   const photo = photoDe(id);
   image.hidden = !photo;
   if (!photo || image.dataset.v === id) return;
@@ -165,11 +173,11 @@ function partager(clique) {
     const ou = quartiers[cote] ? `, ${quartiers[cote].nom}` : '';
     return (
       `${cote + 1}. ${noms()[cote]}${ou} : ${euros(vol.total)} par personne (${composition(vol)}), ` +
-      `${texteTotal(vol)} de trajet aller-retour, du ${dates(vol.cle)}`
+      `${texteTrajets(vol).toLowerCase()}, du ${dates(vol.cle)}`
     );
   });
   const texte = [`${noms().join(' ou ')} ?`, lignes.join('\n'), 'Vote 1 ou 2.', 'Le duel complet :'].join('\n\n');
-  const choix = { valise: avecValise(), logement: compte() ?? 'aucun', quartiers: quartiers.map((q) => q?.id) };
+  const choix = { valise: avecValise(), logement: compte() ?? 'aucun', quartiers: quartiers.map((q) => q?.id), sens };
   envoyer(texte, adressePage(adresseDuel(villes, choix)), clique);
 }
 
@@ -197,12 +205,16 @@ export function preparerDuel() {
     memoire.ecrire('valise', avecValise() ? 'oui' : 'non');
     montrerDuel();
   });
-  // La ligne est redessinée à chaque choix : on rend le focus à la liste qu'on vient d'utiliser.
   $('#points').addEventListener('change', (e) => {
     const cote = [...$$('#points select')].indexOf(e.target);
     choisirQuartiers({ [villes[cote]]: e.target.value });
     montrerDuel();
-    $$('#points select')[cote].focus();
+  });
+  ecouterDetail($('#points'), {
+    surSens(nouveau) {
+      sens = nouveau;
+      montrerDuel();
+    },
   });
   $('#envoyer-duel').addEventListener('click', (e) => partager(e.currentTarget));
   const derniers = memoire.lire('duel')?.split('.');
@@ -228,6 +240,7 @@ export function ouvrirDuelPartage() {
   if (valides(recu.villes)) {
     // Les mêmes prix que la personne qui l'envoie.
     $('#avec-valise').checked = recu.valise;
+    sens = recu.sens;
     choisirQuartiers(Object.fromEntries(recu.villes.map((id, cote) => [id, recu.quartiers[cote]])));
     choisirVilles(recu.villes);
     $(`#logement [data-v="${recu.logement}"]`).click();

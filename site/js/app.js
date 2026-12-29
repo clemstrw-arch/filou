@@ -9,7 +9,6 @@ import {
   ouvrirVols,
 } from './calendrier.js';
 import { montrerCourbe } from './courbe.js';
-import { brancherDetails } from './detail.js';
 import { ouvrirDuelPartage, preparerDuel } from './duel.js';
 import { destination, etat, offres } from './etat.js';
 import { montrerEtapes } from './etapes.js';
@@ -17,8 +16,7 @@ import { brancherFeuille } from './feuille.js';
 import { codeVol, lireAdresse } from './offre.js';
 import { $, $$, memoire, segment } from './page.js';
 import { heureSurPlace, montrerPhoto } from './photo.js';
-import { allerAuCran, brancherReglette, preparerReglette } from './reglette.js';
-import { retourChoisi } from './retour.js';
+import { allerAuVol, brancherReglette, preparerReglette } from './reglette.js';
 import { depuis, echapper, texteQuotas } from './textes.js';
 import { majRebours, montrerSeuil, preparerRebours } from './veille.js';
 import { demarrerGlobe } from './voyage.js';
@@ -55,15 +53,12 @@ function ouvrirVolPartage() {
     return;
   }
 
-  const estLui = (vol) => vol.cle === recu.cle && codeVol(vol.vols) === recu.code;
-  const memeRetour = (vol) => !recu.retour || codeVol(retourChoisi(vol)?.vols) === recu.retour;
-  const cran = etat.crans.findIndex((vol) => estLui(vol) && memeRetour(vol));
-  if (cran >= 0) allerAuCran(cran);
+  allerAuVol(recu);
   etat.dates = recu.cle;
   montrerCalendrier();
   const boite = ouvrirVols(recu);
   if (boite === $('#panneau')) $('#dates').scrollIntoView();
-  if (vols.some(estLui)) return;
+  if (vols.some((vol) => codeVol(vol.vols) === recu.code)) return;
   boite.insertAdjacentHTML(
     'afterbegin',
     `<p class="parti">Le vol qu'on t'a envoyé n'est plus dans la liste. Voici les autres pour ces dates.</p>`,
@@ -93,7 +88,6 @@ async function demarrer() {
   brancherCalendrier();
   brancherFeuille();
   brancherAchats();
-  brancherDetails();
   new ResizeObserver(montrerCourbe).observe($('#histoire').parentElement);
   const ouvrirLien = () => ouvrirDuelPartage() || ouvrirVolPartage();
   ouvrirLien();

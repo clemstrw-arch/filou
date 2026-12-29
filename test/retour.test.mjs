@@ -4,6 +4,7 @@ import { config, faux, vol } from './fixtures/aide.mjs';
 import { messageAlerte } from '../scan/alertes.mjs';
 import { scanner } from '../scan/scanner.mjs';
 import { lireRetours, lireVols } from '../scan/serpapi.mjs';
+import { offres } from '../site/js/etat.js';
 import { instantsRetour } from '../site/js/heures.js';
 import { alerteRetour, retoursDe } from '../site/js/retour.js';
 
@@ -40,6 +41,17 @@ test("si l'aller change de prix, l'écart entre les retours reste", () => {
   const prix = retoursDe(sas(1200, [nuitACopenhague, plusRapide])).map((r) => r.prix);
   assert.deepEqual(prix, [1200, 1240]);
   assert.deepEqual(retoursDe({ prix: 600 }), []);
+});
+
+test('le calendrier compte le retour le moins cher, pas le prix annoncé à l’aller', () => {
+  const lufthansa = { ...sas(1113, [{ ...nuitACopenhague, prix: 1133 }]), compagnie: 'Lufthansa' };
+  lufthansa.retours.prix = 1113;
+  const ville = { paires: { a_b: { options: [lufthansa, { prix: 1120, compagnie: 'Finnair' }] } } };
+  const trouves = offres('a_b', ville).map(({ compagnie, prix }) => [compagnie, prix]);
+  assert.deepEqual(trouves, [
+    ['Finnair', 1120],
+    ['Lufthansa', 1133],
+  ]);
 });
 
 test("les heures d'un retour sont exactes, en remontant depuis Paris", () => {

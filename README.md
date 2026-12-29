@@ -7,13 +7,13 @@
 ![Le site Filou : prix en grand, réglette et globe avec le trajet de l'avion](docs/apercu.png)
 
 - **Trois villes suivies de près** : Miami, Los Angeles et Tokyo.
-- **Une réglette du moins cher au plus rapide** : le prix, les dates et le trajet changent sous le doigt. Un vol qui coûte plus de 100 € par heure gagnée, aller et retour ensemble, n'y figure pas.
+- **Une réglette du moins cher au plus rapide**, pour l'aller puis pour le retour : le prix, les dates et le trajet changent sous le doigt. Un voyage qui coûte plus de 100 € par heure gagnée, aller et retour ensemble, n'y figure pas.
 - **Un globe interactif** qui montre le vrai trajet, à l'échelle : 1 seconde pour 3 heures de voyage, escales comprises.
 - **Une grande photo de la ville**, avec l'heure en direct sur place.
 - **Le détail de chaque vol** : horaires sur place et chez la personne qui regarde, escales, avion, place pour les jambes, Wi-Fi, CO₂, retards fréquents.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **« J'achète ou j'attends ? »** : un avis pour chaque vol, selon ton seuil, le prix habituel et le temps qu'il reste.
-- **Un duel entre deux villes** : budget par personne (vol, valise, et hôtel ou Airbnb dans le quartier choisi), temps de trajet, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
+- **Un duel entre deux villes** : budget par personne (vol, valise, et hôtel ou Airbnb dans le quartier choisi), temps de trajet à l'aller ou au retour, comparaison au prix habituel. Le lien s'envoie pour faire voter ses amis.
 - **Valise en soute** : le montant approximatif quand il est connu, et la page des tarifs de la compagnie.
 - **Courbe du prix** des meilleures dates, sur deux mois.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.

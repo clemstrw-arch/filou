@@ -1,5 +1,5 @@
 // Petits outils pour manipuler la page.
-export const $ = (selecteur) => document.querySelector(selecteur);
+export const $ = (selecteur, dans = document) => dans.querySelector(selecteur);
 export const $$ = (selecteur, dans = document) => dans.querySelectorAll(selecteur);
 
 export const borner = (x, min, max) => Math.min(max, Math.max(min, x));
@@ -42,21 +42,29 @@ export const memoire = {
   },
 };
 
+// Redessine l'intérieur d'une boîte en gardant le focus sur le bouton ou la liste que la personne vient d'utiliser.
+export function garderFocus(boite, dessiner) {
+  const champs = () => [...$$('button, input, select', boite)];
+  const place = champs().indexOf(document.activeElement);
+  dessiner();
+  if (place >= 0) champs()[place]?.focus({ preventScroll: true });
+}
+
 // Une image qui ne charge pas disparaît, au lieu de laisser une icône cassée.
 export function retirerImagesCassees(boite) {
-  for (const image of boite.querySelectorAll('img')) image.addEventListener('error', () => image.remove());
+  for (const image of $$('img', boite)) image.addEventListener('error', () => image.remove());
 }
 
 // Boutons côte à côte : la pastille glisse vers le choix actif.
 export function segment(boite, valeur, action) {
   const placerPastille = () => {
-    const bouton = boite.querySelector('[aria-pressed=true]');
+    const bouton = $('[aria-pressed=true]', boite);
     if (!bouton) return;
     boite.style.setProperty('--x', `${bouton.offsetLeft}px`);
     boite.style.setProperty('--l', `${bouton.offsetWidth}px`);
   };
   const choisir = (v) => {
-    for (const b of boite.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === v);
+    for (const b of $$('button', boite)) b.setAttribute('aria-pressed', b.dataset.v === v);
     placerPastille();
     action(v);
   };

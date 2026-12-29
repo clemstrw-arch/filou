@@ -1,5 +1,4 @@
-// Acheter un vol ou l'envoyer à quelqu'un : nombre de voyageurs, lien vers l'offre, partage.
-import { avis } from './avis.js';
+// Acheter un vol ou l'envoyer à quelqu'un : prix pour tous, lien vers l'offre, partage.
 import { datesDe } from './dates.js';
 import { destination, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
@@ -23,23 +22,23 @@ function lienVers(vol) {
 }
 
 export function creerAchat(vol) {
-  const { titre, raison } = avis(vol);
   const attention = alerteRetour(vol);
   const bloc = document.createElement('div');
   bloc.className = 'achat';
   bloc.innerHTML = `
-    <div class="qui" role="group" aria-label="Nombre de voyageurs">
-      <button type="button" data-pas="-1" aria-label="Un voyageur de moins">–</button>
-      <p aria-live="polite"></p>
-      <button type="button" data-pas="1" aria-label="Un voyageur de plus">+</button>
+    <div class="total">
+      <p aria-live="polite"><strong></strong> <span></span></p>
+      <div class="qui" role="group" aria-label="Nombre de voyageurs">
+        <button type="button" data-pas="-1" aria-label="Un voyageur de moins">–</button>
+        <button type="button" data-pas="1" aria-label="Un voyageur de plus">+</button>
+      </div>
     </div>
-    <p class="total"></p>
-    <p class="avis"><b>${titre}.</b> ${raison}</p>
     ${attention && `<p class="attention">${echapper(attention)}</p>`}
     <div class="deux-boutons">
       <a class="bouton" target="_blank" rel="noopener noreferrer">Voir l'offre</a>
       <button type="button" class="bouton clair partage"><svg aria-hidden="true"><use href="#envoi"/></svg><span>Envoyer</span></button>
-    </div>`;
+    </div>
+    <p class="note">Google Flights s'ouvre avec cet aller déjà choisi. Il te reste à prendre le retour.</p>`;
   volDuBloc.set(bloc, vol);
   remplir(bloc);
   return bloc;
@@ -47,14 +46,12 @@ export function creerAchat(vol) {
 
 function remplir(bloc) {
   const vol = volDuBloc.get(bloc);
-  bloc.querySelector('.qui p').textContent = `${voyageurs} voyageur${voyageurs > 1 ? 's' : ''}`;
-  bloc.querySelector('[data-pas="-1"]').disabled = voyageurs === 1;
-  bloc.querySelector('[data-pas="1"]').disabled = voyageurs === VOYAGEURS_MAX;
-  bloc.querySelector('.total').innerHTML =
-    voyageurs > 1
-      ? `<b>${euros(vol.prix * voyageurs)}</b> s'il reste ${voyageurs} places à ce prix. Le lien le vérifie.`
-      : '';
-  relier(bloc.querySelector('a'), vol);
+  $('.total strong', bloc).textContent = euros(vol.prix * voyageurs);
+  $('.total span', bloc).textContent =
+    voyageurs > 1 ? `pour ${voyageurs} voyageurs, s'il reste ${voyageurs} places` : 'pour 1 voyageur, aller-retour';
+  $('[data-pas="-1"]', bloc).disabled = voyageurs === 1;
+  $('[data-pas="1"]', bloc).disabled = voyageurs === VOYAGEURS_MAX;
+  relier($('a', bloc), vol);
 }
 
 function relier(bouton, vol) {

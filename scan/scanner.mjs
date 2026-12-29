@@ -3,7 +3,7 @@ import { choisirAlertes, envoyer, messageAlerte, messageResume } from './alertes
 import * as logements from './logements.mjs';
 import { budget, choisirPaire, fenetresDeals, paires, surplus } from './plan.mjs';
 import * as serpapi from './serpapi.mjs';
-import { crans } from '../site/js/choix.js';
+import { voyagesUtiles } from '../site/js/choix.js';
 import { ajouter, cle, datesDe, enMs, JOUR, jourAParis } from '../site/js/dates.js';
 import { adresseVol, codeVol, lienOffre } from '../site/js/offre.js';
 import { enumerer } from '../site/js/textes.js';
@@ -167,7 +167,7 @@ export async function scanner({
     const vols = Object.entries(paires)
       .filter(([dates]) => datesDe(dates)[0] > jour)
       .flatMap(([dates, { options = [] }]) => options.map((option) => ({ ...option, cle: dates, option })));
-    return crans(vols, cle(ideal.depart, ideal.retour));
+    return voyagesUtiles(vols, cle(ideal.depart, ideal.retour));
   }
 
   // Leurs dates, quand il manque le vol retour.

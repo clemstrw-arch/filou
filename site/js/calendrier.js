@@ -1,13 +1,14 @@
 // Le calendrier des prix et la liste des vols d'une date.
 import { creerAchat } from './achat.js';
+import { avis } from './avis.js';
 import { ajouter, cle } from './dates.js';
-import { detail } from './detail.js';
+import { detail, ecouterDetail, ligneVol } from './detail.js';
 import { datesIdeales, destination, etat, offres } from './etat.js';
 import { ouvrirFeuille } from './feuille.js';
 import { codeVol } from './offre.js';
-import { $, $$, retirerImagesCassees } from './page.js';
+import { $, $$, garderFocus, retirerImagesCassees } from './page.js';
 import { avecRetour, retoursDe } from './retour.js';
-import { dateLongue, duree, echapper, escales, euros, jourCourt, periode } from './textes.js';
+import { dateLongue, euros, jourCourt, periode } from './textes.js';
 
 const estDirect = (vol) => vol.escales === 0;
 const directsSeulement = () => $('#direct').checked;
@@ -54,7 +55,7 @@ export function montrerCalendrier() {
     `<tr><th scope="row">${jourCourt(depart)}</th>${durees.map((n) => cellule(depart, n)).join('')}</tr>`;
 
   $('#calendrier').innerHTML = `
-    <caption>Prix aller-retour en euros. Touche une date pour voir ses vols.</caption>
+    <caption>Prix aller-retour en euros. Touche un prix pour voir ses vols.</caption>
     <thead><tr><th scope="col">Départ</th>${durees.map((n) => `<th scope="col">${n}<br>nuits</th>`).join('')}</tr></thead>
     <tbody>${departs.map(ligne).join('')}</tbody>`;
 
@@ -79,29 +80,41 @@ function montrerVols(boite, { code, retour } = {}) {
     return;
   }
   const voulu = (vol) => (code ? codeVol(vol.vols) === code : !directsSeulement() || estDirect(vol));
-  const premier = Math.max(0, vols.findIndex(voulu));
-  if (retour) {
-    const i = retoursDe(vols[premier]).findIndex((r) => codeVol(r.vols) === retour);
-    vols[premier] = avecRetour(vols[premier], i);
-  }
-  const choix = (vol, i) => `<label>
-      <input type="radio" name="offre-${boite.id}" value="${i}"${i === premier ? ' checked' : ''}>
-      <span>${echapper(vol.compagnie)}</span><small>${escales(vol.escales)}, ${duree(vol.duree)}</small>
-      <strong>${euros(vol.prix)}</strong>
-    </label>`;
+  let choisi = Math.max(0, vols.findIndex(voulu));
+  let sens = 'aller';
+  const choisirRetour = (i) => (vols[choisi] = avecRetour(vols[choisi], i));
+  if (retour) choisirRetour(retoursDe(vols[choisi]).findIndex((r) => codeVol(r.vols) === retour));
+
+  const choix = ({ compagnie, escales: nombre, duree: minutes, prix }, i) =>
+    ligneVol({ nom: `offre-${boite.id}`, i, choisi, compagnie, nombre, minutes, prix });
   boite.innerHTML = `
-    <p class="prix"></p>
-    <p class="jour">${periode(etat.dates)}</p>
+    <h3>${periode(etat.dates)}</h3>
     <fieldset class="offres"><legend class="lu">Vols disponibles</legend>${vols.map(choix).join('')}</fieldset>
     <div class="dans"></div>`;
-  const montrer = (vol) => {
-    boite.querySelector('.prix').textContent = euros(vol.prix);
-    boite.querySelector('.dans').innerHTML = detail(vol);
-    boite.querySelector('.dans').prepend(creerAchat(vol));
-    retirerImagesCassees(boite);
-  };
-  boite.querySelector('.offres').addEventListener('change', (e) => montrer(vols[e.target.value]));
-  montrer(vols[premier]);
+  const dans = $('.dans', boite);
+  const montrer = () =>
+    garderFocus(dans, () => {
+      const vol = vols[choisi];
+      const { titre, raison } = avis(vol);
+      dans.innerHTML = `<p class="avis"><b>${titre}.</b> ${raison}</p>${detail(vol, sens)}`;
+      dans.prepend(creerAchat(vol));
+      retirerImagesCassees(boite);
+    });
+  $('.offres', boite).addEventListener('change', (e) => {
+    choisi = Number(e.target.value);
+    montrer();
+  });
+  ecouterDetail(dans, {
+    surSens(nouveau) {
+      sens = nouveau;
+      montrer();
+    },
+    surRetour(i) {
+      choisirRetour(i);
+      montrer();
+    },
+  });
+  montrer();
 }
 
 export const montrerPanneau = (voulu) => montrerVols($('#panneau'), voulu);

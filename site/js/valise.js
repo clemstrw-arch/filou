@@ -34,7 +34,7 @@ export function valise(vol) {
   const { tarifs } = COMPAGNIES[compagnie] ?? {};
   const prix = prixValise(vol);
   let texte = vol.valise === 'payante' ? 'En supplément' : null;
-  if (prix) texte = `Environ ${euros(prix)} en plus, aller-retour`;
+  if (prix) texte = `Environ ${euros(prix)} en plus`;
   if (tarifs) return { texte: texte ?? 'À vérifier', lien: { nom: `Tarifs ${compagnie}`, url: tarifs } };
   return { texte };
 }

@@ -76,8 +76,8 @@ export function montrerCourbe() {
 }
 
 function brancherViseur(boite, points, x, y) {
-  const viseur = boite.querySelector('.viseur');
-  const bulle = boite.querySelector('.bulle');
+  const viseur = $('.viseur', boite);
+  const bulle = $('.bulle', boite);
   let vise = points.length - 1;
 
   const montrer = (i) => {
@@ -86,7 +86,7 @@ function brancherViseur(boite, points, x, y) {
     const [px, py] = [x(point), y(point.prix)];
     viseur.setAttribute('visibility', 'visible');
     viseur.setAttribute('transform', `translate(${px} 0)`);
-    viseur.querySelector('circle').setAttribute('cy', py);
+    $('circle', viseur).setAttribute('cy', py);
     bulle.hidden = false;
     bulle.innerHTML = `<b>${euros(point.prix)}</b>${dateCourte(point.jour)}`;
     bulle.style.left = `${borner(px - bulle.offsetWidth / 2, 0, boite.clientWidth - bulle.offsetWidth)}px`;
