@@ -100,7 +100,7 @@ test("lit la réponse d'exemple officielle des deals", () => {
   assert.equal(lireDeals({ deals: [{ ...lire('fixtures/deals.json').deals[0], flight_link: 'javascript:alert(1)', thumbnail: 'https://mechant.example/x.png' }] })[0].lien, null);
 });
 
-const vol = (prix, plus = {}) => ({ prix, compagnie: 'Test Air', escales: 0, duree: 600, de: 'CDG', vers: 'MIA', heure: '10:00', direct: null, habituel: null, lien: 'https://www.google.com/x', ...plus });
+const vol = (prix, plus = {}) => ({ options: [], prix, compagnie: 'Test Air', escales: 0, duree: 600, de: 'CDG', vers: 'MIA', heure: '10:00', direct: null, habituel: null, lien: 'https://www.google.com/x', ...plus });
 
 test('alerte sous le seuil, sans répéter, sauf nouvelle baisse', () => {
   const v = { ...vol(549), id: 'miami_a', ville: 'Miami', seuil: 650, depart: '2027-07-17', retour: '2027-07-27' };
@@ -171,7 +171,8 @@ test('chaque ville peut avoir sa propre durée', async () => {
 test('garde les détails des vols et écarte ceux qui sont plus chers et plus longs', () => {
   const v = (price, total_duration, n = 1) => ({ price, total_duration, flights: Array.from({ length: n }, (_, i) => ({ airline: 'A', duration: 60, departure_airport: { id: i ? 'BEG' : 'CDG', time: '2027-07-17 10:00' }, arrival_airport: { id: i === n - 1 ? 'MIA' : 'BEG', time: '2027-07-17 20:00' } })) });
   const r = lireVols({ best_flights: [v(752, 590), v(700, 1400, 2)], other_flights: [v(600, 1615, 2), v(655, 950, 2), v(800, 580)] }, ['MIA']);
-  assert.deepEqual(r.options.map((o) => o.prix), [600, 655, 752, 800]);
+  assert.deepEqual(r.options.map((o) => o.prix), [600, 655, 752], '10 minutes de moins ne valent pas 48 € de plus');
+  assert.deepEqual(lireVols({ best_flights: [v(815, 860, 2), v(1152, 695)] }, ['MIA']).options.map((o) => o.prix), [815, 1152], 'le direct reste toujours');
   assert.equal(r.prix, 600); assert.equal(r.direct.prix, 752);
   const o = lireVols(lire('fixtures/vols.json'), ['AUS']).options[0];
   assert.equal(o.vols.length, o.escales + 1);

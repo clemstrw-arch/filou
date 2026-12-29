@@ -105,10 +105,16 @@ function details(v) {
   };
 }
 
-// Les vols qui valent le coup : aucun autre n'est à la fois moins cher et plus rapide.
-function meilleurs(vols) {
+// Les vols qui valent le coup : chaque vol plus cher doit faire gagner du temps, à 100 € de l'heure au plus.
+// Le direct le moins cher reste toujours.
+const PRIX_HEURE_MAX = 100;
+function meilleurs(vols, direct) {
   const gardes = [];
-  for (const v of vols) if (!gardes.length || (v.total_duration ?? Infinity) < gardes.at(-1).total_duration) gardes.push(v);
+  for (const v of vols) {
+    const avant = gardes.at(-1);
+    const gain = avant ? (avant.total_duration - v.total_duration) / 60 : 1;
+    if (!avant || v === direct || (gain > 0 && v.price - avant.price <= gain * PRIX_HEURE_MAX)) gardes.push(v);
+  }
   return gardes.slice(0, 5).map(details);
 }
 
@@ -123,7 +129,7 @@ export function lireVols(json, arrivees) {
   return {
     ...offre(vols[0]),
     direct: direct ? offre(direct) : null,
-    options: meilleurs(vols),
+    options: meilleurs(vols, direct),
     habituel: Array.isArray(habituel) && habituel.length === 2 ? habituel : null,
     lien: lienGoogle(json.search_metadata?.google_flights_url),
   };
