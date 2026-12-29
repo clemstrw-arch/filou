@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29T19:27:54.767Z",
+ "maj": "2026-12-29T19:43:56.251Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -9,7 +9,8 @@
    "depart": "2027-07-17",
    "retour": "2027-07-27"
   },
-  "remiseMin": 40
+  "remiseMin": 40,
+  "parLogement": 2
  },
  "quotas": [
   {
@@ -17,15 +18,15 @@
     "Miami",
     "Los Angeles"
    ],
-   "reste": 140,
+   "reste": 138,
    "renouvellement": "2027-01-28"
   },
   {
    "villes": [
     "Tokyo",
-    "les hôtels"
+    "les logements"
    ],
-   "reste": 241,
+   "reste": 221,
    "renouvellement": "2027-01-29"
   }
  ],
@@ -345,15 +346,13 @@
      "duree": 1851,
      "de": "CDG",
      "vers": "FLL",
-     "heure": "12:00",
      "direct": {
       "prix": 1112,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 590,
       "de": "CDG",
-      "vers": "MIA",
-      "heure": "16:45"
+      "vers": "MIA"
      },
      "options": [
       {
@@ -363,13 +362,14 @@
        "duree": 1851,
        "de": "CDG",
        "vers": "FLL",
-       "heure": "12:00",
        "depart": "2027-07-15 12:00",
        "arrivee": "2027-07-16 12:51",
        "co2": {
         "kg": 711,
-        "ecart": 8
+        "ecart": 9
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -416,76 +416,20 @@
        ]
       },
       {
-       "prix": 787,
-       "compagnie": "Tap Air Portugal",
-       "escales": 1,
-       "duree": 1400,
-       "de": "ORY",
-       "vers": "MIA",
-       "heure": "21:15",
-       "depart": "2027-07-15 21:15",
-       "arrivee": "2027-07-16 14:35",
-       "co2": {
-        "kg": 593,
-        "ecart": -10
-       },
-       "vols": [
-        {
-         "de": "ORY",
-         "vers": "LIS",
-         "depart": "2027-07-15 21:15",
-         "arrivee": "2027-07-15 22:50",
-         "duree": 155,
-         "compagnie": "Tap Air Portugal",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
-         "numero": "TP 439",
-         "avion": "Airbus A321",
-         "jambes": "71 cm",
-         "services": [],
-         "retards": false
-        },
-        {
-         "de": "LIS",
-         "vers": "MIA",
-         "depart": "2027-07-16 10:20",
-         "arrivee": "2027-07-16 14:35",
-         "duree": 555,
-         "compagnie": "Tap Air Portugal",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
-         "numero": "TP 223",
-         "avion": "Airbus A330-900neo",
-         "jambes": "79 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat power & USB outlets",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "LIS",
-         "nom": "Aéroport international de Lisbonne",
-         "duree": 690,
-         "nuit": false
-        }
-       ]
-      },
-      {
        "prix": 836,
        "compagnie": "British Airways",
        "escales": 1,
        "duree": 770,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "11:50",
        "depart": "2027-07-15 11:50",
        "arrivee": "2027-07-15 18:40",
        "co2": {
         "kg": 723,
-        "ecart": 10
+        "ecart": 11
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -539,13 +483,14 @@
        "duree": 590,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "16:45",
        "depart": "2027-07-15 16:45",
        "arrivee": "2027-07-15 20:35",
        "co2": {
         "kg": 453,
-        "ecart": -31
+        "ecart": -30
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -573,7 +518,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:43:56.251Z"
     },
     "2027-07-15_2027-07-27": {
      "prix": 752,
@@ -2250,15 +2195,13 @@
      "duree": 1240,
      "de": "ORY",
      "vers": "MIA",
-     "heure": "07:40",
      "direct": {
       "prix": 1209,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 595,
       "de": "CDG",
-      "vers": "MIA",
-      "heure": "13:20"
+      "vers": "MIA"
      },
      "options": [
       {
@@ -2268,13 +2211,14 @@
        "duree": 1240,
        "de": "ORY",
        "vers": "MIA",
-       "heure": "07:40",
        "depart": "2027-07-18 07:40",
        "arrivee": "2027-07-18 22:20",
        "co2": {
         "kg": 560,
-        "ecart": -15
+        "ecart": -14
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "ORY",
@@ -2319,19 +2263,20 @@
        ]
       },
       {
-       "prix": 831,
+       "prix": 835,
        "compagnie": "Tap Air Portugal",
        "escales": 1,
        "duree": 875,
        "de": "ORY",
        "vers": "MIA",
-       "heure": "06:00",
        "depart": "2027-07-18 06:00",
        "arrivee": "2027-07-18 14:35",
        "co2": {
         "kg": 560,
-        "ecart": -15
+        "ecart": -14
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "ORY",
@@ -2382,13 +2327,14 @@
        "duree": 750,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "07:50",
        "depart": "2027-07-18 07:50",
        "arrivee": "2027-07-18 14:20",
        "co2": {
         "kg": 663,
-        "ecart": 1
+        "ecart": 2
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -2442,13 +2388,14 @@
        "duree": 595,
        "de": "CDG",
        "vers": "MIA",
-       "heure": "13:20",
        "depart": "2027-07-18 13:20",
        "arrivee": "2027-07-18 17:15",
        "co2": {
         "kg": 529,
         "ecart": -19
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -2476,7 +2423,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-18+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:43:56.251Z"
     },
     "2027-07-18_2027-07-29": {
      "prix": 785,
@@ -5099,28 +5046,176 @@
      }
     ]
    },
-   "logement": {
-    "nuit": 62,
-    "parChambre": 2,
-    "hotels": [
-     {
-      "nom": "Casa Ocean",
-      "note": 4.3,
-      "nuit": 62
+   "quartiers": [
+    {
+     "id": "south-beach",
+     "nom": "South Beach",
+     "hotel": {
+      "nuit": 62,
+      "nombre": 18,
+      "exemples": [
+       {
+        "nom": "Casa Ocean",
+        "note": 4.3,
+        "nuit": 62,
+        "lien": "https://www.google.com/travel/search?q=Casa+Ocean&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Casa Collins",
+        "note": 4.7,
+        "nuit": 62,
+        "lien": "https://www.google.com/travel/search?q=Casa+Collins&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Kasa El Paseo Miami Beach",
+        "note": 4.5,
+        "nuit": 63,
+        "lien": "https://www.google.com/travel/search?q=Kasa+El+Paseo+Miami+Beach&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+South+Beach%2C+Miami&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
      },
-     {
-      "nom": "Hilton Garden Inn Miami Brickell South",
-      "note": 4.1,
-      "nuit": 62
-     },
-     {
-      "nom": "Wyndham Garden Miami International Airport",
-      "note": 4,
-      "nuit": 64
+     "airbnb": {
+      "nuit": 65,
+      "nombre": 14,
+      "exemples": [
+       {
+        "nom": "1 chambre à South Beach | Séjour sur l'emblématique Ocean Drive",
+        "note": 4.89,
+        "nuit": 65,
+        "lien": "https://www.airbnb.fr/rooms/1463867338537793675?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Appartement zen avec vue sur l'océan à South Beach",
+        "note": 4.63,
+        "nuit": 65,
+        "lien": "https://www.airbnb.fr/rooms/31661998?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Découvrez le style de vie SoBe",
+        "note": 4.79,
+        "nuit": 67,
+        "lien": "https://www.airbnb.fr/rooms/23455642?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       }
+      ],
+      "page": "https://www.airbnb.fr/s/South-Beach--Miami/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
      }
-    ],
-    "vu": "2026-12-29T19:26:07.780Z"
-   }
+    },
+    {
+     "id": "brickell",
+     "nom": "Brickell",
+     "hotel": {
+      "nuit": 66,
+      "nombre": 13,
+      "exemples": [
+       {
+        "nom": "Tru By Hilton Miami West Brickell",
+        "note": 4.4,
+        "nuit": 64,
+        "lien": "https://www.google.com/travel/search?q=Tru+By+Hilton+Miami+West+Brickell&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Courtyard by Marriott Miami Downtown/Brickell Area",
+        "note": 4.2,
+        "nuit": 66,
+        "lien": "https://www.google.com/travel/search?q=Courtyard+by+Marriott+Miami+Downtown%2FBrickell+Area&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Hotel Indigo Miami Brickell by IHG",
+        "note": 4.2,
+        "nuit": 70,
+        "lien": "https://www.google.com/travel/search?q=Hotel+Indigo+Miami+Brickell+by+IHG&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Brickell%2C+Miami&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     },
+     "airbnb": {
+      "nuit": 71,
+      "nombre": 9,
+      "exemples": [
+       {
+        "nom": "Studio avec vue • Capacité d'hébergement de 4 personnes • Piscine • Près de Kaseya",
+        "note": 4.85,
+        "nuit": 71,
+        "lien": "https://www.airbnb.fr/rooms/1218179097554439097?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Dernier étage, 1 chambre • Parking gratuit • Piscine • Près de Kaseya",
+        "note": 4.75,
+        "nuit": 71,
+        "lien": "https://www.airbnb.fr/rooms/1018864191640903815?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Studio dans le centre-ville avec parking gratuit • Piscine et salle de sport",
+        "note": 4.77,
+        "nuit": 71,
+        "lien": "https://www.airbnb.fr/rooms/804497435801956374?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       }
+      ],
+      "page": "https://www.airbnb.fr/s/Brickell--Miami/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     }
+    },
+    {
+     "id": "downtown",
+     "nom": "Downtown",
+     "hotel": {
+      "nuit": 66,
+      "nombre": 14,
+      "exemples": [
+       {
+        "nom": "Courtyard by Marriott Miami Downtown/Brickell Area",
+        "note": 4.2,
+        "nuit": 66,
+        "lien": "https://www.google.com/travel/search?q=Courtyard+by+Marriott+Miami+Downtown%2FBrickell+Area&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "citizenM Miami World Center",
+        "note": 4.4,
+        "nuit": 66,
+        "lien": "https://www.google.com/travel/search?q=citizenM+Miami+World+Center&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Hotel Indigo Miami Brickell by IHG",
+        "note": 4.2,
+        "nuit": 70,
+        "lien": "https://www.google.com/travel/search?q=Hotel+Indigo+Miami+Brickell+by+IHG&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Downtown%2C+Miami&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     },
+     "airbnb": {
+      "nuit": 71,
+      "nombre": 16,
+      "exemples": [
+       {
+        "nom": "501 First - Appartement de luxe d'une chambre - Vue imprenable #2411",
+        "note": 4.91,
+        "nuit": 71,
+        "lien": "https://www.airbnb.fr/rooms/1777701252784736243?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Studio avec vue • Capacité d'hébergement de 4 personnes • Piscine • Près de Kaseya",
+        "note": 4.85,
+        "nuit": 71,
+        "lien": "https://www.airbnb.fr/rooms/1218179097554439097?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Dernier étage, 1 chambre • Parking gratuit • Piscine • Près de Kaseya",
+        "note": 4.75,
+        "nuit": 71,
+        "lien": "https://www.airbnb.fr/rooms/1018864191640903815?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       }
+      ],
+      "page": "https://www.airbnb.fr/s/Downtown--Miami/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     }
+    }
+   ]
   },
   "los-angeles": {
    "nom": "Los Angeles",
@@ -5378,15 +5473,13 @@
      "duree": 860,
      "de": "CDG",
      "vers": "LAX",
-     "heure": "13:15",
      "direct": {
       "prix": 1152,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 695,
       "de": "CDG",
-      "vers": "LAX",
-      "heure": "09:05"
+      "vers": "LAX"
      },
      "options": [
       {
@@ -5396,13 +5489,14 @@
        "duree": 860,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "13:15",
        "depart": "2027-07-15 13:15",
        "arrivee": "2027-07-15 18:35",
        "co2": {
         "kg": 626,
-        "ecart": -5
+        "ecart": -4
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -5455,13 +5549,14 @@
        "duree": 695,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "09:05",
        "depart": "2027-07-15 09:05",
        "arrivee": "2027-07-15 11:40",
        "co2": {
         "kg": 675,
-        "ecart": 3
+        "ecart": 4
        },
+       "valise": "payante",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
@@ -5486,7 +5581,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:43:56.251Z"
     },
     "2027-07-15_2027-07-27": {
      "prix": 871,
@@ -6753,15 +6848,13 @@
      "duree": 860,
      "de": "CDG",
      "vers": "LAX",
-     "heure": "13:15",
      "direct": {
-      "prix": 1014,
+      "prix": 1015,
       "compagnie": "French bee",
       "escales": 0,
       "duree": 700,
       "de": "ORY",
-      "vers": "LAX",
-      "heure": "14:50"
+      "vers": "LAX"
      },
      "options": [
       {
@@ -6771,13 +6864,14 @@
        "duree": 860,
        "de": "CDG",
        "vers": "LAX",
-       "heure": "13:15",
        "depart": "2027-07-18 13:15",
        "arrivee": "2027-07-18 18:35",
        "co2": {
         "kg": 626,
-        "ecart": -5
+        "ecart": -4
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -6824,19 +6918,20 @@
        ]
       },
       {
-       "prix": 1014,
+       "prix": 1015,
        "compagnie": "French bee",
        "escales": 0,
        "duree": 700,
        "de": "ORY",
        "vers": "LAX",
-       "heure": "14:50",
        "depart": "2027-07-18 14:50",
        "arrivee": "2027-07-18 17:30",
        "co2": {
         "kg": 695,
-        "ecart": 6
+        "ecart": 7
        },
+       "valise": "payante",
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "ORY",
@@ -6862,7 +6957,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-18+through+2027-07-28&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T00:16:29.751Z"
+     "vu": "2026-12-29T19:43:56.251Z"
     },
     "2027-07-18_2027-07-29": {
      "prix": 822,
@@ -8533,28 +8628,157 @@
      }
     ]
    },
-   "logement": {
-    "nuit": 76,
-    "parChambre": 2,
-    "hotels": [
-     {
-      "nom": "Cambria Hotel LAX",
-      "note": 4,
-      "nuit": 75
+   "quartiers": [
+    {
+     "id": "hollywood",
+     "nom": "Hollywood",
+     "hotel": {
+      "nuit": 100,
+      "nombre": 15,
+      "exemples": [
+       {
+        "nom": "Dunes Inn - Sunset",
+        "note": 4,
+        "nuit": 94,
+        "lien": "https://www.google.com/travel/search?q=Dunes+Inn+-+Sunset&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "The Hollywood Franklin Hotel",
+        "note": 4.1,
+        "nuit": 100,
+        "lien": "https://www.google.com/travel/search?q=The+Hollywood+Franklin+Hotel&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Fenix Hotel Hollywood",
+        "note": 4,
+        "nuit": 102,
+        "lien": "https://www.google.com/travel/search?q=Fenix+Hotel+Hollywood&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Hollywood%2C+Los+Angeles&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
      },
-     {
-      "nom": "Hilton Garden Inn Calabasas",
-      "note": 4.3,
-      "nuit": 76
-     },
-     {
-      "nom": "TownePlace Suites by Marriott Los Angeles LAX/Manhattan Beach",
-      "note": 4,
-      "nuit": 78
+     "airbnb": {
+      "nuit": null,
+      "nombre": 4,
+      "exemples": [],
+      "page": "https://www.airbnb.fr/s/Hollywood--Los-Angeles/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
      }
-    ],
-    "vu": "2026-12-29T19:26:07.780Z"
-   }
+    },
+    {
+     "id": "west-hollywood",
+     "nom": "West Hollywood",
+     "hotel": {
+      "nuit": 114,
+      "nombre": 6,
+      "exemples": [
+       {
+        "nom": "Elaine's Hollywood Bed and Breakfast",
+        "note": 4.7,
+        "nuit": 77,
+        "lien": "https://www.google.com/travel/search?q=Elaine%27s+Hollywood+Bed+and+Breakfast&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Beverly Laurel Hotel at West Hollywood",
+        "note": 4.1,
+        "nuit": 114,
+        "lien": "https://www.google.com/travel/search?q=Beverly+Laurel+Hotel+at+West+Hollywood&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Hotel Ziggy on Sunset",
+        "note": 4,
+        "nuit": 143,
+        "lien": "https://www.google.com/travel/search?q=Hotel+Ziggy+on+Sunset&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+West+Hollywood%2C+Los+Angeles&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     },
+     "airbnb": {
+      "nuit": 81,
+      "nombre": 11,
+      "exemples": [
+       {
+        "nom": "Studio propre et sûr sur Hollywood Blvd | Parking gratuit",
+        "note": 4.78,
+        "nuit": 74,
+        "lien": "https://www.airbnb.fr/rooms/1615724544425770434?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Séjour à Hollywood • Parking gratuit",
+        "note": 4.86,
+        "nuit": 81,
+        "lien": "https://www.airbnb.fr/rooms/1314845355872421389?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Appartement à Hollywood avec parking",
+        "note": 4.78,
+        "nuit": 88,
+        "lien": "https://www.airbnb.fr/rooms/1176112683679573022?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       }
+      ],
+      "page": "https://www.airbnb.fr/s/West-Hollywood--Los-Angeles/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     }
+    },
+    {
+     "id": "santa-monica",
+     "nom": "Santa Monica",
+     "hotel": {
+      "nuit": 188,
+      "nombre": 12,
+      "exemples": [
+       {
+        "nom": "Hyatt Centric Delfina Santa Monica",
+        "note": 4.1,
+        "nuit": 186,
+        "lien": "https://www.google.com/travel/search?q=Hyatt+Centric+Delfina+Santa+Monica&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Ocean View Hotel",
+        "note": 4.1,
+        "nuit": 188,
+        "lien": "https://www.google.com/travel/search?q=Ocean+View+Hotel&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Hilton Santa Monica Hotel & Suites",
+        "note": 4.1,
+        "nuit": 191,
+        "lien": "https://www.google.com/travel/search?q=Hilton+Santa+Monica+Hotel+%26+Suites&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Santa+Monica%2C+Los+Angeles&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     },
+     "airbnb": {
+      "nuit": 94,
+      "nombre": 12,
+      "exemples": [
+       {
+        "nom": "Bungalow vintage",
+        "note": 4.87,
+        "nuit": 87,
+        "lien": "https://www.airbnb.fr/rooms/10592215?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Santa Monica - Super loft-studio",
+        "note": 4.96,
+        "nuit": 94,
+        "lien": "https://www.airbnb.fr/rooms/868801?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       },
+       {
+        "nom": "Studio cosy près de la jetée, logement 11",
+        "note": 4.59,
+        "nuit": 96,
+        "lien": "https://www.airbnb.fr/rooms/1740018300967685855?check_in=2027-07-17&check_out=2027-07-27&adults=2"
+       }
+      ],
+      "page": "https://www.airbnb.fr/s/Santa-Monica--Los-Angeles/homes?checkin=2027-07-17&checkout=2027-07-27&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     }
+    }
+   ]
   },
   "tokyo": {
    "nom": "Tokyo",
@@ -8568,6 +8792,239 @@
     "retour": "2027-07-31"
    },
    "paires": {
+    "2027-07-15_2027-07-30": {
+     "prix": 1089,
+     "compagnie": "Lufthansa + ANA",
+     "escales": 1,
+     "duree": 940,
+     "de": "CDG",
+     "vers": "HND",
+     "direct": {
+      "prix": 1563,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 790,
+      "de": "CDG",
+      "vers": "HND"
+     },
+     "options": [
+      {
+       "prix": 1089,
+       "compagnie": "Lufthansa + ANA",
+       "escales": 1,
+       "duree": 940,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 09:30",
+       "arrivee": "2027-07-16 08:10",
+       "co2": {
+        "kg": 827,
+        "ecart": -4
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "FRA",
+         "depart": "2027-07-15 09:30",
+         "arrivee": "2027-07-15 10:45",
+         "duree": 75,
+         "compagnie": "Lufthansa",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
+         "numero": "LH 1041",
+         "avion": "Airbus A320",
+         "jambes": "74 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "FRA",
+         "vers": "HND",
+         "depart": "2027-07-15 12:10",
+         "arrivee": "2027-07-16 08:10",
+         "duree": 780,
+         "compagnie": "ANA",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
+         "numero": "NH 204",
+         "avion": "Boeing 787",
+         "jambes": "86 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "FRA",
+         "nom": "Aéroport de Francfort",
+         "duree": 85,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1563,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 790,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 09:45",
+       "arrivee": "2027-07-16 05:55",
+       "co2": {
+        "kg": 728,
+        "ecart": -15
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-15 09:45",
+         "arrivee": "2027-07-16 05:55",
+         "duree": 790,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 186",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": null,
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T19:27:54.767Z"
+    },
+    "2027-07-16_2027-07-30": {
+     "prix": 1186,
+     "compagnie": "Scandinavian Airlines",
+     "escales": 1,
+     "duree": 905,
+     "de": "CDG",
+     "vers": "HND",
+     "direct": {
+      "prix": 1563,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 790,
+      "de": "CDG",
+      "vers": "HND"
+     },
+     "options": [
+      {
+       "prix": 1186,
+       "compagnie": "Scandinavian Airlines",
+       "escales": 1,
+       "duree": 905,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-16 09:50",
+       "arrivee": "2027-07-17 07:55",
+       "co2": {
+        "kg": 927,
+        "ecart": 8
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "CPH",
+         "depart": "2027-07-16 09:50",
+         "arrivee": "2027-07-16 11:40",
+         "duree": 110,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 564",
+         "avion": "Canadair RJ 900",
+         "jambes": "79 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "CPH",
+         "vers": "HND",
+         "depart": "2027-07-16 12:45",
+         "arrivee": "2027-07-17 07:55",
+         "duree": 730,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 983",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "CPH",
+         "nom": "Aéroport de Copenhague",
+         "duree": 65,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1563,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 790,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-16 09:45",
+       "arrivee": "2027-07-17 05:55",
+       "co2": {
+        "kg": 728,
+        "ecart": -15
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-16 09:45",
+         "arrivee": "2027-07-17 05:55",
+         "duree": 790,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 186",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": [
+      1100,
+      1350
+     ],
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T19:27:54.767Z"
+    },
     "2027-07-16_2027-07-31": {
      "prix": 1186,
      "compagnie": "Scandinavian Airlines",
@@ -9347,24 +9804,24 @@
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzFqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
      "vu": "2026-12-29T19:26:07.780Z"
     },
-    "2027-07-16_2027-07-30": {
-     "prix": 1186,
+    "2027-07-16_2027-07-29": {
+     "prix": 1146,
      "compagnie": "Scandinavian Airlines",
      "escales": 1,
      "duree": 905,
      "de": "CDG",
      "vers": "HND",
      "direct": {
-      "prix": 1563,
-      "compagnie": "Air France",
+      "prix": 1504,
+      "compagnie": "JAL",
       "escales": 0,
-      "duree": 790,
+      "duree": 835,
       "de": "CDG",
       "vers": "HND"
      },
      "options": [
       {
-       "prix": 1186,
+       "prix": 1146,
        "compagnie": "Scandinavian Airlines",
        "escales": 1,
        "duree": 905,
@@ -9422,34 +9879,35 @@
        ]
       },
       {
-       "prix": 1563,
-       "compagnie": "Air France",
+       "prix": 1504,
+       "compagnie": "JAL",
        "escales": 0,
-       "duree": 790,
+       "duree": 835,
        "de": "CDG",
        "vers": "HND",
-       "depart": "2027-07-16 09:45",
-       "arrivee": "2027-07-17 05:55",
+       "depart": "2027-07-16 20:25",
+       "arrivee": "2027-07-17 17:20",
        "co2": {
-        "kg": 728,
-        "ecart": -15
+        "kg": 969,
+        "ecart": 13
        },
-       "valise": "payante",
-       "nonRemboursable": true,
+       "valise": "comprise",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
          "vers": "HND",
-         "depart": "2027-07-16 09:45",
-         "arrivee": "2027-07-17 05:55",
-         "duree": 790,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 186",
+         "depart": "2027-07-16 20:25",
+         "arrivee": "2027-07-17 17:20",
+         "duree": 835,
+         "compagnie": "JAL",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JL.png",
+         "numero": "JL 46",
          "avion": "Airbus A350",
-         "jambes": "79 cm",
+         "jambes": "84 cm",
          "services": [
-          "In-seat USB outlet",
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
           "On-demand video"
          ],
          "retards": false
@@ -9462,10 +9920,10 @@
       1100,
       1350
      ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-29T19:27:54.767Z"
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjlqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T19:43:56.251Z"
     },
-    "2027-07-15_2027-07-30": {
+    "2027-07-15_2027-07-29": {
      "prix": 1089,
      "compagnie": "Lufthansa + ANA",
      "escales": 1,
@@ -9473,10 +9931,10 @@
      "de": "CDG",
      "vers": "HND",
      "direct": {
-      "prix": 1563,
-      "compagnie": "Air France",
+      "prix": 1589,
+      "compagnie": "JAL",
       "escales": 0,
-      "duree": 790,
+      "duree": 835,
       "de": "CDG",
       "vers": "HND"
      },
@@ -9540,7 +9998,44 @@
        ]
       },
       {
-       "prix": 1563,
+       "prix": 1589,
+       "compagnie": "JAL",
+       "escales": 0,
+       "duree": 835,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 20:25",
+       "arrivee": "2027-07-16 17:20",
+       "co2": {
+        "kg": 969,
+        "ecart": 13
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-15 20:25",
+         "arrivee": "2027-07-16 17:20",
+         "duree": 835,
+         "compagnie": "JAL",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JL.png",
+         "numero": "JL 46",
+         "avion": "Airbus A350",
+         "jambes": "84 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      },
+      {
+       "prix": 1663,
        "compagnie": "Air France",
        "escales": 0,
        "duree": 790,
@@ -9577,8 +10072,8 @@
       }
      ],
      "habituel": null,
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-29T19:27:54.767Z"
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjlqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T19:43:56.251Z"
     }
    },
    "historique": [
@@ -9588,32 +10083,161 @@
     }
    ],
    "suivi": {
-    "cle": "2027-07-15_2027-07-30",
-    "vu": "2026-12-29T19:27:54.767Z",
+    "cle": "2027-07-15_2027-07-29",
+    "vu": "2026-12-29T19:43:56.251Z",
     "prix": []
    },
-   "logement": {
-    "nuit": 32,
-    "parChambre": 2,
-    "hotels": [
-     {
-      "nom": "APA Hotel Asakusa Shin-Okachimachi Ekimae",
-      "note": 4.2,
-      "nuit": 32
+   "quartiers": [
+    {
+     "id": "shinjuku",
+     "nom": "Shinjuku",
+     "hotel": {
+      "nuit": 46,
+      "nombre": 13,
+      "exemples": [
+       {
+        "nom": "APA Hotel Nishi Shinjuku Gochome Eki Tower",
+        "note": 4.1,
+        "nuit": 44,
+        "lien": "https://www.google.com/travel/search?q=APA+Hotel+Nishi+Shinjuku+Gochome+Eki+Tower&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "APA Hotel Shinjuku Kabukicho Chuo",
+        "note": 4,
+        "nuit": 46,
+        "lien": "https://www.google.com/travel/search?q=APA+Hotel+Shinjuku+Kabukicho+Chuo&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "The Knot Tokyo Shinjuku",
+        "note": 4.2,
+        "nuit": 57,
+        "lien": "https://www.google.com/travel/search?q=The+Knot+Tokyo+Shinjuku&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Shinjuku%2C+Tokyo&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
      },
-     {
-      "nom": "APA Hotel Asakusa Tawaramachi-Ekimae",
-      "note": 4.1,
-      "nuit": 32
-     },
-     {
-      "nom": "APA Hotel Asakusa Kuramae Kita",
-      "note": 4.3,
-      "nuit": 32
+     "airbnb": {
+      "nuit": 31,
+      "nombre": 13,
+      "exemples": [
+       {
+        "nom": "GLOU Higashi Shinjuku [Chambre avec lit mezzanine]",
+        "note": 4.8,
+        "nuit": 31,
+        "lien": "https://www.airbnb.fr/rooms/29598812?check_in=2027-07-17&check_out=2027-07-31&adults=2"
+       },
+       {
+        "nom": "A0 Sumido Shinjuku COZY ROOM/À distance de marche de la ligne JR Yamanote \"Shinjuku\"/À 4 minutes à pied du métro \"Higashi-Shinjuku\"/12",
+        "note": 4.83,
+        "nuit": 31,
+        "lien": "https://www.airbnb.fr/rooms/759091725434614920?check_in=2027-07-17&check_out=2027-07-31&adults=2"
+       },
+       {
+        "nom": "À 3 minutes à pied de la gare de Wakamatsukawada (quartier de Shinjuku)",
+        "note": 4.92,
+        "nuit": 33,
+        "lien": "https://www.airbnb.fr/rooms/1751516172582257672?check_in=2027-07-17&check_out=2027-07-31&adults=2"
+       }
+      ],
+      "page": "https://www.airbnb.fr/s/Shinjuku--Tokyo/homes?checkin=2027-07-17&checkout=2027-07-31&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
      }
-    ],
-    "vu": "2026-12-29T19:27:54.767Z"
-   }
+    },
+    {
+     "id": "shibuya",
+     "nom": "Shibuya",
+     "hotel": {
+      "nuit": 70,
+      "nombre": 7,
+      "exemples": [
+       {
+        "nom": "Shibuya Tokyu REI Hotel",
+        "note": 4.1,
+        "nuit": 62,
+        "lien": "https://www.google.com/travel/search?q=Shibuya+Tokyu+REI+Hotel&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "All Day Place Shibuya",
+        "note": 4.1,
+        "nuit": 70,
+        "lien": "https://www.google.com/travel/search?q=All+Day+Place+Shibuya&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "GRANBELL HOTEL SHIBUYA",
+        "note": 4,
+        "nuit": 76,
+        "lien": "https://www.google.com/travel/search?q=GRANBELL+HOTEL+SHIBUYA&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Shibuya%2C+Tokyo&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     },
+     "airbnb": {
+      "nuit": null,
+      "nombre": 0,
+      "exemples": [],
+      "page": "https://www.airbnb.fr/s/Shibuya--Tokyo/homes?checkin=2027-07-17&checkout=2027-07-31&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     }
+    },
+    {
+     "id": "asakusa",
+     "nom": "Asakusa",
+     "hotel": {
+      "nuit": 36,
+      "nombre": 14,
+      "exemples": [
+       {
+        "nom": "APA Hotel Asakusa-Eki-mae",
+        "note": 4.2,
+        "nuit": 35,
+        "lien": "https://www.google.com/travel/search?q=APA+Hotel+Asakusa-Eki-mae&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "Apa Hotel Asakusa Kaminarimon Minami",
+        "note": 4.2,
+        "nuit": 36,
+        "lien": "https://www.google.com/travel/search?q=Apa+Hotel+Asakusa+Kaminarimon+Minami&hl=fr&gl=fr&curr=EUR"
+       },
+       {
+        "nom": "APA HOTEL Asakusa Kaminarimon",
+        "note": 4.2,
+        "nuit": 38,
+        "lien": "https://www.google.com/travel/search?q=APA+HOTEL+Asakusa+Kaminarimon&hl=fr&gl=fr&curr=EUR"
+       }
+      ],
+      "page": "https://www.google.com/travel/search?q=H%C3%B4tels+%C3%A0+Asakusa%2C+Tokyo&hl=fr&gl=fr&curr=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     },
+     "airbnb": {
+      "nuit": 30,
+      "nombre": 13,
+      "exemples": [
+       {
+        "nom": "[Accès direct aux gares d'Ueno et de Shibuya / 10 minutes à pied de la gare d'Asakusa] Quartier calme / 3 personnes / lit double et canapé-lit",
+        "note": 4.64,
+        "nuit": 30,
+        "lien": "https://www.airbnb.fr/rooms/1528683246642306137?check_in=2027-07-17&check_out=2027-07-31&adults=2"
+       },
+       {
+        "nom": "Iriya Rise - À 5 minutes à pied de la station Uguisudani de la ligne JR Yamanote, à 9 minutes à pied de la station Ueno, avec un accès pratique au Shinkansen, et une location d'une pièce au cœur de la ville.",
+        "note": 4.64,
+        "nuit": 30,
+        "lien": "https://www.airbnb.fr/rooms/1740357500577223341?check_in=2027-07-17&check_out=2027-07-31&adults=2"
+       },
+       {
+        "nom": "Asakusa 5-chome",
+        "note": 4.81,
+        "nuit": 32,
+        "lien": "https://www.airbnb.fr/rooms/1266945714351119130?check_in=2027-07-17&check_out=2027-07-31&adults=2"
+       }
+      ],
+      "page": "https://www.airbnb.fr/s/Asakusa--Tokyo/homes?checkin=2027-07-17&checkout=2027-07-31&adults=2&room_types%5B%5D=Entire+home%2Fapt&currency=EUR",
+      "vu": "2026-12-29T19:43:56.251Z"
+     }
+    }
+   ]
   }
  },
  "ailleurs": [
