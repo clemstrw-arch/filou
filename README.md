@@ -29,6 +29,7 @@ Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le s
 3. Le reste va aux villes suivies : d'abord les dates idéales et le meilleur prix connu, revérifiés tous les deux jours, puis les dates vérifiées il y a le plus longtemps.
 
    Miami et Los Angeles partagent la même recherche. Une ville bien plus chère doit être cherchée seule : groupée, Google cache ses vols les moins chers. C'est le cas de Tokyo, qui a sa propre clé SerpApi et donc son propre quota.
+
 4. Une fois par semaine, chaque ville est cherchée seule à ses meilleures dates : Google donne alors le prix habituel et deux mois d'historique.
 5. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
 6. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
@@ -46,17 +47,17 @@ Ces 133 et 50 jours viennent des [conseils de Google Flights](https://9to5google
 
 Tout se change dans [`config.json`](config.json) :
 
-| Réglage | Rôle |
-|---|---|
-| `departs` | Codes des aéroports de départ |
-| `destinations` | Villes suivies, avec leurs aéroports et leur `seuil` d'alerte en euros |
-| `tour` | Villes cherchées ensemble, et dans quel ordre, avec la clé principale |
-| `cle` | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas |
-| `rechercheMaxParScan` | Recherches maximum par scan, pour chaque clé |
-| `fenetre`, `nuits` | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations` |
-| `ideal` | Dates vérifiées en priorité. Une ville peut avoir les siennes |
-| `remiseMin` | Remise minimale, en %, pour les autres villes |
-| `adultes` | Nombre de voyageurs pour les prix et les alertes. Le compteur du site ne change que le lien vers l'offre |
+| Réglage               | Rôle                                                                                                       |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `departs`             | Codes des aéroports de départ                                                                              |
+| `destinations`        | Villes suivies, avec leurs aéroports et leur `seuil` d'alerte en euros                                     |
+| `tour`                | Villes cherchées ensemble, et dans quel ordre, avec la clé principale                                      |
+| `cle`                 | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas |
+| `rechercheMaxParScan` | Recherches maximum par scan. Une ville avec sa propre clé peut avoir son propre maximum                    |
+| `fenetre`, `nuits`    | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations`             |
+| `ideal`               | Dates vérifiées en priorité. Une ville peut avoir les siennes                                              |
+| `remiseMin`           | Remise minimale, en %, pour les autres villes                                                              |
+| `adultes`             | Nombre de voyageurs pour les prix et les alertes. Le compteur du site ne change que le lien vers l'offre   |
 
 ## Installer sa propre version
 
@@ -78,19 +79,19 @@ python3 -m http.server -d site
 
 `npm run format` remet tout le code en forme avec Prettier.
 
-| Où | Contenu |
-|---|---|
-| `scan/scan.mjs` | Point de départ : lit les fichiers, lance le scan, enregistre |
-| `scan/scanner.mjs` | Le déroulé d'un scan |
-| `scan/plan.mjs` | Quelles dates chercher, et combien de recherches dépenser |
-| `scan/serpapi.mjs` | Lecture de Google Flights |
-| `scan/alertes.mjs` | Messages Discord |
-| `site/js/app.js` | Point de départ du site : charge les prix et met la page en route |
-| `site/js/etat.js` | Ce que la page affiche en ce moment (ville, vol, dates) |
-| `site/js/` | Un fichier par morceau de page : `reglette`, `detail`, `calendrier`, `achat`, `courbe`, `globe`... |
-| `site/data/` | Les prix, écrits par le scan |
-| `donnees/` | Alertes et résumés déjà envoyés |
-| `test/` | Tests, avec les réponses d'exemple de la documentation SerpApi |
+| Où                 | Contenu                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| `scan/scan.mjs`    | Point de départ : lit les fichiers, lance le scan, enregistre                                      |
+| `scan/scanner.mjs` | Le déroulé d'un scan                                                                               |
+| `scan/plan.mjs`    | Quelles dates chercher, et combien de recherches dépenser                                          |
+| `scan/serpapi.mjs` | Lecture de Google Flights                                                                          |
+| `scan/alertes.mjs` | Messages Discord                                                                                   |
+| `site/js/app.js`   | Point de départ du site : charge les prix et met la page en route                                  |
+| `site/js/etat.js`  | Ce que la page affiche en ce moment (ville, vol, dates)                                            |
+| `site/js/`         | Un fichier par morceau de page : `reglette`, `detail`, `calendrier`, `achat`, `courbe`, `globe`... |
+| `site/data/`       | Les prix, écrits par le scan                                                                       |
+| `donnees/`         | Alertes et résumés déjà envoyés                                                                    |
+| `test/`            | Tests, avec les réponses d'exemple de la documentation SerpApi                                     |
 
 Le scan et le site partagent `dates`, `textes`, `choix`, `offre` et `verdict`, dans `site/js/`.
 
@@ -102,4 +103,4 @@ Le scan et le site partagent `dates`, `textes`, `choix`, `offre` et `verdict`, d
 - La valise en soute n'est presque jamais comprise, et Google ne donne pas son prix sur ces vols. Les montants affichés ont été relevés en décembre 2026, dans `site/js/valise.js`.
 - Les détails concernent le vol aller. Le retour se choisit sur Google Flights : le lire demanderait deux fois plus de recherches.
 
-Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Carte : Natural Earth. Aéroports : OurAirports. Les deux sont dans le domaine public. Photos, redimensionnées : [Miami](https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg) par Radomianin (CC BY-SA 4.0), [Los Angeles](https://commons.wikimedia.org/wiki/File:Hollywood_Sign.jpg) par Thomas Wolf, www.foto-tw.de (CC BY-SA 3.0) et [Tokyo](https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg) par Morio (CC BY-SA 3.0). Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.
+Polices : Gabarito et Figtree, sous [licence OFL](site/fonts/LICENCES.txt). Carte : Natural Earth. Aéroports : OurAirports. Les deux sont dans le domaine public. Photos, redimensionnées : [Miami](https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg) par Radomianin (CC BY-SA 4.0), [Los Angeles](https://commons.wikimedia.org/wiki/File:Hollywood_Sign.jpg) par Thomas Wolf, www.foto-tw.de (CC BY-SA 3.0) et [Tokyo](https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg) par DimiTalen (CC0). Filou n'est lié ni à Google, ni à SerpApi, ni aux compagnies citées.

@@ -8,7 +8,7 @@ import { echapper } from './textes.js';
 const PHOTOS = {
   miami: {
     alt: 'Cabane de sauveteurs violette et orange sur la plage de Miami Beach',
-    cadre: '44%', // partie de la photo gardée sur un écran étroit
+    cadre: '44%', // partie de la photo gardée quand elle dépasse : en largeur, puis en hauteur
     fuseau: 'America/New_York',
     auteur: 'Radomianin',
     page: 'https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg',
@@ -25,13 +25,13 @@ const PHOTOS = {
     texteLicence: 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr',
   },
   tokyo: {
-    alt: 'Les gratte-ciel de Shinjuku devant le mont Fuji enneigé',
-    cadre: '35%',
+    alt: 'La pagode et la porte rouge du temple Senso-ji, éclairées la nuit',
+    cadre: '3% 2%',
     fuseau: 'Asia/Tokyo',
-    auteur: 'Morio',
-    page: 'https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg',
-    licence: 'CC BY-SA 3.0',
-    texteLicence: 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr',
+    auteur: 'DimiTalen',
+    page: 'https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg',
+    licence: 'CC0',
+    texteLicence: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr',
   },
 };
 
@@ -41,7 +41,7 @@ function creerImage(ville, { alt, cadre }) {
   image.alt = alt;
   image.loading = 'lazy';
   image.decoding = 'async';
-  image.style.objectPosition = `${cadre} 50%`;
+  image.style.objectPosition = cadre;
   image.addEventListener('load', () => image.classList.add('prete'));
   image.sizes = 'max(100vw, 117vh)';
   image.srcset = `photos/${ville}-900.webp 900w, photos/${ville}-1800.webp 1800w`;

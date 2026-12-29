@@ -8451,7 +8451,7 @@
   },
   "tokyo": {
    "nom": "Tokyo",
-   "seuil": 1050,
+   "seuil": 1060,
    "nuits": {
     "min": 13,
     "max": 15
