@@ -1441,6 +1441,13 @@ summary {
   margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
+/* Certains noms d'Airbnb sont interminables. */
+.exemples li a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
 .exemples small {
   display: block;
   font-size: 14px;

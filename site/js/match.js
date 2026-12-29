@@ -72,11 +72,11 @@ export function resultat(vols, noms) {
     return enumerer(gagnes.map(([, { valeur, gain }]) => gain(valeur(vols[1 - cote]) - valeur(vols[cote]))));
   });
   if (vainqueur === null) {
-    const detail = [0, 1].filter((cote) => gains[cote]).map((cote) => `${noms[cote]} : ${gains[cote]}.`);
+    const detail = [0, 1].filter((cote) => gains[cote]).map((cote) => `${noms[cote]}\u00a0: ${gains[cote]}.`);
     return { titre: 'Égalité', raison: detail.join(' ') || 'Rien ne les sépare.' };
   }
   const perdant = 1 - vainqueur;
-  const reste = gains[perdant] ? ` ${noms[perdant]} garde un avantage : ${gains[perdant]}.` : '';
+  const reste = gains[perdant] ? ` ${noms[perdant]} garde un avantage\u00a0: ${gains[perdant]}.` : '';
   return {
     titre: `${noms[vainqueur]} gagne ${score[vainqueur]} à ${score[perdant]}`,
     raison: `${gains[vainqueur][0].toUpperCase()}${gains[vainqueur].slice(1)}.${reste}`,

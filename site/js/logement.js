@@ -52,5 +52,5 @@ export function exemples(quartier, type) {
 }
 
 export const methode = (type, vu) =>
-  `Filou prend un prix bas mais facile à trouver : un quart des logements du quartier sont moins chers. ` +
+  `Filou prend un prix bas mais facile à trouver\u00a0: un quart des logements du quartier sont moins chers. ` +
   `Il regarde les ${TYPES[type].choix}. Prix par personne, vérifiés ${depuis(vu)}.`;

@@ -59,7 +59,7 @@ test('le duel compte les points et explique le résultat', () => {
   assert.equal(partage.titre, 'Tokyo gagne 2 à 1');
   assert.equal(
     partage.raison,
-    '434\u00a0€ de moins et une meilleure affaire. Miami garde un avantage : 5\u00a0h\u00a015 de trajet en moins.',
+    '434\u00a0€ de moins et une meilleure affaire. Miami garde un avantage\u00a0: 5\u00a0h\u00a015 de trajet en moins.',
   );
 });
 
@@ -92,7 +92,7 @@ test("l'hôtel compte les vraies nuits sur place : un vol pour Tokyo arrive le l
 test('le duel accepte une égalité et un prix habituel inconnu', () => {
   assert.deepEqual(resultat([fiche(800, 900, null), fiche(900, 600, -5)], noms), {
     titre: 'Égalité',
-    raison: 'Miami : 100\u00a0€ de moins. Tokyo : 5\u00a0h\u00a000 de trajet en moins.',
+    raison: 'Miami\u00a0: 100\u00a0€ de moins. Tokyo\u00a0: 5\u00a0h\u00a000 de trajet en moins.',
   });
   assert.equal(resultat([fiche(800, 600, 0), fiche(800, 600, 0)], noms).raison, 'Rien ne les sépare.');
 });

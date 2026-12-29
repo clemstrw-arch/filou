@@ -116,7 +116,7 @@ export function montrerDuel() {
 function noteLogement() {
   if (compte()) return 'Les repas et les transports sur place ne sont pas comptés.';
   if (logement === 'aucun') return "Le logement n'est pas compté.";
-  return `Le prix d'un ${TYPES[logement].nom} n'est pas encore connu dans les deux villes : il n'est pas compté.`;
+  return `Le prix d'un ${TYPES[logement].nom} n'est pas encore connu dans les deux villes\u00a0: il n'est pas compté.`;
 }
 
 function montrerExemples() {
