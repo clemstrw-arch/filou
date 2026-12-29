@@ -1,12 +1,12 @@
 # Filou
 
-**Filou surveille les vols de Paris vers Miami, Los Angeles et Tokyo fin juillet, et prévient sur Discord quand un prix chute.**
+**Filou surveille les vols de Paris vers Miami et Los Angeles fin juillet, et prévient sur Discord quand un prix chute.**
 
 [Voir le site](https://clemstrw-arch.github.io/filou/)
 
 ![Le site Filou : choix de la ville, meilleur prix et décor de plage](docs/apercu.png)
 
-- **Trois villes suivies de près** : Miami, Los Angeles et Tokyo.
+- **Deux villes suivies de près** : Miami et Los Angeles.
 - **Calendrier des prix** par date de départ et nombre de nuits, avec un filtre pour les vols directs.
 - **Courbe du meilleur prix**, jour après jour.
 - **Bons plans vers d'autres villes** au départ de Paris, aux mêmes dates.
@@ -18,9 +18,9 @@ Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le s
 
 1. Le scan lit le quota SerpApi restant (250 recherches gratuites par mois) et n'en dépense qu'une part, pour tenir jusqu'au renouvellement.
 2. Une fois par jour, il cherche les bons plans vers toutes les destinations.
-3. Le reste va aux villes suivies, à tour de rôle : d'abord les dates idéales et le meilleur prix connu, revérifiés tous les deux jours, puis les dates vérifiées il y a le plus longtemps.
+3. Le reste va aux villes suivies : d'abord les dates idéales et le meilleur prix connu, revérifiés tous les deux jours, puis les dates vérifiées il y a le plus longtemps.
 
-   Miami et Los Angeles partagent la même recherche. Tokyo a la sienne : groupé avec des villes moins chères, Google cache ses vols les moins chers.
+   Miami et Los Angeles partagent la même recherche. Une ville bien plus chère doit avoir la sienne dans `tour` : groupée, Google cache ses vols les moins chers.
 4. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
 5. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
 

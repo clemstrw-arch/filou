@@ -8,9 +8,16 @@ import { scanner } from '../scan/scan.mjs';
 import { ajouter, ecart } from '../scan/dates.mjs';
 
 const lire = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
-const config = lire('../config.json');
+const config = lire('fixtures/config.json'); // figée : changer un réglage ne doit pas casser les tests
 const now = new Date('2027-01-10T05:00:00Z');
 const jour = '2027-01-10';
+
+test('les réglages du site sont cohérents', () => {
+  const c = lire('../config.json');
+  assert.deepEqual([...new Set(c.tour.flat())].sort(), c.destinations.map((v) => v.id).sort(), 'chaque ville doit être dans "tour"');
+  for (const v of c.destinations) assert.ok(v.nom && v.seuil > 0 && v.arrivees.every((a) => /^[A-Z]{3}$/.test(a)), v.id);
+  assert.ok(paires(c).some((p) => p.cle === `${c.ideal.depart}_${c.ideal.retour}`), 'les dates idéales doivent tenir dans la fenêtre');
+});
 
 test('toutes les paires tiennent dans la fenêtre et la durée', () => {
   const l = paires(config);
