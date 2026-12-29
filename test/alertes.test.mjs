@@ -62,16 +62,23 @@ test('le point de la semaine donne un avis par ville et reste sous les limites d
     { ...ville, ville: 'Los Angeles', avant: 600, avis: attendre },
     { ...ville, ville: 'Tokyo', avis: attendre },
   ];
-  const quota = { reste: 150, renouvellement: '2027-01-28' };
-  const m = messageResume({ villes, ailleurs: Array(12).fill({ ...deal, lien }), quota });
+  const quotas = [
+    { villes: ['Miami', 'Los Angeles'], reste: 150, renouvellement: '2027-01-28' },
+    { villes: ['Tokyo'], reste: 230, renouvellement: '2027-01-30' },
+  ];
+  const m = messageResume({ villes, ailleurs: Array(12).fill({ ...deal, lien }), quotas });
   assert.equal(m.embeds[0].title, 'Miami à 600 € : achète');
   assert.match(m.embeds[0].description, /^Sous ton seuil\.\n40 € de moins que la semaine dernière\./);
   assert.match(m.embeds[1].description, /Même prix que la semaine dernière/);
   assert.doesNotMatch(m.embeds[2].description, /semaine dernière/, 'prix inconnu il y a une semaine : on se tait');
   assert.equal(m.embeds[3].description.split('\n').length, 3);
-  assert.equal(m.embeds[3].footer.text, "Recherches restantes : 150, jusqu'au 28 janvier");
+  assert.equal(
+    m.embeds[3].footer.text,
+    "Recherches restantes : 150 pour Miami et Los Angeles jusqu'au 28 janvier, 230 pour Tokyo jusqu'au 30 janvier.",
+  );
   const taille = (e) => e.title.length + e.description.length + (e.footer?.text.length ?? 0);
   assert.ok(m.embeds.reduce((n, e) => n + taille(e), 0) < 6000);
-  const vide = messageResume({ villes: villes.slice(0, 1), ailleurs: [], quota: { reste: 3, renouvellement: null } });
-  assert.equal(vide.embeds[0].footer.text, 'Recherches restantes : 3');
+  const seul = [{ villes: ['Miami'], reste: 3, renouvellement: null }];
+  const vide = messageResume({ villes: villes.slice(0, 1), ailleurs: [], quotas: seul });
+  assert.equal(vide.embeds[0].footer.text, 'Recherches restantes : 3.');
 });

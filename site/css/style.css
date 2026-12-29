@@ -208,11 +208,11 @@ input {
   position: relative;
   border: 0;
   background: none;
-  padding: 0 clamp(13px, 3.8vw, 20px);
+  padding: 0 clamp(8px, 3.4vw, 20px);
   min-height: 44px;
   border-radius: 99px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: clamp(14px, 4.1vw, 16px); /* trois villes doivent tenir sur un petit téléphone */
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.25s;
@@ -1073,8 +1073,12 @@ h1 svg {
   background: var(--soleil);
 }
 .vert-fond {
+  container-type: inline-size;
   background: var(--vert);
   color: #fff;
+}
+.vert-fond strong {
+  font-size: min(26cqi, clamp(38px, 6vw, 64px)); /* "10:44:29" doit tenir dans la tuile */
 }
 .reponse {
   margin-top: 10px;

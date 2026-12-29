@@ -1,6 +1,6 @@
 // Choisit ce qui mérite une alerte, écrit les messages et les envoie sur Discord.
 import { cle, JOUR } from '../site/js/dates.js';
-import { dateMoyenne, dateSimple, duree, escales } from '../site/js/textes.js';
+import { dateMoyenne, duree, escales, texteQuotas } from '../site/js/textes.js';
 
 const REPOS = 7 * JOUR; // pas deux fois la même alerte en une semaine...
 const BAISSE = 10; // ...sauf si le prix a encore perdu 10 €
@@ -72,7 +72,7 @@ export function messageAlerte({ suivies, ailleurs }) {
 
 // Le point de la semaine : le meilleur vol de chaque ville avec l'avis de Filou, puis les meilleurs plans ailleurs.
 // "avant" est le prix du même vol il y a une semaine, s'il est connu.
-export function messageResume({ villes, ailleurs, quota }) {
+export function messageResume({ villes, ailleurs, quotas }) {
   const evolution = ({ prix, avant }) => {
     if (avant == null) return '';
     if (prix === avant) return '\nMême prix que la semaine dernière.';
@@ -91,8 +91,8 @@ export function messageResume({ villes, ailleurs, quota }) {
     });
     cartes.push({ title: 'Ailleurs, aux mêmes dates', description: plans.join('\n'), color: JAUNE });
   }
-  const renouvellement = quota.renouvellement ? `, jusqu'au ${dateSimple(quota.renouvellement)}` : '';
-  cartes.at(-1).footer = { text: `Recherches restantes : ${quota.reste}${renouvellement}` };
+  const reste = texteQuotas(quotas);
+  if (reste) cartes.at(-1).footer = { text: reste };
   return message('**Le point de la semaine**', cartes);
 }
 

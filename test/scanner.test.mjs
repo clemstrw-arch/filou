@@ -108,7 +108,9 @@ test('chaque ville est cherchée seule une fois par semaine, à ses meilleures d
 test('le quota restant est compté après les recherches du scan', async () => {
   const [env, api, envoi] = [{ RECHERCHES: '5' }, faux(900), async () => true];
   const r = await scanner({ config, donnees: null, etat: {}, env, now, api, envoi, log() {} });
-  assert.deepEqual(r.donnees.quota, { reste: 245, renouvellement: '2027-02-01' });
+  assert.deepEqual(r.donnees.quotas, [
+    { villes: ['Miami', 'Los Angeles', 'Tokyo'], reste: 245, renouvellement: '2027-02-01' },
+  ]);
 });
 
 test("une alerte qui n'est pas partie sera retentée", async () => {
@@ -221,4 +223,88 @@ test('après les vacances, le scan ne dépense plus rien', async () => {
     log() {},
   });
   assert.deepEqual(r.erreurs, []);
+});
+
+// Tokyo avec sa propre clé, comme dans config.json.
+const avecTokyo = {
+  ...config,
+  tour: [['miami', 'los-angeles']],
+  destinations: config.destinations.map((v) =>
+    v.id === 'tokyo'
+      ? {
+          ...v,
+          nuits: { min: 13, max: 15 },
+          ideal: { depart: '2027-07-17', retour: '2027-07-31' },
+          cle: 'CLE_TOKYO',
+          rechercheMaxParScan: 2,
+        }
+      : v,
+  ),
+};
+const espion = (plus = {}) => {
+  const appels = [];
+  const api = {
+    ...faux(2000),
+    chercherVilles: async (c, villes, { cle }, apiKey) => {
+      appels.push({ villes: villes.map((v) => v.id).join('+'), cle, apiKey });
+      return Object.fromEntries(
+        villes.map((v) => [v.id, vol(2000 + appels.length, { historique: [{ jour, prix: 2000 }] })]),
+      );
+    },
+    ...plus,
+  };
+  return { appels, api };
+};
+const lancer = (api, env, donnees = null, etat = {}, quand = now) =>
+  scanner({ config: avecTokyo, donnees, etat, env, now: quand, api, envoi: async () => true, log() {} });
+
+test('une ville qui a sa propre clé ne touche pas au quota des autres', async () => {
+  const { appels, api } = espion();
+  const r = await lancer(api, { SERPAPI_KEY: 'moi', CLE_TOKYO: 'ami' });
+  const deTokyo = appels.filter((a) => a.villes === 'tokyo');
+  assert.equal(deTokyo.length, 2, 'le maximum réglé pour cette ville');
+  assert.ok(appels.every((a) => a.apiKey === (a.villes === 'tokyo' ? 'ami' : 'moi')));
+  assert.equal(deTokyo[0].cle, '2027-07-17_2027-07-31', 'ses propres dates idéales en premier');
+  assert.deepEqual(
+    r.donnees.quotas.map((q) => [q.villes.join('+'), q.reste]),
+    [
+      ['Miami+Los Angeles', 250 - 1 - appels.length + 2],
+      ['Tokyo', 248],
+    ],
+  );
+  assert.deepEqual(r.donnees.destinations.tokyo.ideal, { depart: '2027-07-17', retour: '2027-07-31' });
+  assert.equal(r.donnees.destinations.tokyo.suivi.cle, deTokyo[0].cle, "l'historique vient sans recherche en plus");
+  assert.doesNotMatch(JSON.stringify(r), /"ami"|"moi"/, 'les clés ne sont jamais enregistrées');
+
+  const beaucoup = espion();
+  await lancer(beaucoup.api, { SERPAPI_KEY: 'moi', CLE_TOKYO: 'ami', RECHERCHES: '30' });
+  const dates = beaucoup.appels.filter((a) => a.villes === 'tokyo').map((a) => a.cle);
+  assert.equal(dates.length, 9);
+  assert.equal(new Set(dates).size, 9, 'jamais deux fois la même date dans un scan');
+});
+
+test('sans sa clé, la ville est simplement absente', async () => {
+  for (const env of [{ SERPAPI_KEY: 'moi' }, { SERPAPI_KEY: 'moi', CLE_TOKYO: '' }]) {
+    const { appels, api } = espion();
+    const r = await lancer(api, env);
+    assert.deepEqual(Object.keys(r.donnees.destinations), ['miami', 'los-angeles']);
+    assert.ok(appels.every((a) => a.villes !== 'tokyo'));
+    assert.deepEqual(r.erreurs, []);
+  }
+});
+
+test("une clé refusée n'empêche pas l'autre de marcher", async () => {
+  const compte = (refusee) => async (cle) => {
+    if (cle === refusee) throw new ErreurBloquante('Clé SerpApi refusée');
+    return { total_searches_left: 250, plan_renewal_date: '2027-02-01' };
+  };
+  const env = { SERPAPI_KEY: 'moi', CLE_TOKYO: 'ami' };
+  const sansAmi = await lancer(espion({ compte: compte('ami') }).api, env);
+  assert.deepEqual(sansAmi.erreurs, ['Tokyo : Clé SerpApi refusée']);
+  assert.ok(Object.keys(sansAmi.donnees.destinations.miami.paires).length);
+
+  const sansMoi = await lancer(espion({ compte: compte('moi') }).api, env, sansAmi.donnees, sansAmi.etat);
+  assert.deepEqual(sansMoi.erreurs, ['Miami et Los Angeles : Clé SerpApi refusée']);
+  assert.ok(Object.keys(sansMoi.donnees.destinations.tokyo.paires).length);
+  assert.deepEqual(sansMoi.donnees.destinations.miami.paires, sansAmi.donnees.destinations.miami.paires);
 });

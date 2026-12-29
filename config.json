@@ -2,7 +2,17 @@
   "departs": ["CDG", "ORY"],
   "destinations": [
     { "id": "miami", "nom": "Miami", "arrivees": ["MIA", "FLL"], "seuil": 650, "nuits": { "min": 9, "max": 12 } },
-    { "id": "los-angeles", "nom": "Los Angeles", "arrivees": ["LAX"], "seuil": 680, "nuits": { "min": 9, "max": 12 } }
+    { "id": "los-angeles", "nom": "Los Angeles", "arrivees": ["LAX"], "seuil": 680, "nuits": { "min": 9, "max": 12 } },
+    {
+      "id": "tokyo",
+      "nom": "Tokyo",
+      "arrivees": ["HND", "NRT"],
+      "seuil": 950,
+      "nuits": { "min": 13, "max": 15 },
+      "ideal": { "depart": "2027-07-17", "retour": "2027-07-31" },
+      "cle": "SERPAPI_KEY_TOKYO",
+      "rechercheMaxParScan": 2
+    }
   ],
   "tour": [["miami", "los-angeles"]],
   "fenetre": { "debut": "2027-07-15", "fin": "2027-07-31" },

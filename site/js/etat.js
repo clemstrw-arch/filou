@@ -13,7 +13,7 @@ export const destination = () => etat.donnees.destinations[etat.ville];
 export const volAffiche = () => etat.crans[etat.cran];
 
 export function datesIdeales() {
-  const { depart, retour } = etat.donnees.reglages.ideal;
+  const { depart, retour } = destination().ideal ?? etat.donnees.reglages.ideal;
   return cle(depart, retour);
 }
 

@@ -39,3 +39,15 @@ export function periode(cle) {
   const [depart, retour] = datesDe(cle);
   return `Du ${jourLong(depart)} au ${dateLongue(retour)}`;
 }
+
+// "Miami, Los Angeles et Tokyo"
+export const enumerer = (mots) => (mots.length > 1 ? `${mots.slice(0, -1).join(', ')} et ${mots.at(-1)}` : mots[0]);
+
+// Les recherches qu'il reste. Une ville qui a sa propre clé a son propre quota.
+export function texteQuotas(quotas) {
+  if (!quotas?.length) return '';
+  const texte = ({ villes, reste, renouvellement }) =>
+    `${reste}${quotas.length > 1 ? ` pour ${enumerer(villes)}` : ''}` +
+    (renouvellement ? ` jusqu'au ${dateSimple(renouvellement)}` : '');
+  return `Recherches restantes : ${quotas.map(texte).join(', ')}.`;
+}

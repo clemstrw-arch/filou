@@ -45,6 +45,7 @@ jobs:
         if: ${{ !inputs.essai_discord }}
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          SERPAPI_KEY_TOKYO: ${{ secrets.SERPAPI_KEY_TOKYO }}
           RECHERCHES: ${{ inputs.recherches }}
         run: npm run scan
       - name: Enregistrer les prix

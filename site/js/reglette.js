@@ -3,7 +3,7 @@ import { creerAchat, majBoutonsDuHaut } from './achat.js';
 import { utiles } from './choix.js';
 import { datesDe, ecart } from './dates.js';
 import { detail } from './detail.js';
-import { etat, toutesLesOffres, volAffiche } from './etat.js';
+import { datesIdeales, etat, toutesLesOffres, volAffiche } from './etat.js';
 import { parOu } from './lieux.js';
 import { $, $$, animer, retirerImagesCassees } from './page.js';
 import { duree, echapper, escales, euros, periode } from './textes.js';
@@ -14,7 +14,7 @@ const GAIN_MIN = 0.5; // un cran doit faire gagner au moins une demi-heure
 const PRIX_HEURE = 20; // ce que vaut une heure de voyage en moins, pour choisir le cran de départ
 
 export function preparerReglette() {
-  const { depart, retour } = etat.donnees.reglages.ideal;
+  const [depart, retour] = datesDe(datesIdeales());
   const loin = (vol) => {
     const [d, r] = datesDe(vol.cle);
     return Math.abs(ecart(d, depart)) + Math.abs(ecart(r, retour));

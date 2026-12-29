@@ -1,12 +1,12 @@
 # Filou
 
-**Filou surveille les vols de Paris vers Miami et Los Angeles fin juillet, et prévient sur Discord quand un prix chute.**
+**Filou surveille les vols de Paris vers Miami, Los Angeles et Tokyo fin juillet, et prévient sur Discord quand un prix chute.**
 
 [Voir le site](https://clemstrw-arch.github.io/filou/)
 
 ![Le site Filou : prix en grand, réglette et globe avec le trajet de l'avion](docs/apercu.png)
 
-- **Deux villes suivies de près** : Miami et Los Angeles.
+- **Trois villes suivies de près** : Miami, Los Angeles et Tokyo.
 - **Une réglette du moins cher au plus rapide** : le prix, les dates et le trajet changent sous le doigt.
 - **Un globe interactif** qui montre le vrai trajet, à l'échelle : 1 seconde pour 3 heures de voyage, escales comprises.
 - **Une grande photo de la ville**, avec l'heure en direct sur place.
@@ -28,7 +28,7 @@ Tout est gratuit : GitHub lance la recherche deux fois par jour et héberge le s
 2. Une fois par jour, il cherche les bons plans vers toutes les destinations.
 3. Le reste va aux villes suivies : d'abord les dates idéales et le meilleur prix connu, revérifiés tous les deux jours, puis les dates vérifiées il y a le plus longtemps.
 
-   Miami et Los Angeles partagent la même recherche. Une ville bien plus chère doit avoir la sienne dans `tour` : groupée, Google cache ses vols les moins chers.
+   Miami et Los Angeles partagent la même recherche. Une ville bien plus chère doit être cherchée seule : groupée, Google cache ses vols les moins chers. C'est le cas de Tokyo, qui a sa propre clé SerpApi et donc son propre quota.
 4. Une fois par semaine, chaque ville est cherchée seule à ses meilleures dates : Google donne alors le prix habituel et deux mois d'historique.
 5. Les prix sont enregistrés dans `site/data/deals.json`, et le site est remis en ligne.
 6. Une alerte part si une ville suivie passe sous son seuil ou si une autre ville a une forte remise. La même alerte ne revient pas avant 7 jours, sauf si le prix perd encore 10 €.
@@ -50,16 +50,18 @@ Tout se change dans [`config.json`](config.json) :
 |---|---|
 | `departs` | Codes des aéroports de départ |
 | `destinations` | Villes suivies, avec leurs aéroports et leur `seuil` d'alerte en euros |
-| `tour` | Villes cherchées ensemble, et dans quel ordre |
+| `tour` | Villes cherchées ensemble, et dans quel ordre, avec la clé principale |
+| `cle` | Dans une ville : nom du secret qui contient sa propre clé SerpApi. Sans ce secret, la ville n'apparaît pas |
+| `rechercheMaxParScan` | Recherches maximum par scan. Une ville avec sa propre clé peut avoir son propre maximum |
 | `fenetre`, `nuits` | Période du voyage et durée sur place. Une ville peut avoir sa propre durée dans `destinations` |
-| `ideal` | Dates vérifiées en priorité |
+| `ideal` | Dates vérifiées en priorité. Une ville peut avoir les siennes |
 | `remiseMin` | Remise minimale, en %, pour les autres villes |
 | `adultes` | Nombre de voyageurs pour les prix et les alertes. Le compteur du site ne change que le lien vers l'offre |
 
 ## Installer sa propre version
 
 1. Copier ce dépôt avec **Fork**, puis activer les actions dans l'onglet **Actions**.
-2. Dans **Settings → Secrets and variables → Actions**, ajouter `SERPAPI_KEY` (clé d'un compte SerpApi gratuit) et `DISCORD_WEBHOOK` (adresse d'un webhook Discord).
+2. Dans **Settings → Secrets and variables → Actions**, ajouter `SERPAPI_KEY` (clé d'un compte SerpApi gratuit), `DISCORD_WEBHOOK` (adresse d'un webhook Discord) et, pour suivre Tokyo, `SERPAPI_KEY_TOKYO`.
 3. Dans **Settings → Pages**, choisir la source **GitHub Actions**.
 4. Dans **Actions → Filou → Run workflow**, cocher l'alerte de test pour vérifier Discord, puis relancer sans la case pour un vrai scan. Le champ « Nombre de recherches » permet d'en faire plus d'un coup, par exemple 20 pour remplir le calendrier plus vite.
 
