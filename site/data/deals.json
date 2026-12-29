@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29T19:46:56.363Z",
+ "maj": "2026-12-29T20:57:18.522Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -18,15 +18,16 @@
     "Miami",
     "Los Angeles"
    ],
-   "reste": 136,
+   "reste": 133,
    "renouvellement": "2027-01-28"
   },
   {
    "villes": [
     "Tokyo",
+    "les retours",
     "les logements"
    ],
-   "reste": 213,
+   "reste": 206,
    "renouvellement": "2027-01-29"
   }
  ],
@@ -518,7 +519,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T19:43:56.251Z"
+     "vu": "2026-12-29T20:57:18.522Z"
     },
     "2027-07-15_2027-07-27": {
      "prix": 752,
@@ -571,7 +572,50 @@
          "retards": false
         }
        ],
-       "correspondances": []
+       "correspondances": [],
+       "retours": {
+        "prix": 752,
+        "vu": "2026-12-29T20:57:18.522Z",
+        "choix": [
+         {
+          "prix": 752,
+          "compagnie": "French bee",
+          "escales": 0,
+          "duree": 535,
+          "de": "MIA",
+          "vers": "ORY",
+          "depart": "2027-07-27 23:05",
+          "arrivee": "2027-07-28 14:00",
+          "co2": {
+           "kg": 495,
+           "ecart": -23
+          },
+          "valise": "payante",
+          "nonRemboursable": false,
+          "vols": [
+           {
+            "de": "MIA",
+            "vers": "ORY",
+            "depart": "2027-07-27 23:05",
+            "arrivee": "2027-07-28 14:00",
+            "duree": 535,
+            "compagnie": "French bee",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/BF.png",
+            "numero": "BF 743",
+            "avion": "Airbus A350",
+            "jambes": "81 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat power & USB outlets",
+             "On-demand video"
+            ],
+            "retards": false
+           }
+          ],
+          "correspondances": []
+         }
+        ]
+       }
       }
      ],
      "habituel": [
@@ -579,7 +623,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-27T20:56:09.024Z"
+     "vu": "2026-12-29T20:57:18.522Z"
     },
     "2027-07-16_2027-07-25": {
      "prix": 731,
@@ -5543,7 +5587,70 @@
          "duree": 75,
          "nuit": false
         }
-       ]
+       ],
+       "retours": {
+        "prix": 808,
+        "vu": "2026-12-29T20:57:18.522Z",
+        "choix": [
+         {
+          "prix": 808,
+          "compagnie": "Aer Lingus",
+          "escales": 1,
+          "duree": 955,
+          "de": "LAX",
+          "vers": "CDG",
+          "depart": "2027-07-26 20:20",
+          "arrivee": "2027-07-27 21:15",
+          "co2": {
+           "kg": 635,
+           "ecart": -3
+          },
+          "valise": "payante",
+          "nonRemboursable": true,
+          "vols": [
+           {
+            "de": "LAX",
+            "vers": "DUB",
+            "depart": "2027-07-26 20:20",
+            "arrivee": "2027-07-27 14:30",
+            "duree": 610,
+            "compagnie": "Aer Lingus",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+            "numero": "EI 68",
+            "avion": "Airbus A330",
+            "jambes": "79 cm",
+            "services": [
+             "In-seat power & USB outlets",
+             "On-demand video"
+            ],
+            "retards": false
+           },
+           {
+            "de": "DUB",
+            "vers": "CDG",
+            "depart": "2027-07-27 18:30",
+            "arrivee": "2027-07-27 21:15",
+            "duree": 105,
+            "compagnie": "Aer Lingus",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/EI.png",
+            "numero": "EI 528",
+            "avion": "Airbus A320",
+            "jambes": "76 cm",
+            "services": [],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "DUB",
+            "nom": "Aéroport international de Dublin",
+            "duree": 240,
+            "nuit": false
+           }
+          ]
+         }
+        ]
+       }
       },
       {
        "prix": 1152,
@@ -5584,7 +5691,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-26&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-27T20:56:09.024Z"
+     "vu": "2026-12-29T20:57:18.522Z"
     },
     "2027-07-15_2027-07-27": {
      "prix": 871,
@@ -5702,7 +5809,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-27&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T19:26:07.780Z"
+     "vu": "2026-12-29T20:57:18.522Z"
     },
     "2027-07-16_2027-07-25": {
      "prix": 815,
@@ -8814,6 +8921,124 @@
     "retour": "2027-07-31"
    },
    "paires": {
+    "2027-07-15_2027-07-28": {
+     "prix": 1186,
+     "compagnie": "Scandinavian Airlines",
+     "escales": 1,
+     "duree": 905,
+     "de": "CDG",
+     "vers": "HND",
+     "direct": {
+      "prix": 1604,
+      "compagnie": "Air France",
+      "escales": 0,
+      "duree": 790,
+      "de": "CDG",
+      "vers": "HND"
+     },
+     "options": [
+      {
+       "prix": 1186,
+       "compagnie": "Scandinavian Airlines",
+       "escales": 1,
+       "duree": 905,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 09:50",
+       "arrivee": "2027-07-16 07:55",
+       "co2": {
+        "kg": 927,
+        "ecart": 8
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "CPH",
+         "depart": "2027-07-15 09:50",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 110,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 564",
+         "avion": "Canadair RJ 900",
+         "jambes": "79 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "CPH",
+         "vers": "HND",
+         "depart": "2027-07-15 12:45",
+         "arrivee": "2027-07-16 07:55",
+         "duree": 730,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 983",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "CPH",
+         "nom": "Aéroport de Copenhague",
+         "duree": 65,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1604,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 790,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 09:45",
+       "arrivee": "2027-07-16 05:55",
+       "co2": {
+        "kg": 728,
+        "ecart": -15
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-15 09:45",
+         "arrivee": "2027-07-16 05:55",
+         "duree": 790,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 186",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      }
+     ],
+     "habituel": [
+      1100,
+      1350
+     ],
+     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjhqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
+     "vu": "2026-12-29T19:46:56.363Z"
+    },
     "2027-07-15_2027-07-29": {
      "prix": 1089,
      "compagnie": "Lufthansa + ANA",
@@ -8967,10 +9192,10 @@
      "vu": "2026-12-29T19:43:56.251Z"
     },
     "2027-07-15_2027-07-30": {
-     "prix": 1089,
-     "compagnie": "Lufthansa + ANA",
+     "prix": 1216,
+     "compagnie": "British Airways",
      "escales": 1,
-     "duree": 940,
+     "duree": 1010,
      "de": "CDG",
      "vers": "HND",
      "direct": {
@@ -8983,48 +9208,50 @@
      },
      "options": [
       {
-       "prix": 1089,
-       "compagnie": "Lufthansa + ANA",
+       "prix": 1216,
+       "compagnie": "British Airways",
        "escales": 1,
-       "duree": 940,
+       "duree": 1010,
        "de": "CDG",
        "vers": "HND",
-       "depart": "2027-07-15 09:30",
-       "arrivee": "2027-07-16 08:10",
+       "depart": "2027-07-15 07:10",
+       "arrivee": "2027-07-16 07:00",
        "co2": {
-        "kg": 827,
-        "ecart": -4
+        "kg": 801,
+        "ecart": -7
        },
        "valise": "payante",
        "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
-         "vers": "FRA",
-         "depart": "2027-07-15 09:30",
-         "arrivee": "2027-07-15 10:45",
-         "duree": 75,
-         "compagnie": "Lufthansa",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
-         "numero": "LH 1041",
-         "avion": "Airbus A320",
+         "vers": "LHR",
+         "depart": "2027-07-15 07:10",
+         "arrivee": "2027-07-15 07:35",
+         "duree": 85,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 315",
+         "avion": "Airbus A320neo",
          "jambes": "74 cm",
-         "services": [],
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet"
+         ],
          "retards": false
         },
         {
-         "de": "FRA",
+         "de": "LHR",
          "vers": "HND",
-         "depart": "2027-07-15 12:10",
-         "arrivee": "2027-07-16 08:10",
-         "duree": 780,
-         "compagnie": "ANA",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
-         "numero": "NH 204",
-         "avion": "Boeing 787",
-         "jambes": "86 cm",
+         "depart": "2027-07-15 09:25",
+         "arrivee": "2027-07-16 07:00",
+         "duree": 815,
+         "compagnie": "British Airways",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
+         "numero": "BA 7",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
          "services": [
-          "Wi-Fi for a fee",
           "In-seat power & USB outlets",
           "On-demand video"
          ],
@@ -9033,9 +9260,67 @@
        ],
        "correspondances": [
         {
-         "id": "FRA",
-         "nom": "Aéroport de Francfort",
-         "duree": 85,
+         "id": "LHR",
+         "nom": "Aéroport de Londres-Heathrow",
+         "duree": 110,
+         "nuit": false
+        }
+       ]
+      },
+      {
+       "prix": 1226,
+       "compagnie": "Scandinavian Airlines",
+       "escales": 1,
+       "duree": 905,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 09:50",
+       "arrivee": "2027-07-16 07:55",
+       "co2": {
+        "kg": 927,
+        "ecart": 8
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "CPH",
+         "depart": "2027-07-15 09:50",
+         "arrivee": "2027-07-15 11:40",
+         "duree": 110,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 564",
+         "avion": "Canadair RJ 900",
+         "jambes": "79 cm",
+         "services": [],
+         "retards": false
+        },
+        {
+         "de": "CPH",
+         "vers": "HND",
+         "depart": "2027-07-15 12:45",
+         "arrivee": "2027-07-16 07:55",
+         "duree": 730,
+         "compagnie": "Scandinavian Airlines",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+         "numero": "SK 983",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": [
+        {
+         "id": "CPH",
+         "nom": "Aéroport de Copenhague",
+         "duree": 65,
          "nuit": false
         }
        ]
@@ -9077,9 +9362,12 @@
        "correspondances": []
       }
      ],
-     "habituel": null,
+     "habituel": [
+      1100,
+      1350
+     ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzBqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-27T20:56:09.024Z"
+     "vu": "2026-12-29T20:57:18.522Z"
     },
     "2027-07-16_2027-07-29": {
      "prix": 1146,
@@ -9153,7 +9441,129 @@
          "duree": 65,
          "nuit": false
         }
-       ]
+       ],
+       "retours": {
+        "prix": 1146,
+        "vu": "2026-12-29T20:57:18.522Z",
+        "choix": [
+         {
+          "prix": 1146,
+          "compagnie": "Scandinavian Airlines",
+          "escales": 1,
+          "duree": 1740,
+          "de": "HND",
+          "vers": "CDG",
+          "depart": "2027-07-29 11:05",
+          "arrivee": "2027-07-30 09:05",
+          "co2": {
+           "kg": 997,
+           "ecart": -7
+          },
+          "valise": "payante",
+          "nonRemboursable": true,
+          "vols": [
+           {
+            "de": "HND",
+            "vers": "CPH",
+            "depart": "2027-07-29 11:05",
+            "arrivee": "2027-07-29 17:30",
+            "duree": 805,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 984",
+            "avion": "Airbus A350",
+            "jambes": "79 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat USB outlet",
+             "On-demand video"
+            ],
+            "retards": false
+           },
+           {
+            "de": "CPH",
+            "vers": "CDG",
+            "depart": "2027-07-30 07:00",
+            "arrivee": "2027-07-30 09:05",
+            "duree": 125,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 563",
+            "avion": "Canadair RJ 900",
+            "jambes": "79 cm",
+            "services": [],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "CPH",
+            "nom": "Aéroport de Copenhague",
+            "duree": 810,
+            "nuit": false
+           }
+          ]
+         },
+         {
+          "prix": 1186,
+          "compagnie": "Scandinavian Airlines",
+          "escales": 1,
+          "duree": 1000,
+          "de": "HND",
+          "vers": "CDG",
+          "depart": "2027-07-29 11:05",
+          "arrivee": "2027-07-29 20:45",
+          "co2": {
+           "kg": 989,
+           "ecart": -8
+          },
+          "valise": "payante",
+          "nonRemboursable": true,
+          "vols": [
+           {
+            "de": "HND",
+            "vers": "CPH",
+            "depart": "2027-07-29 11:05",
+            "arrivee": "2027-07-29 17:30",
+            "duree": 805,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 984",
+            "avion": "Airbus A350",
+            "jambes": "79 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat USB outlet",
+             "On-demand video"
+            ],
+            "retards": false
+           },
+           {
+            "de": "CPH",
+            "vers": "CDG",
+            "depart": "2027-07-29 18:45",
+            "arrivee": "2027-07-29 20:45",
+            "duree": 120,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 559",
+            "avion": "Canadair RJ 900",
+            "jambes": "79 cm",
+            "services": [],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "CPH",
+            "nom": "Aéroport de Copenhague",
+            "duree": 75,
+            "nuit": false
+           }
+          ]
+         }
+        ]
+       }
       },
       {
        "prix": 1504,
@@ -9198,7 +9608,7 @@
       1350
      ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjlqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-27T20:56:09.024Z"
+     "vu": "2026-12-29T20:57:18.522Z"
     },
     "2027-07-16_2027-07-30": {
      "prix": 1186,
@@ -10096,124 +10506,6 @@
      ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzFqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
      "vu": "2026-12-29T19:26:07.780Z"
-    },
-    "2027-07-15_2027-07-28": {
-     "prix": 1186,
-     "compagnie": "Scandinavian Airlines",
-     "escales": 1,
-     "duree": 905,
-     "de": "CDG",
-     "vers": "HND",
-     "direct": {
-      "prix": 1604,
-      "compagnie": "Air France",
-      "escales": 0,
-      "duree": 790,
-      "de": "CDG",
-      "vers": "HND"
-     },
-     "options": [
-      {
-       "prix": 1186,
-       "compagnie": "Scandinavian Airlines",
-       "escales": 1,
-       "duree": 905,
-       "de": "CDG",
-       "vers": "HND",
-       "depart": "2027-07-15 09:50",
-       "arrivee": "2027-07-16 07:55",
-       "co2": {
-        "kg": 927,
-        "ecart": 8
-       },
-       "valise": "payante",
-       "nonRemboursable": true,
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "CPH",
-         "depart": "2027-07-15 09:50",
-         "arrivee": "2027-07-15 11:40",
-         "duree": 110,
-         "compagnie": "Scandinavian Airlines",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
-         "numero": "SK 564",
-         "avion": "Canadair RJ 900",
-         "jambes": "79 cm",
-         "services": [],
-         "retards": false
-        },
-        {
-         "de": "CPH",
-         "vers": "HND",
-         "depart": "2027-07-15 12:45",
-         "arrivee": "2027-07-16 07:55",
-         "duree": 730,
-         "compagnie": "Scandinavian Airlines",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
-         "numero": "SK 983",
-         "avion": "Airbus A350",
-         "jambes": "79 cm",
-         "services": [
-          "Wi-Fi for a fee",
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": [
-        {
-         "id": "CPH",
-         "nom": "Aéroport de Copenhague",
-         "duree": 65,
-         "nuit": false
-        }
-       ]
-      },
-      {
-       "prix": 1604,
-       "compagnie": "Air France",
-       "escales": 0,
-       "duree": 790,
-       "de": "CDG",
-       "vers": "HND",
-       "depart": "2027-07-15 09:45",
-       "arrivee": "2027-07-16 05:55",
-       "co2": {
-        "kg": 728,
-        "ecart": -15
-       },
-       "valise": "payante",
-       "nonRemboursable": true,
-       "vols": [
-        {
-         "de": "CDG",
-         "vers": "HND",
-         "depart": "2027-07-15 09:45",
-         "arrivee": "2027-07-16 05:55",
-         "duree": 790,
-         "compagnie": "Air France",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-         "numero": "AF 186",
-         "avion": "Airbus A350",
-         "jambes": "79 cm",
-         "services": [
-          "In-seat USB outlet",
-          "On-demand video"
-         ],
-         "retards": false
-        }
-       ],
-       "correspondances": []
-      }
-     ],
-     "habituel": [
-      1100,
-      1350
-     ],
-     "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjhqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-29T19:46:56.363Z"
     }
    },
    "historique": [
