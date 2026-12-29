@@ -7,6 +7,9 @@ import { choisirAlertes, envoyer } from './alertes.mjs';
 
 const FRAICHEUR_AILLEURS = 5; // jours
 
+// Les prix relevés avant l'ajout des détails de vol (escale, avion...) repassent en premier.
+const aRevoir = (l, vu) => Object.fromEntries(Object.entries(l).map(([k, x]) => [k, x.prix != null && !x.options && x.vu !== vu ? { ...x, vu: undefined } : x]));
+
 export async function scanner({ config, donnees, etat, env, now = new Date(), api = serpapi, envoi = envoyer, log = console.log }) {
   const jour = aujourdhui(now);
   const erreurs = [];
@@ -65,7 +68,7 @@ export async function scanner({ config, donnees, etat, env, now = new Date(), ap
   let tour = etat.tour ?? 0;
   for (; n > 0 && !arret; n--, tour++) {
     const groupe = config.tour[tour % config.tour.length].map((id) => villes.find((v) => v.id === id));
-    const p = choisirPaire(groupe[0].toutes, groupe.map((v) => v.paires), config, jour, now.getTime());
+    const p = choisirPaire(groupe[0].toutes, groupe.map((v) => aRevoir(v.paires, vu)), config, jour, now.getTime());
     if (!p) continue; // plus aucun départ possible pour ces villes
     const noms = groupe.map((v) => v.nom).join(' et ');
     const r = await essayer(`${noms} ${p.cle}`, () => api.chercherVilles(config, groupe, p, env.SERPAPI_KEY));

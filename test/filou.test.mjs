@@ -168,6 +168,18 @@ test('chaque ville peut avoir sa propre durée', async () => {
   assert.deepEqual(tard.erreurs, [], 'plus de départ possible : pas de plantage');
 });
 
+test('garde les détails des vols et écarte ceux qui sont plus chers et plus longs', () => {
+  const v = (price, total_duration, n = 1) => ({ price, total_duration, flights: Array.from({ length: n }, (_, i) => ({ airline: 'A', duration: 60, departure_airport: { id: i ? 'BEG' : 'CDG', time: '2027-07-17 10:00' }, arrival_airport: { id: i === n - 1 ? 'MIA' : 'BEG', time: '2027-07-17 20:00' } })) });
+  const r = lireVols({ best_flights: [v(752, 590), v(700, 1400, 2)], other_flights: [v(600, 1615, 2), v(655, 950, 2), v(800, 580)] }, ['MIA']);
+  assert.deepEqual(r.options.map((o) => o.prix), [600, 655, 752, 800]);
+  assert.equal(r.prix, 600); assert.equal(r.direct.prix, 752);
+  const o = lireVols(lire('fixtures/vols.json'), ['AUS']).options[0];
+  assert.equal(o.vols.length, o.escales + 1);
+  assert.equal(o.correspondances.length, o.escales);
+  assert.ok(o.co2.kg > 0 && o.vols[0].avion && o.vols[0].logo && o.arrivee.length === 16);
+  assert.ok(o.vols.every((x) => x.services.every((e) => !/carbon|legroom/i.test(e))));
+});
+
 test('une clé refusée arrête le scan et garde les anciennes données', async () => {
   let appels = 0;
   const api = { ...faux(500), chercherDeals: async () => { appels++; throw new ErreurBloquante('Clé SerpApi refusée'); }, chercherVilles: async () => { appels++; return {}; } };

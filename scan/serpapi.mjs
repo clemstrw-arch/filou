@@ -77,17 +77,53 @@ function offre(v) {
   };
 }
 
+const logo = (u) => (typeof u === 'string' && u.startsWith('https://www.gstatic.com/flights/') ? u : null);
+
+// Tout ce que Google sait du trajet aller. Le retour demanderait une deuxième recherche.
+function details(v) {
+  const co2 = v.carbon_emissions;
+  return {
+    ...offre(v),
+    depart: v.flights[0].departure_airport.time ?? null,
+    arrivee: v.flights.at(-1).arrival_airport.time ?? null,
+    co2: Number.isFinite(co2?.this_flight) ? { kg: Math.round(co2.this_flight / 1000), ecart: co2.difference_percent ?? null } : null,
+    vols: v.flights.map((x) => ({
+      de: x.departure_airport.id,
+      vers: x.arrival_airport.id,
+      depart: x.departure_airport.time ?? null,
+      arrivee: x.arrival_airport.time ?? null,
+      duree: x.duration ?? null,
+      compagnie: x.airline ?? '',
+      logo: logo(x.airline_logo),
+      numero: x.flight_number ?? null,
+      avion: x.airplane ?? null,
+      jambes: x.legroom ?? null,
+      services: (x.extensions ?? []).filter((e) => !/carbon|co2|jambes|legroom/i.test(e)),
+      retards: x.often_delayed_by_over_30_min === true,
+    })),
+    correspondances: (v.layovers ?? []).map((l) => ({ id: l.id, nom: l.name ?? '', duree: l.duration ?? null, nuit: l.overnight === true })),
+  };
+}
+
+// Les vols qui valent le coup : aucun autre n'est à la fois moins cher et plus rapide.
+function meilleurs(vols) {
+  const gardes = [];
+  for (const v of vols) if (!gardes.length || (v.total_duration ?? Infinity) < gardes.at(-1).total_duration) gardes.push(v);
+  return gardes.slice(0, 5).map(details);
+}
+
 export function lireVols(json, arrivees) {
   const vols = [...(json.best_flights ?? []), ...(json.other_flights ?? [])]
     .filter((v) => Number.isFinite(v.price) && v.price > 0 && v.flights?.length)
-    .map(offre)
-    .filter((v) => arrivees.includes(v.vers))
-    .sort((a, b) => a.prix - b.prix);
+    .filter((v) => arrivees.includes(v.flights.at(-1).arrival_airport.id))
+    .sort((a, b) => a.price - b.price || (a.total_duration ?? Infinity) - (b.total_duration ?? Infinity));
   if (!vols.length) return { prix: null };
   const habituel = json.price_insights?.typical_price_range;
+  const direct = vols.find((v) => v.flights.length === 1);
   return {
-    ...vols[0],
-    direct: vols.find((v) => v.escales === 0) ?? null,
+    ...offre(vols[0]),
+    direct: direct ? offre(direct) : null,
+    options: meilleurs(vols),
     habituel: Array.isArray(habituel) && habituel.length === 2 ? habituel : null,
     lien: lienGoogle(json.search_metadata?.google_flights_url),
   };
