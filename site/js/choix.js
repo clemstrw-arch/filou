@@ -42,3 +42,14 @@ export function allersUtiles(vols, ideal) {
   const memeAller = (a) => (b) => a.vols === b.vols && a.cle === b.cle;
   return voyages.filter((voyage, i) => voyages.findIndex(memeAller(voyage)) === i);
 }
+
+// Regroupe les bons plans d'une même ville, sans changer leur ordre : le premier de chaque groupe est le meilleur.
+export function parVille(plans) {
+  const villes = new Map();
+  for (const plan of plans) {
+    const nom = `${plan.ville}, ${plan.pays}`;
+    if (!villes.has(nom)) villes.set(nom, []);
+    villes.get(nom).push(plan);
+  }
+  return [...villes.values()];
+}

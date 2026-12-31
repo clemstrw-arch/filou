@@ -1627,7 +1627,6 @@ summary::after {
   scroll-snap-align: start;
   background: var(--vert);
   color: #fff;
-  text-decoration: none;
   transition: transform 0.3s var(--ressort);
 }
 .carte img {
@@ -1642,6 +1641,10 @@ summary::after {
   position: absolute;
   inset: 30% 0 0;
   background: linear-gradient(#2a061f00, #2a061fd9 72%);
+}
+/* Avec d'autres dates en dessous, le texte monte : l'ombre aussi. */
+.carte:has(.date)::after {
+  inset: 16% 0 0;
 }
 .carte > *:not(img) {
   position: relative;
@@ -1669,6 +1672,32 @@ summary::after {
 .carte p {
   font-size: 15px;
   line-height: 1.4;
+}
+/* Toute la carte mène à l'offre. Les autres dates sont posées par-dessus. */
+.carte .offre {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.autres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 10px;
+}
+.autres:empty {
+  display: none;
+}
+.autres .date {
+  padding: 8px 10px;
+  border-radius: 99px;
+  background: rgb(255 255 255/0.2);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
 }
 .remise {
   align-self: flex-start;

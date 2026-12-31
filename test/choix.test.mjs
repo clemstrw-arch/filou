@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { allersUtiles, voyagesUtiles } from '../site/js/choix.js';
+import { allersUtiles, parVille, voyagesUtiles } from '../site/js/choix.js';
 import { alerteRetour, retourChoisi, retoursDe, tempsTotal, texteTrajets } from '../site/js/retour.js';
 
 const cle = '2027-07-16_2027-07-30';
@@ -75,4 +75,14 @@ test('un retour inconnu est supposé pareil que celui du même vol à d’autres
   assert.ok(retourChoisi(voyage), 'le vol déjà vérifié passe devant');
   assert.equal(autres.length, 0);
   assert.equal(Math.round(tempsTotal(voyagesUtiles([connu, { ...autresDates, prix: 700 }], cle)[0]) / 60), 30);
+});
+
+test('une ville trouvée à plusieurs dates ne donne qu’une carte, avec son meilleur plan en premier', () => {
+  const plan = (ville, prix, pays = 'Italie') => ({ ville, pays, prix });
+  const plans = [plan('Alghero', 81), plan('Rome', 90), plan('Alghero', 95), plan('Alghero', 70, 'Ailleurs')];
+  assert.deepEqual(
+    parVille(plans).map((dates) => dates.map((p) => p.prix)),
+    [[81, 95], [90], [70]],
+  );
+  assert.deepEqual(parVille([]), []);
 });

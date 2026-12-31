@@ -1,4 +1,5 @@
 // Choisit ce qui mérite une alerte, écrit les messages et les envoie sur Discord.
+import { parVille } from '../site/js/choix.js';
 import { cle, JOUR } from '../site/js/dates.js';
 import { alerteRetour } from '../site/js/retour.js';
 import { dateMoyenne, duree, escales, texteQuotas } from '../site/js/textes.js';
@@ -91,7 +92,8 @@ export function messageResume({ villes, ailleurs, quotas }) {
     color: v.avis.acheter ? VERT : ROSE,
   }));
   if (ailleurs.length) {
-    const plans = ailleurs.slice(0, 3).map((v) => {
+    const meilleurs = parVille(ailleurs).map(([meilleur]) => meilleur);
+    const plans = meilleurs.slice(0, 3).map((v) => {
       const nom = v.lien ? `[${v.ville}](${v.lien})` : v.ville;
       return `${nom} à ${v.prix} €${v.remise ? ` (−${v.remise} %)` : ''}, ${dateMoyenne(v.depart)} → ${dateMoyenne(v.retour)}`;
     });

@@ -66,12 +66,14 @@ test('le point de la semaine donne un avis par ville et reste sous les limites d
     { villes: ['Miami', 'Los Angeles'], reste: 150, renouvellement: '2027-01-28' },
     { villes: ['Tokyo'], reste: 230, renouvellement: '2027-01-30' },
   ];
-  const m = messageResume({ villes, ailleurs: Array(12).fill({ ...deal, lien }), quotas });
+  const ailleurs = ['Amman', 'Amman', 'Rome', 'Alghero', 'Nice'].map((nom) => ({ ...deal, ville: nom, lien }));
+  const m = messageResume({ villes, ailleurs, quotas });
   assert.equal(m.embeds[0].title, 'Miami à 600 € : achète');
   assert.match(m.embeds[0].description, /^Sous ton seuil\.\n40 € de moins que la semaine dernière\./);
   assert.match(m.embeds[1].description, /Même prix que la semaine dernière/);
   assert.doesNotMatch(m.embeds[2].description, /semaine dernière/, 'prix inconnu il y a une semaine : on se tait');
-  assert.equal(m.embeds[3].description.split('\n').length, 3);
+  const plans = m.embeds[3].description.split('\n').map((ligne) => ligne.slice(1, ligne.indexOf(']')));
+  assert.deepEqual(plans, ['Amman', 'Rome', 'Alghero'], 'chaque ville une seule fois');
   assert.equal(
     m.embeds[3].footer.text,
     "Recherches restantes : 150 pour Miami et Los Angeles jusqu'au 28 janvier, 230 pour Tokyo jusqu'au 30 janvier.",
