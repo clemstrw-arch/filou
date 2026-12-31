@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31T05:17:01.190Z",
+ "maj": "2026-12-31T16:08:13.567Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -18,7 +18,7 @@
     "Miami",
     "Los Angeles"
    ],
-   "reste": 124,
+   "reste": 122,
    "renouvellement": "2027-01-28"
   },
   {
@@ -27,7 +27,7 @@
     "les retours",
     "les logements"
    ],
-   "reste": 193,
+   "reste": 188,
    "renouvellement": "2027-01-29"
   }
  ],
@@ -303,10 +303,10 @@
        "prix": 836,
        "compagnie": "British Airways",
        "escales": 1,
-       "duree": 775,
+       "duree": 770,
        "de": "CDG",
        "vers": "MIA",
-       "depart": "2027-07-15 11:45",
+       "depart": "2027-07-15 11:50",
        "arrivee": "2027-07-15 18:40",
        "co2": {
         "kg": 723,
@@ -318,8 +318,8 @@
         {
          "de": "CDG",
          "vers": "LHR",
-         "depart": "2027-07-15 11:45",
-         "arrivee": "2027-07-15 12:10",
+         "depart": "2027-07-15 11:50",
+         "arrivee": "2027-07-15 12:15",
          "duree": 85,
          "compagnie": "British Airways",
          "logo": "https://www.gstatic.com/flights/airline_logos/70px/BA.png",
@@ -355,7 +355,7 @@
         {
          "id": "LHR",
          "nom": "Aéroport de Londres-Heathrow",
-         "duree": 100,
+         "duree": 95,
          "nuit": false
         }
        ]
@@ -374,7 +374,7 @@
         "ecart": -30
        },
        "valise": "payante",
-       "nonRemboursable": false,
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -402,7 +402,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-15+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T21:07:08.454Z"
+     "vu": "2026-12-31T16:08:13.567Z"
     },
     "2027-07-15_2027-07-26": {
      "prix": 746,
@@ -690,7 +690,7 @@
      "vu": "2026-12-29T20:57:18.522Z"
     },
     "2027-07-16_2027-07-25": {
-     "prix": 731,
+     "prix": 732,
      "compagnie": "Air Transat + Porter Airlines",
      "escales": 1,
      "duree": 821,
@@ -706,7 +706,7 @@
      },
      "options": [
       {
-       "prix": 731,
+       "prix": 732,
        "compagnie": "Air Transat + Porter Airlines",
        "escales": 1,
        "duree": 821,
@@ -736,7 +736,7 @@
           "In-seat power & USB outlets",
           "On-demand video"
          ],
-         "retards": true
+         "retards": false
         },
         {
          "de": "YYZ",
@@ -763,7 +763,73 @@
          "duree": 125,
          "nuit": false
         }
-       ]
+       ],
+       "retours": {
+        "prix": 732,
+        "vu": "2026-12-31T16:08:13.567Z",
+        "choix": [
+         {
+          "prix": 732,
+          "compagnie": "Porter Airlines + Air Transat",
+          "escales": 1,
+          "duree": 885,
+          "de": "FLL",
+          "vers": "CDG",
+          "depart": "2027-07-25 13:45",
+          "arrivee": "2027-07-26 10:30",
+          "co2": {
+           "kg": 636,
+           "ecart": -1
+          },
+          "valise": "payante",
+          "nonRemboursable": false,
+          "vols": [
+           {
+            "de": "FLL",
+            "vers": "YYZ",
+            "depart": "2027-07-25 13:45",
+            "arrivee": "2027-07-25 17:02",
+            "duree": 197,
+            "compagnie": "Porter Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/PD.png",
+            "numero": "PD 502",
+            "avion": "Embraer 195 E2",
+            "jambes": "76 cm",
+            "services": [
+             "Free Wi-Fi",
+             "In-seat power outlet"
+            ],
+            "retards": true
+           },
+           {
+            "de": "YYZ",
+            "vers": "CDG",
+            "depart": "2027-07-25 21:05",
+            "arrivee": "2027-07-26 10:30",
+            "duree": 445,
+            "compagnie": "Air Transat",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/TS.png",
+            "numero": "TS 188",
+            "avion": "Airbus A321neo",
+            "jambes": "79 cm",
+            "services": [
+             "In-seat power & USB outlets",
+             "On-demand video"
+            ],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "YYZ",
+            "nom": "Aéroport international Pearson Toronto",
+            "duree": 243,
+            "nuit": false
+           }
+          ]
+         }
+        ]
+       }
       },
       {
        "prix": 836,
@@ -867,7 +933,7 @@
       830
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-16+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T19:46:56.363Z"
+     "vu": "2026-12-31T16:08:13.567Z"
     },
     "2027-07-16_2027-07-26": {
      "prix": 746,
@@ -5623,7 +5689,7 @@
         "ecart": 4
        },
        "valise": "payante",
-       "nonRemboursable": false,
+       "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
@@ -5651,7 +5717,7 @@
       970
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-15+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T21:07:08.454Z"
+     "vu": "2026-12-31T16:08:13.567Z"
     },
     "2027-07-15_2027-07-26": {
      "prix": 808,
@@ -5959,7 +6025,7 @@
      "de": "CDG",
      "vers": "LAX",
      "direct": {
-      "prix": 1024,
+      "prix": 1025,
       "compagnie": "French bee",
       "escales": 0,
       "duree": 700,
@@ -6028,7 +6094,7 @@
        ]
       },
       {
-       "prix": 1024,
+       "prix": 1025,
        "compagnie": "French bee",
        "escales": 0,
        "duree": 700,
@@ -6067,7 +6133,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-16+through+2027-07-25&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-29T19:46:56.363Z"
+     "vu": "2026-12-31T16:08:13.567Z"
     },
     "2027-07-16_2027-07-26": {
      "prix": 815,
@@ -9186,62 +9252,66 @@
      "vu": "2026-12-30T16:10:00.998Z"
     },
     "2027-07-15_2027-07-29": {
-     "prix": 1113,
-     "compagnie": "Lufthansa + ANA",
+     "prix": 1167,
+     "compagnie": "ITA",
      "escales": 1,
-     "duree": 940,
+     "duree": 945,
      "de": "CDG",
      "vers": "HND",
      "direct": {
-      "prix": 1589,
-      "compagnie": "JAL",
+      "prix": 1471,
+      "compagnie": "ANA",
       "escales": 0,
-      "duree": 835,
+      "duree": 815,
       "de": "CDG",
       "vers": "HND"
      },
      "options": [
       {
-       "prix": 1113,
-       "compagnie": "Lufthansa + ANA",
+       "prix": 1167,
+       "compagnie": "ITA",
        "escales": 1,
-       "duree": 940,
+       "duree": 945,
        "de": "CDG",
        "vers": "HND",
-       "depart": "2027-07-15 09:30",
-       "arrivee": "2027-07-16 08:10",
+       "depart": "2027-07-15 11:40",
+       "arrivee": "2027-07-16 10:25",
        "co2": {
-        "kg": 827,
-        "ecart": -4
+        "kg": 878,
+        "ecart": 2
        },
-       "valise": "payante",
-       "nonRemboursable": true,
+       "valise": "comprise",
+       "nonRemboursable": false,
        "vols": [
         {
          "de": "CDG",
-         "vers": "FRA",
-         "depart": "2027-07-15 09:30",
-         "arrivee": "2027-07-15 10:45",
-         "duree": 75,
-         "compagnie": "Lufthansa",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
-         "numero": "LH 1041",
-         "avion": "Airbus A320",
-         "jambes": "74 cm",
-         "services": [],
+         "vers": "FCO",
+         "depart": "2027-07-15 11:40",
+         "arrivee": "2027-07-15 13:45",
+         "duree": 125,
+         "compagnie": "ITA",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
+         "numero": "AZ 319",
+         "avion": "Airbus A321neo",
+         "jambes": "79 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
          "retards": false
         },
         {
-         "de": "FRA",
+         "de": "FCO",
          "vers": "HND",
-         "depart": "2027-07-15 12:10",
-         "arrivee": "2027-07-16 08:10",
-         "duree": 780,
-         "compagnie": "ANA",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
-         "numero": "NH 204",
-         "avion": "Boeing 787",
-         "jambes": "86 cm",
+         "depart": "2027-07-15 14:55",
+         "arrivee": "2027-07-16 10:25",
+         "duree": 750,
+         "compagnie": "ITA",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
+         "numero": "AZ 792",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
          "services": [
           "Wi-Fi for a fee",
           "In-seat power & USB outlets",
@@ -9252,31 +9322,31 @@
        ],
        "correspondances": [
         {
-         "id": "FRA",
-         "nom": "Aéroport de Francfort",
-         "duree": 85,
+         "id": "FCO",
+         "nom": "Aéroport Léonard-de-Vinci de Rome Fiumicino",
+         "duree": 70,
          "nuit": false
         }
        ],
        "retours": {
-        "prix": 1113,
-        "vu": "2026-12-29T21:07:08.454Z",
+        "prix": 1167,
+        "vu": "2026-12-31T16:08:13.567Z",
         "choix": [
          {
-          "prix": 1133,
+          "prix": 1167,
           "compagnie": "ITA",
           "escales": 1,
-          "duree": 1910,
+          "duree": 1095,
           "de": "HND",
           "vers": "CDG",
           "depart": "2027-07-29 12:25",
-          "arrivee": "2027-07-30 13:15",
+          "arrivee": "2027-07-29 23:40",
           "co2": {
            "kg": 989,
            "ecart": -8
           },
           "valise": "comprise",
-          "nonRemboursable": true,
+          "nonRemboursable": false,
           "vols": [
            {
             "de": "HND",
@@ -9299,12 +9369,12 @@
            {
             "de": "FCO",
             "vers": "CDG",
-            "depart": "2027-07-30 11:00",
-            "arrivee": "2027-07-30 13:15",
-            "duree": 135,
+            "depart": "2027-07-29 21:30",
+            "arrivee": "2027-07-29 23:40",
+            "duree": 130,
             "compagnie": "ITA",
             "logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
-            "numero": "AZ 318",
+            "numero": "AZ 332",
             "avion": "Airbus A320neo",
             "jambes": "74 cm",
             "services": [
@@ -9319,74 +9389,13 @@
            {
             "id": "FCO",
             "nom": "Aéroport Léonard-de-Vinci de Rome Fiumicino",
-            "duree": 890,
+            "duree": 80,
             "nuit": false
            }
           ]
          },
          {
-          "prix": 1196,
-          "compagnie": "Lufthansa",
-          "escales": 1,
-          "duree": 1065,
-          "de": "HND",
-          "vers": "CDG",
-          "depart": "2027-07-29 09:35",
-          "arrivee": "2027-07-29 20:20",
-          "co2": {
-           "kg": 986,
-           "ecart": -8
-          },
-          "valise": "comprise",
-          "nonRemboursable": true,
-          "vols": [
-           {
-            "de": "HND",
-            "vers": "MUC",
-            "depart": "2027-07-29 09:35",
-            "arrivee": "2027-07-29 16:55",
-            "duree": 860,
-            "compagnie": "Lufthansa",
-            "logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
-            "numero": "LH 715",
-            "avion": "Airbus A350",
-            "jambes": "79 cm",
-            "services": [
-             "Wi-Fi for a fee",
-             "In-seat USB outlet",
-             "On-demand video"
-            ],
-            "retards": false
-           },
-           {
-            "de": "MUC",
-            "vers": "CDG",
-            "depart": "2027-07-29 18:40",
-            "arrivee": "2027-07-29 20:20",
-            "duree": 100,
-            "compagnie": "Lufthansa",
-            "logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
-            "numero": "LH 2236",
-            "avion": "Airbus A320",
-            "jambes": "74 cm",
-            "services": [
-             "Wi-Fi for a fee",
-             "In-seat USB outlet"
-            ],
-            "retards": false
-           }
-          ],
-          "correspondances": [
-           {
-            "id": "MUC",
-            "nom": "Aéroport Franz-Josef-Strauss de Munich",
-            "duree": 105,
-            "nuit": false
-           }
-          ]
-         },
-         {
-          "prix": 1468,
+          "prix": 1525,
           "compagnie": "ANA",
           "escales": 0,
           "duree": 875,
@@ -9399,7 +9408,7 @@
            "ecart": -19
           },
           "valise": "comprise",
-          "nonRemboursable": false,
+          "nonRemboursable": true,
           "vols": [
            {
             "de": "HND",
@@ -9484,33 +9493,34 @@
        ]
       },
       {
-       "prix": 1589,
-       "compagnie": "JAL",
+       "prix": 1471,
+       "compagnie": "ANA",
        "escales": 0,
-       "duree": 835,
+       "duree": 815,
        "de": "CDG",
        "vers": "HND",
-       "depart": "2027-07-15 20:25",
-       "arrivee": "2027-07-16 17:20",
+       "depart": "2027-07-15 19:20",
+       "arrivee": "2027-07-16 15:55",
        "co2": {
-        "kg": 969,
-        "ecart": 13
+        "kg": 1196,
+        "ecart": 39
        },
-       "valise": "payante",
+       "valise": "comprise",
        "nonRemboursable": true,
        "vols": [
         {
          "de": "CDG",
          "vers": "HND",
-         "depart": "2027-07-15 20:25",
-         "arrivee": "2027-07-16 17:20",
-         "duree": 835,
-         "compagnie": "JAL",
-         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JL.png",
-         "numero": "JL 46",
-         "avion": "Airbus A350",
-         "jambes": "84 cm",
+         "depart": "2027-07-15 19:20",
+         "arrivee": "2027-07-16 15:55",
+         "duree": 815,
+         "compagnie": "ANA",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
+         "numero": "NH 216",
+         "avion": "Boeing 787",
+         "jambes": null,
          "services": [
+          "Extra reclining seat",
           "Wi-Fi for a fee",
           "In-seat power & USB outlets",
           "On-demand video"
@@ -9518,10 +9528,171 @@
          "retards": false
         }
        ],
-       "correspondances": []
+       "correspondances": [],
+       "retours": {
+        "prix": 1471,
+        "vu": "2026-12-31T16:08:13.567Z",
+        "choix": [
+         {
+          "prix": 1471,
+          "compagnie": "ANA + Lufthansa",
+          "escales": 1,
+          "duree": 1195,
+          "de": "HND",
+          "vers": "CDG",
+          "depart": "2027-07-29 09:40",
+          "arrivee": "2027-07-29 22:35",
+          "co2": {
+           "kg": 929,
+           "ecart": -14
+          },
+          "valise": "comprise",
+          "nonRemboursable": true,
+          "vols": [
+           {
+            "de": "HND",
+            "vers": "FRA",
+            "depart": "2027-07-29 09:40",
+            "arrivee": "2027-07-29 17:25",
+            "duree": 885,
+            "compagnie": "ANA",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
+            "numero": "NH 223",
+            "avion": "Boeing 787",
+            "jambes": "86 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat power & USB outlets",
+             "On-demand video"
+            ],
+            "retards": false
+           },
+           {
+            "de": "FRA",
+            "vers": "CDG",
+            "depart": "2027-07-29 21:20",
+            "arrivee": "2027-07-29 22:35",
+            "duree": 75,
+            "compagnie": "Lufthansa",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
+            "numero": "LH 1052",
+            "avion": "Airbus A320",
+            "jambes": "76 cm",
+            "services": [],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "FRA",
+            "nom": "Aéroport de Francfort",
+            "duree": 235,
+            "nuit": false
+           }
+          ]
+         },
+         {
+          "prix": 1556,
+          "compagnie": "ANA + Austrian",
+          "escales": 1,
+          "duree": 1040,
+          "de": "HND",
+          "vers": "CDG",
+          "depart": "2027-07-29 22:45",
+          "arrivee": "2027-07-30 09:05",
+          "co2": {
+           "kg": 1181,
+           "ecart": 10
+          },
+          "valise": "comprise",
+          "nonRemboursable": true,
+          "vols": [
+           {
+            "de": "HND",
+            "vers": "VIE",
+            "depart": "2027-07-29 22:45",
+            "arrivee": "2027-07-30 06:20",
+            "duree": 875,
+            "compagnie": "ANA",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
+            "numero": "NH 205",
+            "avion": "Boeing 787",
+            "jambes": "86 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat power & USB outlets",
+             "On-demand video"
+            ],
+            "retards": false
+           },
+           {
+            "de": "VIE",
+            "vers": "CDG",
+            "depart": "2027-07-30 07:05",
+            "arrivee": "2027-07-30 09:05",
+            "duree": 120,
+            "compagnie": "Austrian",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/OS.png",
+            "numero": "OS 361",
+            "avion": "Airbus A320",
+            "jambes": "71 cm",
+            "services": [
+             "In-seat USB outlet"
+            ],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "VIE",
+            "nom": "Aéroport de Vienne",
+            "duree": 45,
+            "nuit": false
+           }
+          ]
+         },
+         {
+          "prix": 1716,
+          "compagnie": "ANA",
+          "escales": 0,
+          "duree": 875,
+          "de": "HND",
+          "vers": "CDG",
+          "depart": "2027-07-29 09:35",
+          "arrivee": "2027-07-29 17:10",
+          "co2": {
+           "kg": 869,
+           "ecart": -19
+          },
+          "valise": "comprise",
+          "nonRemboursable": false,
+          "vols": [
+           {
+            "de": "HND",
+            "vers": "CDG",
+            "depart": "2027-07-29 09:35",
+            "arrivee": "2027-07-29 17:10",
+            "duree": 875,
+            "compagnie": "ANA",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/NH.png",
+            "numero": "NH 215",
+            "avion": "Boeing 787",
+            "jambes": "86 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat power & USB outlets",
+             "On-demand video"
+            ],
+            "retards": false
+           }
+          ],
+          "correspondances": []
+         }
+        ]
+       }
       },
       {
-       "prix": 1663,
+       "prix": 1484,
        "compagnie": "Air France",
        "escales": 0,
        "duree": 790,
@@ -9557,9 +9728,12 @@
        "correspondances": []
       }
      ],
-     "habituel": null,
+     "habituel": [
+      1100,
+      1350
+     ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjlqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-29T21:07:08.454Z"
+     "vu": "2026-12-31T16:08:13.567Z"
     },
     "2027-07-15_2027-07-30": {
      "prix": 1063,
@@ -10206,14 +10380,14 @@
      "vu": "2026-12-31T05:17:01.190Z"
     },
     "2027-07-16_2027-07-31": {
-     "prix": 1186,
+     "prix": 1226,
      "compagnie": "Scandinavian Airlines",
      "escales": 1,
      "duree": 905,
      "de": "CDG",
      "vers": "HND",
      "direct": {
-      "prix": 1667,
+      "prix": 1747,
       "compagnie": "ANA",
       "escales": 0,
       "duree": 815,
@@ -10222,7 +10396,7 @@
      },
      "options": [
       {
-       "prix": 1186,
+       "prix": 1226,
        "compagnie": "Scandinavian Airlines",
        "escales": 1,
        "duree": 905,
@@ -10280,7 +10454,7 @@
        ]
       },
       {
-       "prix": 1667,
+       "prix": 1747,
        "compagnie": "ANA",
        "escales": 0,
        "duree": 815,
@@ -10315,6 +10489,42 @@
         }
        ],
        "correspondances": []
+      },
+      {
+       "prix": 1783,
+       "compagnie": "Air France",
+       "escales": 0,
+       "duree": 790,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-16 09:45",
+       "arrivee": "2027-07-17 05:55",
+       "co2": {
+        "kg": 728,
+        "ecart": -15
+       },
+       "valise": "payante",
+       "nonRemboursable": true,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-16 09:45",
+         "arrivee": "2027-07-17 05:55",
+         "duree": 790,
+         "compagnie": "Air France",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+         "numero": "AF 186",
+         "avion": "Airbus A350",
+         "jambes": "79 cm",
+         "services": [
+          "In-seat USB outlet",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
       }
      ],
      "habituel": [
@@ -10322,7 +10532,7 @@
       1350
      ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMzFqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-29T22:35:24.410Z"
+     "vu": "2026-12-31T16:08:13.567Z"
     },
     "2027-07-17_2027-07-30": {
      "prix": 1226,
