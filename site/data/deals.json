@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T16:06:27.001Z",
+ "maj": "2027-01-02T05:04:51.168Z",
  "reglages": {
   "fenetre": {
    "debut": "2027-07-15",
@@ -18,7 +18,7 @@
     "Miami",
     "Los Angeles"
    ],
-   "reste": 118,
+   "reste": 116,
    "renouvellement": "2027-01-28"
   },
   {
@@ -27,7 +27,7 @@
     "les retours",
     "les logements"
    ],
-   "reste": 182,
+   "reste": 177,
    "renouvellement": "2027-01-29"
   }
  ],
@@ -1951,14 +1951,14 @@
      "vu": "2026-12-29T18:38:10.813Z"
     },
     "2027-07-17_2027-07-29": {
-     "prix": 580,
+     "prix": 582,
      "compagnie": "Air Serbia",
      "escales": 1,
      "duree": 1615,
      "de": "CDG",
      "vers": "MIA",
      "direct": {
-      "prix": 788,
+      "prix": 790,
       "compagnie": "French bee",
       "escales": 0,
       "duree": 590,
@@ -1967,7 +1967,7 @@
      },
      "options": [
       {
-       "prix": 580,
+       "prix": 582,
        "compagnie": "Air Serbia",
        "escales": 1,
        "duree": 1615,
@@ -2023,11 +2023,11 @@
         }
        ],
        "retours": {
-        "prix": 580,
-        "vu": "2026-12-31T05:17:01.190Z",
+        "prix": 582,
+        "vu": "2027-01-02T05:04:51.168Z",
         "choix": [
          {
-          "prix": 580,
+          "prix": 582,
           "compagnie": "Air Serbia",
           "escales": 1,
           "duree": 915,
@@ -2071,7 +2071,7 @@
             "avion": "Airbus A319",
             "jambes": "76 cm",
             "services": [],
-            "retards": true
+            "retards": false
            }
           ],
           "correspondances": [
@@ -2087,7 +2087,7 @@
        }
       },
       {
-       "prix": 709,
+       "prix": 710,
        "compagnie": "Tap Air Portugal",
        "escales": 1,
        "duree": 1400,
@@ -2145,7 +2145,7 @@
        ]
       },
       {
-       "prix": 788,
+       "prix": 790,
        "compagnie": "French bee",
        "escales": 0,
        "duree": 590,
@@ -2154,7 +2154,7 @@
        "depart": "2027-07-17 17:00",
        "arrivee": "2027-07-17 20:50",
        "co2": {
-        "kg": 589,
+        "kg": 588,
         "ecart": -10
        },
        "valise": "payante",
@@ -2187,7 +2187,7 @@
       870
      ],
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Miami+on+2027-07-17+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-31T05:17:01.190Z"
+     "vu": "2027-01-02T05:04:51.168Z"
     },
     "2027-07-18_2027-07-27": {
      "prix": 785,
@@ -5047,6 +5047,10 @@
     {
      "jour": "2027-01-01",
      "prix": 580
+    },
+    {
+     "jour": "2027-01-02",
+     "prix": 582
     }
    ],
    "suivi": {
@@ -6884,14 +6888,14 @@
      "vu": "2026-12-29T18:38:10.813Z"
     },
     "2027-07-17_2027-07-29": {
-     "prix": 822,
+     "prix": 810,
      "compagnie": "Aer Lingus",
      "escales": 1,
      "duree": 860,
      "de": "CDG",
      "vers": "LAX",
      "direct": {
-      "prix": 1152,
+      "prix": 1154,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 695,
@@ -6900,7 +6904,7 @@
      },
      "options": [
       {
-       "prix": 822,
+       "prix": 810,
        "compagnie": "Aer Lingus",
        "escales": 1,
        "duree": 860,
@@ -6960,7 +6964,7 @@
        ]
       },
       {
-       "prix": 1152,
+       "prix": 1154,
        "compagnie": "Air France",
        "escales": 0,
        "duree": 695,
@@ -6998,7 +7002,7 @@
      ],
      "habituel": null,
      "lien": "https://www.google.com/travel/flights?q=Flights+from+Paris+to+Los+Angeles+on+2027-07-17+through+2027-07-29&curr=EUR&hl=fr&gl=fr",
-     "vu": "2026-12-31T05:17:01.190Z"
+     "vu": "2027-01-02T05:04:51.168Z"
     },
     "2027-07-18_2027-07-27": {
      "prix": 897,
@@ -8716,6 +8720,10 @@
     {
      "jour": "2027-01-01",
      "prix": 808
+    },
+    {
+     "jour": "2027-01-02",
+     "prix": 808
     }
    ],
    "suivi": {
@@ -9156,23 +9164,23 @@
    },
    "paires": {
     "2027-07-15_2027-07-28": {
-     "prix": 1186,
+     "prix": 1136,
      "compagnie": "Scandinavian Airlines",
      "escales": 1,
      "duree": 905,
      "de": "CDG",
      "vers": "HND",
      "direct": {
-      "prix": 1615,
-      "compagnie": "Air France",
+      "prix": 1475,
+      "compagnie": "JAL",
       "escales": 0,
-      "duree": 790,
+      "duree": 835,
       "de": "CDG",
       "vers": "HND"
      },
      "options": [
       {
-       "prix": 1186,
+       "prix": 1136,
        "compagnie": "Scandinavian Airlines",
        "escales": 1,
        "duree": 905,
@@ -9182,7 +9190,7 @@
        "arrivee": "2027-07-16 07:55",
        "co2": {
         "kg": 927,
-        "ecart": 8
+        "ecart": 6
        },
        "valise": "payante",
        "nonRemboursable": true,
@@ -9227,10 +9235,169 @@
          "duree": 65,
          "nuit": false
         }
-       ]
+       ],
+       "retours": {
+        "prix": 1136,
+        "vu": "2027-01-02T05:04:51.168Z",
+        "choix": [
+         {
+          "prix": 1136,
+          "compagnie": "Scandinavian Airlines",
+          "escales": 1,
+          "duree": 1740,
+          "de": "HND",
+          "vers": "CDG",
+          "depart": "2027-07-28 11:05",
+          "arrivee": "2027-07-29 09:05",
+          "co2": {
+           "kg": 997,
+           "ecart": -7
+          },
+          "valise": "payante",
+          "nonRemboursable": true,
+          "vols": [
+           {
+            "de": "HND",
+            "vers": "CPH",
+            "depart": "2027-07-28 11:05",
+            "arrivee": "2027-07-28 17:30",
+            "duree": 805,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 984",
+            "avion": "Airbus A350",
+            "jambes": "79 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat USB outlet",
+             "On-demand video"
+            ],
+            "retards": false
+           },
+           {
+            "de": "CPH",
+            "vers": "CDG",
+            "depart": "2027-07-29 07:00",
+            "arrivee": "2027-07-29 09:05",
+            "duree": 125,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 563",
+            "avion": "Canadair RJ 900",
+            "jambes": "79 cm",
+            "services": [],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "CPH",
+            "nom": "Aéroport de Copenhague",
+            "duree": 810,
+            "nuit": false
+           }
+          ]
+         },
+         {
+          "prix": 1274,
+          "compagnie": "Scandinavian Airlines",
+          "escales": 1,
+          "duree": 1000,
+          "de": "HND",
+          "vers": "CDG",
+          "depart": "2027-07-28 11:05",
+          "arrivee": "2027-07-28 20:45",
+          "co2": {
+           "kg": 989,
+           "ecart": -8
+          },
+          "valise": "payante",
+          "nonRemboursable": true,
+          "vols": [
+           {
+            "de": "HND",
+            "vers": "CPH",
+            "depart": "2027-07-28 11:05",
+            "arrivee": "2027-07-28 17:30",
+            "duree": 805,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 984",
+            "avion": "Airbus A350",
+            "jambes": "79 cm",
+            "services": [
+             "Wi-Fi for a fee",
+             "In-seat USB outlet",
+             "On-demand video"
+            ],
+            "retards": false
+           },
+           {
+            "de": "CPH",
+            "vers": "CDG",
+            "depart": "2027-07-28 18:45",
+            "arrivee": "2027-07-28 20:45",
+            "duree": 120,
+            "compagnie": "Scandinavian Airlines",
+            "logo": "https://www.gstatic.com/flights/airline_logos/70px/SK.png",
+            "numero": "SK 559",
+            "avion": "Canadair RJ 900",
+            "jambes": "79 cm",
+            "services": [],
+            "retards": false
+           }
+          ],
+          "correspondances": [
+           {
+            "id": "CPH",
+            "nom": "Aéroport de Copenhague",
+            "duree": 75,
+            "nuit": false
+           }
+          ]
+         }
+        ]
+       }
       },
       {
-       "prix": 1615,
+       "prix": 1475,
+       "compagnie": "JAL",
+       "escales": 0,
+       "duree": 835,
+       "de": "CDG",
+       "vers": "HND",
+       "depart": "2027-07-15 20:25",
+       "arrivee": "2027-07-16 17:20",
+       "co2": {
+        "kg": 969,
+        "ecart": 10
+       },
+       "valise": "comprise",
+       "nonRemboursable": false,
+       "vols": [
+        {
+         "de": "CDG",
+         "vers": "HND",
+         "depart": "2027-07-15 20:25",
+         "arrivee": "2027-07-16 17:20",
+         "duree": 835,
+         "compagnie": "JAL",
+         "logo": "https://www.gstatic.com/flights/airline_logos/70px/JL.png",
+         "numero": "JL 46",
+         "avion": "Airbus A350",
+         "jambes": "84 cm",
+         "services": [
+          "Wi-Fi for a fee",
+          "In-seat power & USB outlets",
+          "On-demand video"
+         ],
+         "retards": false
+        }
+       ],
+       "correspondances": []
+      },
+      {
+       "prix": 1525,
        "compagnie": "Air France",
        "escales": 0,
        "duree": 790,
@@ -9240,7 +9407,7 @@
        "arrivee": "2027-07-16 05:55",
        "co2": {
         "kg": 728,
-        "ecart": -15
+        "ecart": -17
        },
        "valise": "payante",
        "nonRemboursable": true,
@@ -9271,7 +9438,7 @@
       1350
      ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjhqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-30T16:10:00.998Z"
+     "vu": "2027-01-02T05:04:51.168Z"
     },
     "2027-07-15_2027-07-29": {
      "prix": 1167,
@@ -10127,14 +10294,14 @@
      "vu": "2027-01-01T05:19:13.067Z"
     },
     "2027-07-16_2027-07-29": {
-     "prix": 1146,
+     "prix": 1186,
      "compagnie": "Scandinavian Airlines",
      "escales": 1,
      "duree": 905,
      "de": "CDG",
      "vers": "HND",
      "direct": {
-      "prix": 1563,
+      "prix": 1526,
       "compagnie": "Air France",
       "escales": 0,
       "duree": 790,
@@ -10143,7 +10310,7 @@
      },
      "options": [
       {
-       "prix": 1146,
+       "prix": 1186,
        "compagnie": "Scandinavian Airlines",
        "escales": 1,
        "duree": 905,
@@ -10153,7 +10320,7 @@
        "arrivee": "2027-07-17 07:55",
        "co2": {
         "kg": 927,
-        "ecart": 8
+        "ecart": 6
        },
        "valise": "payante",
        "nonRemboursable": true,
@@ -10200,11 +10367,11 @@
         }
        ],
        "retours": {
-        "prix": 1146,
-        "vu": "2026-12-29T20:57:18.522Z",
+        "prix": 1186,
+        "vu": "2027-01-02T05:04:51.168Z",
         "choix": [
          {
-          "prix": 1146,
+          "prix": 1186,
           "compagnie": "Scandinavian Airlines",
           "escales": 1,
           "duree": 1740,
@@ -10262,7 +10429,7 @@
           ]
          },
          {
-          "prix": 1186,
+          "prix": 1226,
           "compagnie": "Scandinavian Airlines",
           "escales": 1,
           "duree": 1000,
@@ -10323,7 +10490,7 @@
        }
       },
       {
-       "prix": 1563,
+       "prix": 1526,
        "compagnie": "Air France",
        "escales": 0,
        "duree": 790,
@@ -10333,7 +10500,7 @@
        "arrivee": "2027-07-17 05:55",
        "co2": {
         "kg": 728,
-        "ecart": -15
+        "ecart": -17
        },
        "valise": "payante",
        "nonRemboursable": true,
@@ -10364,7 +10531,7 @@
       1350
      ],
      "lien": "https://www.google.com/travel/flights?hl=fr&gl=fr&curr=EUR&tfs=CBwQAhowEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgcIARIDSE5EcgcIARIDTlJUGjASCjIwMjctMDctMjlqBwgBEgNITkRqBwgBEgNOUlRyBwgBEgNDREdyBwgBEgNPUllAAUgBcAGYAQE&tfu=EgIIAg",
-     "vu": "2026-12-31T05:17:01.190Z"
+     "vu": "2027-01-02T05:04:51.168Z"
     },
     "2027-07-16_2027-07-30": {
      "prix": 1186,
@@ -11692,11 +11859,15 @@
     {
      "jour": "2027-01-01",
      "prix": 1146
+    },
+    {
+     "jour": "2027-01-02",
+     "prix": 1136
     }
    ],
    "suivi": {
-    "cle": "2027-07-15_2027-07-30",
-    "vu": "2026-12-30T16:10:00.998Z",
+    "cle": "2027-07-15_2027-07-28",
+    "vu": "2027-01-02T05:04:51.168Z",
     "prix": []
    },
    "quartiers": [
@@ -11924,40 +12095,6 @@
    "vu": "2026-12-30T05:17:08.190Z"
   },
   {
-   "ville": "Amman",
-   "pays": "Jordanie",
-   "prix": 247,
-   "prixMoyen": 612,
-   "remise": 60,
-   "depart": "2027-07-15",
-   "retour": "2027-07-28",
-   "de": "CDG",
-   "vers": "AMM",
-   "escales": 1,
-   "duree": 865,
-   "compagnie": "TAROM",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM3emYaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzBjN3pmcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVEFhQ3dqbndBRVFBaG9EUlZWU09EaHczYzBC&curr=EUR&hl=fr&gl=FR&gsas=1",
-   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSn7xaj4LU-wv31lI8xCCylFBi-GmbiaN1a7rymq-6IPwoOf4rWyD3SvhHhnoYkXA9YsvS8dQ",
-   "vu": "2026-12-28T23:21:49.368Z"
-  },
-  {
-   "ville": "Alghero",
-   "pays": "Italie",
-   "prix": 81,
-   "prixMoyen": 195,
-   "remise": 59,
-   "depart": "2027-07-16",
-   "retour": "2027-07-23",
-   "de": "ORY",
-   "vers": "AHO",
-   "escales": 0,
-   "duree": 110,
-   "compagnie": "Volotea",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNjbjUaLBIKMjAyNy0wNy0yM2oMCAISCC9tLzBjY241cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVEVhQ2dqUlBoQUNHZ05GVlZJNE9IRHFRZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
-   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcThxdmup56LyPpv-p7fU9leo8yIkOkWoXHtfOo3a8x7jhy-NBm2FrxaMQBNC4iQPP3oFD2fFQ",
-   "vu": "2026-12-28T23:21:49.368Z"
-  },
-  {
    "ville": "Alghero",
    "pays": "Italie",
    "prix": 81,
@@ -11992,6 +12129,23 @@
    "vu": "2026-12-31T05:17:01.190Z"
   },
   {
+   "ville": "Alghero",
+   "pays": "Italie",
+   "prix": 81,
+   "prixMoyen": 195,
+   "remise": 59,
+   "depart": "2027-07-16",
+   "retour": "2027-07-23",
+   "de": "ORY",
+   "vers": "AHO",
+   "escales": 0,
+   "duree": 110,
+   "compagnie": "Volotea",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNjbjUaLBIKMjAyNy0wNy0yM2oMCAISCC9tLzBjY241cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVEFhQ2dqUlBoQUNHZ05GVlZJNE9IQ1FRZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcThxdmup56LyPpv-p7fU9leo8yIkOkWoXHtfOo3a8x7jhy-NBm2FrxaMQBNC4iQPP3oFD2fFQ",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
    "ville": "Amman",
    "pays": "Jordanie",
    "prix": 257,
@@ -12009,6 +12163,23 @@
    "vu": "2026-12-31T05:17:01.190Z"
   },
   {
+   "ville": "Amman",
+   "pays": "Jordanie",
+   "prix": 275,
+   "prixMoyen": 612,
+   "remise": 55,
+   "depart": "2027-07-15",
+   "retour": "2027-07-28",
+   "de": "CDG",
+   "vers": "AMM",
+   "escales": 1,
+   "duree": 400,
+   "compagnie": "TAROM",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM3emYaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzBjN3pmcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVEVhQ3dqUzFnRVFBaG9EUlZWU09EaHd6dUlC&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSn7xaj4LU-wv31lI8xCCylFBi-GmbiaN1a7rymq-6IPwoOf4rWyD3SvhHhnoYkXA9YsvS8dQ",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
    "ville": "Saint-Jacques-de-Compostelle",
    "pays": "Espagne",
    "prix": 116,
@@ -12024,23 +12195,6 @@
    "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZ3cjkaLBIKMjAyNy0wNy0yOWoMCAISCC9tLzA2d3I5cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTkVocVoxTjNUbmRJWm5kQlEzbzRVa0ZDUnkwdExTMHRMUzB0YjJ0aWFITXhORUZCUVVGQlIzTXdhemxWU2toc1prMUJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVElhQ2dqR1doQUNHZ05GVlZJNE9IQ1ZZQT09&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRFUeL9UTvUHJjCS4c4ukq8WCMPh0QlcujJvFUpp6AZPD7DgNxT9vSZuKppKIAYbOLOiTbnXg",
    "vu": "2026-12-30T05:17:08.190Z"
-  },
-  {
-   "ville": "Ajaccio",
-   "pays": "France",
-   "prix": 143,
-   "prixMoyen": 287,
-   "remise": 50,
-   "depart": "2027-07-15",
-   "retour": "2027-07-22",
-   "de": "CDG",
-   "vers": "AJA",
-   "escales": 0,
-   "duree": 105,
-   "compagnie": "easyJet",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhorEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgsIAhIHL20vMF95YxorEgoyMDI3LTA3LTIyagsIAhIHL20vMF95Y3IHCAESA0NER3IHCAESA09SWUABSAFSA0VVUnp8Q2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhKRVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJYUNnaUpieEFDR2dORlZWSTRPSERDZGc9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
-   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG75rS7j2eGa6ODSfG7wXqY25gtXZylp8p9EuTGNba1rrd8H6NY0I8xn_jV_hBOPnVvufLRw",
-   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
    "ville": "Ajaccio",
@@ -12089,9 +12243,26 @@
    "escales": 0,
    "duree": 120,
    "compagnie": "Vueling",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZ3cjkaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzA2d3I5cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVE1hQ2dqV1hSQUNHZ05GVlZJNE9IRDZZdz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZ3cjkaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzA2d3I5cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVElhQ2dqV1hSQUNHZ05GVlZJNE9IRHlZZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRFUeL9UTvUHJjCS4c4ukq8WCMPh0QlcujJvFUpp6AZPD7DgNxT9vSZuKppKIAYbOLOiTbnXg",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
+   "ville": "Ajaccio",
+   "pays": "France",
+   "prix": 150,
+   "prixMoyen": 287,
+   "remise": 48,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "CDG",
+   "vers": "AJA",
+   "escales": 0,
+   "duree": 105,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhorEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgsIAhIHL20vMF95YxorEgoyMDI3LTA3LTIyagsIAhIHL20vMF95Y3IHCAESA0NER3IHCAESA09SWUABSAFSA0VVUnp8Q2pSSVdYUm9XWEZGT1doNlFYTkJUek55TUZGQ1J5MHRMUzB0TFMwdExYZGlZbVpoT1VGQlFVRkJSM00wYUZoUlEyOURaRXRCRWhKRVpXRnNRMjl1YzNSeVlXbHVkSE13TFRNYUNnakZkQkFDR2dORlZWSTRPSENGZXc9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG75rS7j2eGa6ODSfG7wXqY25gtXZylp8p9EuTGNba1rrd8H6NY0I8xn_jV_hBOPnVvufLRw",
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Beyrouth",
@@ -12123,9 +12294,9 @@
    "escales": 0,
    "duree": 155,
    "compagnie": "",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM2MzAaLBIKMjAyNy0wNy0yM2oMCAISCC9tLzBjNjMwcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVFFhQ2dqNFZSQUNHZ05GVlZJNE9IRFpXdz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM2MzAaLBIKMjAyNy0wNy0yM2oMCAISCC9tLzBjNjMwcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVFFhQ2dqNFZSQUNHZ05GVlZJNE9IRGRXZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRBPN1rRlNJhR3QXTErxWlTsSM8ChIjnk-y7NiM19sd9cxPa14KHIo9yy6s-IgSEoL1DzWySA",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Beyrouth",
@@ -12213,6 +12384,40 @@
    "vu": "2026-12-28T23:21:49.368Z"
   },
   {
+   "ville": "Istanbul",
+   "pays": "Turquie",
+   "prix": 180,
+   "prixMoyen": 314,
+   "remise": 43,
+   "depart": "2027-07-16",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "IST",
+   "escales": 1,
+   "duree": 720,
+   "compagnie": "TAROM",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDk5NDltGi0SCjIwMjctMDctMjZqDQgCEgkvbS8wOTk0OW1yBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6fENqUklXWFJvV1hGRk9XaDZRWE5CVHpOeU1GRkNSeTB0TFMwdExTMHRMWGRpWW1aaE9VRkJRVUZCUjNNMGFGaFJRMjlEWkV0QkVoSkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xUVWFDd2pCakFFUUFob0RSVlZTT0Rod3JKUUI&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRDhRyDsjd3l0GmSDVb45k1B0KHAfcD7d5NwWaxt2DaTt73poVGGEnjrE6dkZTBcoeuojwUOA",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
+   "ville": "Beyrouth",
+   "pays": "Liban",
+   "prix": 331,
+   "prixMoyen": 579,
+   "remise": 43,
+   "depart": "2027-07-16",
+   "retour": "2027-07-29",
+   "de": "CDG",
+   "vers": "BEY",
+   "escales": 1,
+   "duree": 380,
+   "compagnie": "TAROM",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDlianYaLBIKMjAyNy0wNy0yOWoMCAISCC9tLzA5Ymp2cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVFlhQ3dqTWdnSVFBaG9EUlZWU09EaHdnWkVD&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTfm3higqk_zJ8ktj_lrkr9yqxJI3sRos2F0AQTvcVj8eRw9P36CCDOjxWKS5iSWUBm7v5hwLfFs8MVxIvof95o1-weWJjMmsY",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
    "ville": "Bamako",
    "pays": "Mali",
    "prix": 679,
@@ -12230,6 +12435,23 @@
    "vu": "2026-12-30T05:17:08.190Z"
   },
   {
+   "ville": "Bamako",
+   "pays": "Mali",
+   "prix": 680,
+   "prixMoyen": 1201,
+   "remise": 43,
+   "depart": "2027-07-17",
+   "retour": "2027-07-25",
+   "de": "ORY",
+   "vers": "BKO",
+   "escales": 1,
+   "duree": 580,
+   "compagnie": "Air Algerie",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGZuMTMaLBIKMjAyNy0wNy0yNWoMCAISCC9tLzBmbjEzcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVGNhQ3dqemtnUVFBaG9EUlZWU09EaHd2N0FF&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSRGJI1HFzyJwo9nGcB_4FmsGaNFLO6PcVb7wlk6afesX2SNiecNwOGDw_OhyTYa16t4IjQJw",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
    "ville": "Rome",
    "pays": "Italie",
    "prix": 104,
@@ -12242,9 +12464,9 @@
    "escales": 0,
    "duree": 120,
    "compagnie": "",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZjNjIaLBIKMjAyNy0wNy0yMmoMCAISCC9tLzA2YzYycgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVGdhQ2dpZ1VSQUNHZ05GVlZJNE9IRFpWZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZjNjIaLBIKMjAyNy0wNy0yMmoMCAISCC9tLzA2YzYycgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVGdhQ2dpZ1VSQUNHZ05GVlZJNE9IRGtWUT09&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcScASOozxOx1euXyACDScMAXZ4fIambssvcgHY3bV5W44xdiisNjChYUuxPbMz7mpHYad-b9Q",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Istanbul",
@@ -12327,9 +12549,9 @@
    "escales": 0,
    "duree": 100,
    "compagnie": "Transavia",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDFmNjIaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzAxZjYycgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVGthQ2dpY1NoQUNHZ05GVlZJNE9IQ1pUdz09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDFmNjIaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzAxZjYycgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVGthQ2dpY1NoQUNHZ05GVlZJNE9IQ3VUZz09&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGFmsjlp8_OfI0J2Jzq5joEFpHHwkcMfTE9UJxaX9S_VgLg-2cpMdtzPXyUyc96jfOiZN9wA",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Reykjavík",
@@ -12446,9 +12668,9 @@
    "escales": 0,
    "duree": 140,
    "compagnie": "Transavia",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDVzN255Gi0SCjIwMjctMDctMjJqDQgCEgkvbS8wNXM3bnlyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEV4R2dzSTJNd0JFQUlhQTBWVlVqZzRjTFRhQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDVzN255Gi0SCjIwMjctMDctMjJqDQgCEgkvbS8wNXM3bnlyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEV3R2dzSTJNd0JFQUlhQTBWVlVqZzRjSTNZQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTdU32ZAXJ0ZSoiC1vzxUYnCG-tj0sCzL-8Y-gjFOmqQTT84GWlIn9vK_DlTfVIt7ronlxjyg",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Brindisi",
@@ -12463,9 +12685,9 @@
    "escales": 0,
    "duree": 150,
    "compagnie": "Transavia",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDIydmwzGi0SCjIwMjctMDctMjJqDQgCEgkvbS8wMjJ2bDNyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6fENqUklNSFJTUzNKU1JIZzRla2xCUVRWR2NGRkNSeTB0TFMwdExXTm5ZMjUzTWkxdU1VRkJRVUZCUjNONU4zYzRSRGd0VUhsQkVoTkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xURXlHZ29JbkdNUUFob0RSVlZTT0Rodzcyaz0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDIydmwzGi0SCjIwMjctMDctMjJqDQgCEgkvbS8wMjJ2bDNyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6fENqUklXWFJvV1hGRk9XaDZRWE5CVHpOeU1GRkNSeTB0TFMwdExTMHRMWGRpWW1aaE9VRkJRVUZCUjNNMGFGaFJRMjlEWkV0QkVoTkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xURXhHZ29JbkdNUUFob0RSVlZTT0RodzRHZz0&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRdVwTq4VT84bMLNQVXkGFX5XNWaUURgJzEDaAE5pZBU0ZO8FOVupwlVFWNVzqcW_dMg_LOgA",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Athènes",
@@ -12514,9 +12736,9 @@
    "escales": 0,
    "duree": 215,
    "compagnie": "Transavia",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZmbGcaLBIKMjAyNy0wNy0zMGoMCAISCC9tLzA2ZmxncgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFekdnc0l5TWtCRUFJYUEwVlZVamc0Y0luWEFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZmbGcaLBIKMjAyNy0wNy0zMGoMCAISCC9tLzA2ZmxncgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSVdYUm9XWEZGT1doNlFYTkJUek55TUZGQ1J5MHRMUzB0TFMwdExYZGlZbVpoT1VGQlFVRkJSM00wYUZoUlEyOURaRXRCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFeUdnc0l5TWtCRUFJYUEwVlZVamc0Y09iVUFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTqnB6AXO1zobRMmgYUXvPJxrghHf8MW-U10tbG-KxTnZ2CaZcjGRMREC0A2n4VPEOrBW2HIg",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Annaba",
@@ -12531,9 +12753,9 @@
    "escales": 0,
    "duree": 135,
    "compagnie": "Air Algerie",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDRtN2ZoGi0SCjIwMjctMDctMjNqDQgCEgkvbS8wNG03ZmhyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUwR2dzSXFZc0NFQUlhQTBWVlVqZzRjSitkQWc9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDRtN2ZoGi0SCjIwMjctMDctMjNqDQgCEgkvbS8wNG03ZmhyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEV6R2dzSTVZc0NFQUlhQTBWVlVqZzRjTnlhQWc9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhC5DWHoEAKRiDwkBI0FE_qlxjXCscZ7W4_hEoe9KLRQGjn-TotomGhmpgLGC0MZ3nlqYZXg",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Belfast",
@@ -12565,9 +12787,9 @@
    "escales": 0,
    "duree": 135,
    "compagnie": "Wizz Air",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDgxbV8aLBIKMjAyNy0wNy0yNmoMCAISCC9tLzA4MW1fcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUxR2dvSWxuVVFBaG9EUlZWU09EaHdnMzA9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDgxbV8aLBIKMjAyNy0wNy0yNmoMCAISCC9tLzA4MW1fcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUwR2dvSWxuVVFBaG9EUlZWU09EaHcybnM9&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxBk40_LFLF9rF0OD-AHerjv0OFS8RF7l1ciBWPxQNMNDpSLEAQVuUIO5tF3w6jlv2ina3_A",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Béjaïa",
@@ -12599,9 +12821,9 @@
    "escales": 1,
    "duree": 1205,
    "compagnie": "Aegean",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDJzMnh5Gi0SCjIwMjctMDctMjZqDQgCEgkvbS8wMnMyeHlyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUyR2dzSTBjY0JFQUlhQTBWVlVqZzRjSUxWQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDJzMnh5Gi0SCjIwMjctMDctMjZqDQgCEgkvbS8wMnMyeHlyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUxR2dzSTBjY0JFQUlhQTBWVlVqZzRjT0xTQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSBu427hS4tlb45yq8J_rqgF82CO_HcIpzoyjsgAQ2u-GKe_3XWT4kTQBNs_YjUcAVxpRJS2g",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Saint-Jacques-de-Compostelle",
@@ -12638,6 +12860,23 @@
    "vu": "2026-12-28T23:21:49.368Z"
   },
   {
+   "ville": "Belfast",
+   "pays": "Royaume-Uni",
+   "prix": 152,
+   "prixMoyen": 226,
+   "remise": 33,
+   "depart": "2027-07-16",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "BFS",
+   "escales": 0,
+   "duree": 110,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDFsNjMaLBIKMjAyNy0wNy0yNmoMCAISCC9tLzAxbDYzcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUyR2dvSWxuWVFBaG9EUlZWU09EaHc0WHc9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5VvkZPuuy6syWrkkfjDOVQSBZxbFOaHNV4hl0tqkq-V_lbbuTO77kZHcQ-_t0pEFSPIc0nQ",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
    "ville": "Bodrum",
    "pays": "Turquie",
    "prix": 287,
@@ -12667,9 +12906,26 @@
    "escales": 0,
    "duree": 85,
    "compagnie": "easyJet",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNwNncaLBIKMjAyNy0wNy0yNmoMCAISCC9tLzBjcDZ3cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEU0R2dvSStGVVFBaG9EUlZWU09EaHcyVnM9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNwNncaLBIKMjAyNy0wNy0yNmoMCAISCC9tLzBjcDZ3cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUzR2dvSStGVVFBaG9EUlZWU09EaHczVm89&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI2wRo9MIgQfH8LU3NgZ_C4p_fJEuf2IuGUW87LkXJKF1eh2eKuIo84ATgc_SHvY8ns-8umw",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
+   "ville": "Palerme",
+   "pays": "Italie",
+   "prix": 119,
+   "prixMoyen": 174,
+   "remise": 32,
+   "depart": "2027-07-15",
+   "retour": "2027-07-22",
+   "de": "ORY",
+   "vers": "PMO",
+   "escales": 0,
+   "duree": 140,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDlweGMaLBIKMjAyNy0wNy0yMmoMCAISCC9tLzA5cHhjcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEU0R2dvSTJGd1FBaG9EUlZWU09EaHc3V0U9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS6dGqsZqtAJs9M-bmsZaQcV6bhXaYXZabLJIjGyE-uVZo8gJswSCzUdtes6nt5hoNERamasw",
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Athènes",
@@ -12689,6 +12945,23 @@
    "vu": "2026-12-30T05:17:08.190Z"
   },
   {
+   "ville": "Athènes",
+   "pays": "Grèce",
+   "prix": 156,
+   "prixMoyen": 227,
+   "remise": 32,
+   "depart": "2027-07-16",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "ATH",
+   "escales": 1,
+   "duree": 420,
+   "compagnie": "TAROM",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhorEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgsIAhIHL20vMG4yehorEgoyMDI3LTA3LTI2agsIAhIHL20vMG4yenIHCAESA0NER3IHCAESA09SWUABSAFSA0VVUnp8Q2pSSVdYUm9XWEZGT1doNlFYTkJUek55TUZGQ1J5MHRMUzB0TFMwdExYZGlZbVpoT1VGQlFVRkJSM00wYUZoUlEyOURaRXRCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFNUdnb0lzbmtRQWhvRFJWVlNPRGh3bElBQg&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRDMQHkndx9yw_uGrzXEQ0mMh_ZzUZ0-FYMUdBQQEnMRcA5tpGMmBhXCb0maHHKWvPFhfrGg",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
    "ville": "Reykjavík",
    "pays": "Islande",
    "prix": 268,
@@ -12704,6 +12977,23 @@
    "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTIyagcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDZmbGcaLBIKMjAyNy0wNy0zMGoMCAISCC9tLzA2ZmxncgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSVltaHdTVkZYYlRWb1kxbEJSRWxLTmtGQ1J5MHRMUzB0TFMwdExXOTVkM0F4TjBGQlFVRkJSM014TlZVMFEwUmxlVFJCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFeEdnc0lzTkVCRUFJYUEwVlZVamc0Y09mZEFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTqnB6AXO1zobRMmgYUXvPJxrghHf8MW-U10tbG-KxTnZ2CaZcjGRMREC0A2n4VPEOrBW2HIg",
    "vu": "2026-12-31T05:17:01.190Z"
+  },
+  {
+   "ville": "Milan",
+   "pays": "Italie",
+   "prix": 97,
+   "prixMoyen": 141,
+   "remise": 31,
+   "depart": "2027-07-15",
+   "retour": "2027-07-26",
+   "de": "ORY",
+   "vers": "LIN",
+   "escales": 0,
+   "duree": 85,
+   "compagnie": "easyJet",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDk0N2waLBIKMjAyNy0wNy0yNmoMCAISCC9tLzA5NDdscgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl3R2dvSWprc1FBaG9EUlZWU09EaHdwazg9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTectvfqwOsB3dQ6w_7jk6jkKkk-f8Ry2nupnZWjw_oltH9VS8D9xpaMg3lSFaUXKXcMSlqvg",
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Abidjan",
@@ -12740,23 +13030,6 @@
    "vu": "2026-12-28T23:21:49.368Z"
   },
   {
-   "ville": "Palerme",
-   "pays": "Italie",
-   "prix": 122,
-   "prixMoyen": 174,
-   "remise": 30,
-   "depart": "2027-07-15",
-   "retour": "2027-07-22",
-   "de": "ORY",
-   "vers": "PMO",
-   "escales": 0,
-   "duree": 140,
-   "compagnie": "",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDlweGMaLBIKMjAyNy0wNy0yMmoMCAISCC9tLzA5cHhjcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl3R2dvSXFGOFFBaG9EUlZWU09EaHcybVU9&curr=EUR&hl=fr&gl=FR&gsas=1",
-   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS6dGqsZqtAJs9M-bmsZaQcV6bhXaYXZabLJIjGyE-uVZo8gJswSCzUdtes6nt5hoNERamasw",
-   "vu": "2026-12-28T23:21:49.368Z"
-  },
-  {
    "ville": "Bari",
    "pays": "Italie",
    "prix": 130,
@@ -12786,9 +13059,9 @@
    "escales": 0,
    "duree": 135,
    "compagnie": "easyJet",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM2Nm0aLBIKMjAyNy0wNy0yNGoMCAISCC9tLzBjNjZtcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl4R2dvSTFtVVFBaG9EUlZWU09EaHd2bXc9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGM2Nm0aLBIKMjAyNy0wNy0yNGoMCAISCC9tLzBjNjZtcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl4R2dvSTFtVVFBaG9EUlZWU09EaHdyR3M9&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTdj1gA446zNKmArMZ3UKmsvroHz0TGyE40WfTU0vPHU4dTdNAdKZR5_WEO-CuITLKHxl2zgg",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Annaba",
@@ -12806,23 +13079,6 @@
    "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE4agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDRtN2ZoGi0SCjIwMjctMDctMjVqDQgCEgkvbS8wNG03ZmhyBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTkVocVoxTjNUbmRJWm5kQlEzbzRVa0ZDUnkwdExTMHRMUzB0YjJ0aWFITXhORUZCUVVGQlIzTXdhemxWU2toc1prMUJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEUxR2dzSXg2Y0NFQUlhQTBWVlVqZzRjUE81QWc9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhC5DWHoEAKRiDwkBI0FE_qlxjXCscZ7W4_hEoe9KLRQGjn-TotomGhmpgLGC0MZ3nlqYZXg",
    "vu": "2026-12-30T05:17:08.190Z"
-  },
-  {
-   "ville": "Milan",
-   "pays": "Italie",
-   "prix": 101,
-   "prixMoyen": 141,
-   "remise": 29,
-   "depart": "2027-07-15",
-   "retour": "2027-07-26",
-   "de": "ORY",
-   "vers": "LIN",
-   "escales": 0,
-   "duree": 85,
-   "compagnie": "easyJet",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDk0N2waLBIKMjAyNy0wNy0yNmoMCAISCC9tLzA5NDdscgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl5R2dvSW5rNFFBaG9EUlZWU09EaHd2Vk09&curr=EUR&hl=fr&gl=FR&gsas=1",
-   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTectvfqwOsB3dQ6w_7jk6jkKkk-f8Ry2nupnZWjw_oltH9VS8D9xpaMg3lSFaUXKXcMSlqvg",
-   "vu": "2026-12-28T23:21:49.368Z"
   },
   {
    "ville": "Rome",
@@ -12854,9 +13110,43 @@
    "escales": 0,
    "duree": 120,
    "compagnie": "Vueling",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGgzdHYaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzBoM3R2cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl6R2dvSTNsMFFBaG9EUlZWU09EaHdnbVE9&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGgzdHYaLBIKMjAyNy0wNy0yOGoMCAISCC9tLzBoM3R2cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEl5R2dvSTNsMFFBaG9EUlZWU09EaHcrMkk9&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ226EC7SA5FH8TZEmiOC6HjvFDAi1eebwZjFa3hpk_Q3htickrk9mLLusrpGZCMxSb_o3Wsw",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
+   "ville": "Bucarest",
+   "pays": "Roumanie",
+   "prix": 178,
+   "prixMoyen": 250,
+   "remise": 29,
+   "depart": "2027-07-15",
+   "retour": "2027-07-26",
+   "de": "CDG",
+   "vers": "OTP",
+   "escales": 1,
+   "duree": 335,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDk2Z20aLBIKMjAyNy0wNy0yNmoMCAISCC9tLzA5NmdtcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSVdYUm9XWEZGT1doNlFYTkJUek55TUZGQ1J5MHRMUzB0TFMwdExYZGlZbVpoT1VGQlFVRkJSM00wYUZoUlEyOURaRXRCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJekdnc0lpSXNCRUFJYUEwVlZVamc0Y09pU0FRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTMn32qxYXEsang-gZhJd1h-2GSeOKvFjLbBXC6Z2hB0FBvmNHYQJT3jHpMfFNUjTWjierDHQ",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
+   "ville": "Alger",
+   "pays": "Algérie",
+   "prix": 210,
+   "prixMoyen": 292,
+   "remise": 28,
+   "depart": "2027-07-16",
+   "retour": "2027-07-23",
+   "de": "ORY",
+   "vers": "ALG",
+   "escales": 2,
+   "duree": 1665,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhorEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgsIAhIHL20vMHJ0dhorEgoyMDI3LTA3LTIzagsIAhIHL20vMHJ0dnIHCAESA0NER3IHCAESA09SWUABSAFSA0VVUnqAAUNqUklXWFJvV1hGRk9XaDZRWE5CVHpOeU1GRkNSeTB0TFMwdExTMHRMWGRpWW1aaE9VRkJRVUZCUjNNMGFGaFJRMjlEWkV0QkVoTkVaV0ZzUTI5dWMzUnlZV2x1ZEhNd0xUSTBHZ3NJaUtRQkVBSWFBMFZWVWpnNGNKdXRBUT09&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR-MLXbn7zsUuZRNO0Wi8vsvOmsfcZxVVTb8YLTBMXRTfbTN8Z9y70t4I26GBvRY9uNeQTpvg",
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Annaba",
@@ -12927,6 +13217,23 @@
    "vu": "2027-01-01T05:19:13.067Z"
   },
   {
+   "ville": "Bâle",
+   "pays": "Suisse",
+   "prix": 110,
+   "prixMoyen": 152,
+   "remise": 27,
+   "depart": "2027-07-15",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "BSL",
+   "escales": 0,
+   "duree": 70,
+   "compagnie": "Air France",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMDFrNGYaLBIKMjAyNy0wNy0yNGoMCAISCC9tLzAxazRmcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEkxR2dvSTVWVVFBaG9EUlZWU09EaHd5Vm89&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQa4BCtZVNz5JSw5e2-IGIhpMNu2sk_gJ88BtIogcsmMFu71_a__xNMJVnA1dqUrCITVwgNHA",
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
    "ville": "Brest",
    "pays": "France",
    "prix": 189,
@@ -12956,9 +13263,26 @@
    "escales": 0,
    "duree": 240,
    "compagnie": "Vueling",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDFzOHdtGi0SCjIwMjctMDctMjdqDQgCEgkvbS8wMXM4d21yBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJTUhSU1MzSlNSSGc0ZWtsQlFUVkdjRkZDUnkwdExTMHRMV05uWTI1M01pMXVNVUZCUVVGQlIzTjVOM2M0UkRndFVIbEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEkxR2dzSTNxZ0JFQUlhQTBWVlVqZzRjSWEwQVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhotEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcg0IAhIJL20vMDFzOHdtGi0SCjIwMjctMDctMjdqDQgCEgkvbS8wMXM4d21yBwgBEgNDREdyBwgBEgNPUllAAUgBUgNFVVJ6gAFDalJJV1hSb1dYRkZPV2g2UVhOQlR6TnlNRkZDUnkwdExTMHRMUzB0TFhkaVltWmhPVUZCUVVGQlIzTTBhRmhSUTI5RFpFdEJFaE5FWldGc1EyOXVjM1J5WVdsdWRITXdMVEkyR2dzSTNxZ0JFQUlhQTBWVlVqZzRjSkt5QVE9PQ&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQgkQs6kltfuM-3aGhcIbhzXLfBPnpvYTJZi3pkcTl9UVUAVYzuzOYH6dCsd4fb1UKem4mEug",
-   "vu": "2026-12-28T23:21:49.368Z"
+   "vu": "2027-01-02T05:04:51.168Z"
+  },
+  {
+   "ville": "Tunis",
+   "pays": "Tunisie",
+   "prix": 244,
+   "prixMoyen": 332,
+   "remise": 27,
+   "depart": "2027-07-15",
+   "retour": "2027-07-29",
+   "de": "ORY",
+   "vers": "TUN",
+   "escales": 2,
+   "duree": 950,
+   "compagnie": "",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE1agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGZ0bjgaLBIKMjAyNy0wNy0yOWoMCAISCC9tLzBmdG44cgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSVdYUm9XWEZGT1doNlFYTkJUek55TUZGQ1J5MHRMUzB0TFMwdExYZGlZbVpoT1VGQlFVRkJSM00wYUZoUlEyOURaRXRCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJM0dnc0kwTDRCRUFJYUEwVlZVamc0Y0tESkFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQogE008dS7bxbre_k9qxq5YhX6KF2JnYuBS1JEs_-qUw_P6HaFfS2CcrTl3jrAkUI4GETXkw",
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Bastia",
@@ -12983,23 +13307,6 @@
    "prix": 210,
    "prixMoyen": 282,
    "remise": 26,
-   "depart": "2027-07-16",
-   "retour": "2027-07-24",
-   "de": "CDG",
-   "vers": "BIA",
-   "escales": 1,
-   "duree": 500,
-   "compagnie": "Lufthansa",
-   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNieG4aLBIKMjAyNy0wNy0yNGoMCAISCC9tLzBjYnhucgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU1IUlNTM0pTUkhnNGVrbEJRVFZHY0ZGQ1J5MHRMUzB0TFdOblkyNTNNaTF1TVVGQlFVRkJSM041TjNjNFJEZ3RVSGxCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJMkdnc0kyYU1CRUFJYUEwVlZVamc0Y05XdUFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
-   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRYVOTTZHJeZU5JT9_sZNda4RY0r8rRWTrbyFsPH-PtJBDEX7DnHYIXFGASKlQ0A51YXt-IsQ",
-   "vu": "2026-12-28T23:21:49.368Z"
-  },
-  {
-   "ville": "Bastia",
-   "pays": "France",
-   "prix": 210,
-   "prixMoyen": 282,
-   "remise": 26,
    "depart": "2027-07-24",
    "retour": "2027-07-31",
    "de": "CDG",
@@ -13010,6 +13317,23 @@
    "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTI0agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNieG4aLBIKMjAyNy0wNy0zMWoMCAISCC9tLzBjYnhucgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSenxDalJJTFVwWFNtUnJWV1pSTkRCQlNtUXpTbmRDUnkwdExTMHRMUzB0TFMxMmQydHNOa0ZCUVVGQlIzTXpUakZKUVZsUGNVMUJFaEpFWldGc1EyOXVjM1J5WVdsdWRITXdMVFVhQ3dqWm93RVFBaG9EUlZWU09EaHd6cXdC&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRYVOTTZHJeZU5JT9_sZNda4RY0r8rRWTrbyFsPH-PtJBDEX7DnHYIXFGASKlQ0A51YXt-IsQ",
    "vu": "2027-01-01T05:19:13.067Z"
+  },
+  {
+   "ville": "Bastia",
+   "pays": "France",
+   "prix": 210,
+   "prixMoyen": 282,
+   "remise": 26,
+   "depart": "2027-07-16",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "BIA",
+   "escales": 1,
+   "duree": 500,
+   "compagnie": "Lufthansa",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE2agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGNieG4aLBIKMjAyNy0wNy0yNGoMCAISCC9tLzBjYnhucgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSVdYUm9XWEZGT1doNlFYTkJUek55TUZGQ1J5MHRMUzB0TFMwdExYZGlZbVpoT1VGQlFVRkJSM00wYUZoUlEyOURaRXRCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJNEdnc0kyYU1CRUFJYUEwVlZVamc0Y09tc0FRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRYVOTTZHJeZU5JT9_sZNda4RY0r8rRWTrbyFsPH-PtJBDEX7DnHYIXFGASKlQ0A51YXt-IsQ",
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Belgrade",
@@ -13027,6 +13351,23 @@
    "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE5agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGZoemYaLBIKMjAyNy0wNy0yOWoMCAISCC9tLzBmaHpmcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSU5FaHFaMU4zVG5kSVpuZEJRM280VWtGQ1J5MHRMUzB0TFMwdGIydGlhSE14TkVGQlFVRkJSM013YXpsVlNraHNaazFCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRFNEdnc0lySzRCRUFJYUEwVlZVamc0Y0pXNUFRPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCd1nEhTe77gEzD6TrYF7uPuPtg7oAHDc38ZmdDk8iVbZKYfELDhHuNRmt98hwIQEX3E6trg",
    "vu": "2026-12-30T05:17:08.190Z"
+  },
+  {
+   "ville": "Abidjan",
+   "pays": "Côte d’Ivoire",
+   "prix": 675,
+   "prixMoyen": 916,
+   "remise": 26,
+   "depart": "2027-07-17",
+   "retour": "2027-07-24",
+   "de": "CDG",
+   "vers": "ABJ",
+   "escales": 2,
+   "duree": 1880,
+   "compagnie": "Brussels Airlines",
+   "lien": "https://www.google.com/travel/flights?tfs=CCoQAhosEgoyMDI3LTA3LTE3agcIARIDQ0RHagcIARIDT1JZcgwIAhIIL20vMGZteWQaLBIKMjAyNy0wNy0yNGoMCAISCC9tLzBmbXlkcgcIARIDQ0RHcgcIARIDT1JZQAFIAVIDRVVSeoABQ2pSSVdYUm9XWEZGT1doNlFYTkJUek55TUZGQ1J5MHRMUzB0TFMwdExYZGlZbVpoT1VGQlFVRkJSM00wYUZoUlEyOURaRXRCRWhORVpXRnNRMjl1YzNSeVlXbHVkSE13TFRJNUdnc0k1WTRFRUFJYUEwVlZVamc0Y0pTc0JBPT0&curr=EUR&hl=fr&gl=FR&gsas=1",
+   "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRGjSvnEbebBtmVf4zvH-GaEKi3l_YO4xiJCX0vkwqsiHKLGN5Cz-yIFYkDl4DzQdxndD_rhg",
+   "vu": "2027-01-02T05:04:51.168Z"
   },
   {
    "ville": "Catane",
